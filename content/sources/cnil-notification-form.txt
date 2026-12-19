@@ -1,0 +1,42 @@
+Copie hors ligne de travail pour la contre-vérification de la correspondance avec le formulaire de notification CNIL ; relecture humaine en attente.
+Source : CNIL, « Notifier une violation de données personnelles » — https://www.cnil.fr/fr/services-en-ligne/notifier-une-violation-de-donnees-personnelles
+Téléservice : https://declarations.cnil.fr/notification/notification/initiale/notification.action
+- Consulté le : 2026-12-19. Version du contenu : 2026.12.19.
+
+Socle légal obligatoire (art. 33.3), repris de SPEC § 9 :
+- [33.3.a] Nature de la violation, catégories et nombre approximatif de personnes concernées, catégories et nombre approximatif d’enregistrements
+- [33.3.b] Nom et coordonnées du DPO ou d’un autre point de contact
+- [33.3.c] Conséquences probables
+- [33.3.d] Mesures prises ou envisagées, y compris pour atténuer les effets
+
+ATTENTION : les intitulés de champs ci-dessous sont des correspondances de travail ASTRÉE
+(content/cnil-notification-map.json, statut pending_human_review), pas une retranscription du téléservice.
+Action requise à chaque release : ouvrir le formulaire CNIL en vigueur et confirmer chaque intitulé,
+puis mettre à jour la correspondance (SPEC § 9, § 22.2).
+
+Correspondances de travail (champ ASTRÉE -> intitulé formulaire de travail) :
+- type -> Type de notification : initiale, complémentaire (art. 33.4) ou complète en une fois
+- organizationIdentity -> Identité de l’organisme
+- sector -> Secteur d’activité
+- nature -> Nature de la violation (socle art. 33.3.a)
+- peopleCategories -> Catégories de personnes concernées (socle art. 33.3.a)
+- peopleCount -> Nombre approximatif de personnes concernées (socle art. 33.3.a)
+- recordCategories -> Catégories d’enregistrements concernés (socle art. 33.3.a)
+- recordCount -> Nombre approximatif d’enregistrements concernés (socle art. 33.3.a)
+- contactName -> Nom du DPO ou d’un autre point de contact (socle art. 33.3.b)
+- contactDetails -> Coordonnées du DPO ou d’un autre point de contact (socle art. 33.3.b)
+- likelyConsequences -> Conséquences probables (socle art. 33.3.c)
+- measures -> Mesures prises ou envisagées, y compris pour atténuer les effets (socle art. 33.3.d)
+- startedAt -> Date de début de la violation
+- endedAt -> Date de fin de la violation
+- awarenessAt -> Date et heure de prise de connaissance
+- circumstances -> Circonstances de la violation
+- origin -> Origine de la violation
+- processorInvolved -> Sous-traitant impliqué
+- otherMemberStatesExplanation -> Personnes situées dans d’autres États membres — guichet unique et autorité chef de file
+- communicationStatus -> Communication aux personnes concernées : faite, prévue, non faite
+- communicationJustification -> Justification de la communication ou de son absence
+- lateReason -> Motif du retard si notification après 72 h
+- sentAt -> Date et heure d’envoi
+- cnilNumber -> Numéro de notification CNIL
+- parentId -> Notification initiale parente pour les notifications complémentaires

@@ -1,0 +1,40 @@
+Extrait hors ligne de référence pour la contre-vérification des contenus ; relecture humaine en attente.
+Source : Règlement (UE) 2016/679 (RGPD), article 4, version française — https://eur-lex.europa.eu/eli/reg/2016/679/oj
+Consulté le : 2026-12-19. Version : 2016/679.
+Les lignes ci-dessous sont des extraits partiels (spans) cités dans content/definitions.*.json.
+À contre-vérifier mot pour mot sur EUR-Lex avant toute release (SPEC § 22.2).
+Note : la citation 4.2 s’arrête à « appliquées à des données à caractère personnel » ; le texte officiel se poursuit (« ou des ensembles de données… », puis la liste des opérations) — span à confirmer.
+
+[4.1] toute information se rapportant à une personne physique identifiée ou identifiable
+
+[4.2] toute opération ou tout ensemble d’opérations effectuées ou non à l’aide de procédés automatisés et appliquées à des données à caractère personnel
+
+[4.3] le marquage de données à caractère personnel conservées en vue de limiter leur traitement futur
+
+[4.4] toute forme de traitement automatisé de données à caractère personnel consistant à utiliser ces données pour évaluer certains aspects personnels
+
+[4.5] le traitement de données à caractère personnel de façon que celles-ci ne puissent plus être attribuées à une personne concernée précise sans informations supplémentaires
+
+[4.6] tout ensemble structuré et stable de données à caractère personnel accessibles selon des critères déterminés
+
+[4.7] la personne physique ou morale, l’autorité publique, le service ou l’organisme qui, seul ou conjointement avec d’autres, détermine les finalités et les moyens du traitement
+
+[4.8] la personne physique ou morale, l’autorité publique, le service ou l’organisme qui traite des données à caractère personnel pour le compte du responsable du traitement
+
+[4.9] la personne physique ou morale, l’autorité publique, le service ou un autre organisme qui reçoit communication de données à caractère personnel
+
+[4.10] une personne physique ou morale, une autorité publique, un service ou un organisme autre que la personne concernée, le responsable du traitement, le sous-traitant et les personnes placées sous leur autorité directe
+
+[4.11] toute manifestation de volonté, libre, spécifique, éclairée et univoque par laquelle la personne concernée accepte le traitement de données à caractère personnel la concernant
+
+[4.12] une violation de sécurité entraînant, de manière accidentelle ou illicite, la destruction, la perte, l’altération, la divulgation non autorisée de données à caractère personnel transmises, conservées ou traitées d’une autre manière, ou l’accès non autorisé à de telles données
+
+[4.13] les données à caractère personnel relatives aux caractères génétiques hérités ou acquis d’une personne physique qui donnent des informations uniques sur la physiologie ou l’état de santé de cette personne physique et qui résultent, notamment, d’une analyse d’un échantillon biologique de la personne physique en question
+
+[4.14] les données à caractère personnel résultant d’un traitement technique spécifique relatives aux caractéristiques physiques, physiologiques ou comportementales d’une personne physique, qui permettent ou confirment son identification unique, telles que des images faciales ou des données dactyloscopiques
+
+[4.15] les données à caractère personnel relatives à la santé physique ou mentale d’une personne physique, y compris la prestation de services de soins de santé, qui révèlent des informations sur l’état de santé de cette personne
+
+[4.17] la personne physique ou morale établie dans l’Union qui, désignée par écrit par le responsable du traitement ou le sous-traitant conformément à l’article 27, représente le responsable du traitement ou le sous-traitant pour ce qui concerne leurs obligations respectives découlant du présent règlement
+
+[4.18] une personne physique ou morale qui exerce une activité économique, indépendamment de sa forme juridique, y compris les partenariats ou les associations qui exercent régulièrement une activité économique

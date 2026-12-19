@@ -1,0 +1,998 @@
+[
+  {
+    "id": "donnee_personnelle",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "any information relating to an identified or identifiable natural person",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Personal data",
+    "legalDefinition": "any information relating to an identified or identifiable natural person",
+    "article": "4.1",
+    "simpleExplanation": "Information relating to an identified or identifiable person.",
+    "example": "A named employee email address.",
+    "counterexample": "Irreversibly anonymised information.",
+    "relatedTerms": [
+      "anonymisation"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "traitement",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "any operation or set of operations which is performed on personal data or on sets of personal data, whether or not by automated means",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Processing",
+    "legalDefinition": "any operation or set of operations which is performed on personal data or on sets of personal data, whether or not by automated means",
+    "article": "4.2",
+    "simpleExplanation": "Any operation performed on personal data, such as collecting, consulting or erasing it.",
+    "example": "Saving a job application in a recruitment tool.",
+    "counterexample": "Thinking without performing any operation on data.",
+    "relatedTerms": [
+      "donnee_personnelle"
+    ],
+    "fields": [
+      "name",
+      "purposes"
+    ]
+  },
+  {
+    "id": "profilage",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "any form of automated processing of personal data consisting of the use of personal data to evaluate certain personal aspects relating to a natural person",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Profiling",
+    "legalDefinition": "any form of automated processing of personal data consisting of the use of personal data to evaluate certain personal aspects relating to a natural person",
+    "article": "4.4",
+    "simpleExplanation": "Automated evaluation of personal aspects such as preferences or behaviour.",
+    "example": "Assigning a risk score from history.",
+    "counterexample": "A manual total with no evaluation of a person.",
+    "relatedTerms": [
+      "traitement"
+    ],
+    "fields": [
+      "purposes",
+      "dpia"
+    ]
+  },
+  {
+    "id": "pseudonymisation",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "the processing of personal data in such a manner that the personal data can no longer be attributed to a specific data subject without the use of additional information",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Pseudonymisation",
+    "legalDefinition": "the processing of personal data in such a manner that the personal data can no longer be attributed to a specific data subject without the use of additional information",
+    "article": "4.5",
+    "simpleExplanation": "Processing that replaces identifiers while additional information still allows reassociation.",
+    "example": "Replacing a name with a technical ID while keeping the mapping separate.",
+    "counterexample": "Irreversible anonymisation.",
+    "relatedTerms": [
+      "anonymisation"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "responsable_traitement",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "the natural or legal person, public authority, agency or other body which, alone or jointly with others, determines the purposes and means of the processing of personal data",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Controller",
+    "legalDefinition": "the natural or legal person, public authority, agency or other body which, alone or jointly with others, determines the purposes and means of the processing of personal data",
+    "article": "4.7",
+    "simpleExplanation": "The actor who decides why and how personal data is processed.",
+    "example": "An employer defining recruitment processing.",
+    "counterexample": "A provider acting only on documented instructions.",
+    "relatedTerms": [
+      "sous_traitant"
+    ],
+    "fields": [
+      "organisation",
+      "controllerRecords"
+    ]
+  },
+  {
+    "id": "sous_traitant",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "a natural or legal person, public authority, agency or other body which processes personal data on behalf of the controller",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Processor",
+    "legalDefinition": "a natural or legal person, public authority, agency or other body which processes personal data on behalf of the controller",
+    "article": "4.8",
+    "simpleExplanation": "A provider processing personal data on behalf of the controller under documented instructions.",
+    "example": "A hosting provider maintaining an application for a client.",
+    "counterexample": "A provider determining its own purposes.",
+    "relatedTerms": [
+      "responsable_traitement"
+    ],
+    "fields": [
+      "processorRecords"
+    ]
+  },
+  {
+    "id": "destinataire",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "a natural or legal person, public authority, agency or another body, to which the personal data are disclosed",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Recipient",
+    "legalDefinition": "a natural or legal person, public authority, agency or another body, to which the personal data are disclosed",
+    "article": "4.9",
+    "simpleExplanation": "A recipient receives personal data, whether internal or external.",
+    "example": "A payroll department receiving bank details.",
+    "counterexample": "A data subject accessing their own data.",
+    "relatedTerms": [
+      "tiers"
+    ],
+    "fields": [
+      "recipientNames"
+    ]
+  },
+  {
+    "id": "tiers",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "a natural or legal person, public authority, agency or body other than the data subject, controller, processor and persons who, under the direct authority of the controller or processor, are authorised to process personal data",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Third party",
+    "legalDefinition": "a natural or legal person, public authority, agency or body other than the data subject, controller, processor and persons who, under the direct authority of the controller or processor, are authorised to process personal data",
+    "article": "4.10",
+    "simpleExplanation": "An actor outside the controller, processor and data subject relationship.",
+    "example": "A partner receiving data for its own purpose.",
+    "counterexample": "A DPO acting under the controller's authority.",
+    "relatedTerms": [
+      "destinataire"
+    ],
+    "fields": [
+      "recipientNames"
+    ]
+  },
+  {
+    "id": "consentement",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "any freely given, specific, informed and unambiguous indication of the data subject's wishes by which he or she, by a statement or by a clear affirmative action, signifies agreement to the processing of personal data relating to him or her",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Consent",
+    "legalDefinition": "any freely given, specific, informed and unambiguous indication of the data subject's wishes by which he or she, by a statement or by a clear affirmative action, signifies agreement to the processing of personal data relating to him or her",
+    "article": "4.11",
+    "simpleExplanation": "A freely given, specific, informed and unambiguous agreement that can be demonstrated and withdrawn.",
+    "example": "An unticked opt-in box for an optional purpose.",
+    "counterexample": "Consent imposed without a genuine alternative.",
+    "relatedTerms": [
+      "base_legale"
+    ],
+    "fields": [
+      "purposes"
+    ]
+  },
+  {
+    "id": "violation_donnees",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "a breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to, personal data transmitted, stored or otherwise processed",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Personal data breach",
+    "legalDefinition": "a breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to, personal data transmitted, stored or otherwise processed",
+    "article": "4.12",
+    "simpleExplanation": "A confidentiality, integrity or availability incident affecting personal data.",
+    "example": "An email containing personal data sent to the wrong recipient.",
+    "counterexample": "An outage affecting no personal data.",
+    "relatedTerms": [
+      "notification"
+    ],
+    "fields": [
+      "breaches"
+    ]
+  },
+  {
+    "id": "donnees_sensibles",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "personal data revealing racial or ethnic origin, political opinions, religious or philosophical beliefs, or trade union membership, and the processing of genetic data, biometric data for the purpose of uniquely identifying a natural person, data concerning health or data concerning a natural person's sex life or sexual orientation",
+    "offlineSource": "content/sources/rgpd-art9-10.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Special categories of personal data",
+    "legalDefinition": "personal data revealing racial or ethnic origin, political opinions, religious or philosophical beliefs, or trade union membership, and the processing of genetic data, biometric data for the purpose of uniquely identifying a natural person, data concerning health or data concerning a natural person's sex life or sexual orientation",
+    "article": "9.1",
+    "simpleExplanation": "Particularly protected categories requiring an Article 9.2 condition.",
+    "example": "Health data with a documented basis and condition.",
+    "counterexample": "An ordinary postal address is not sensitive by itself.",
+    "relatedTerms": [
+      "donnee_personnelle"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "aipd",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "a data protection impact assessment is required where a type of processing is likely to result in a high risk to the rights and freedoms of natural persons",
+    "offlineSource": "content/sources/rgpd-art33-35.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Data protection impact assessment (DPIA)",
+    "legalDefinition": "a data protection impact assessment is required where a type of processing is likely to result in a high risk to the rights and freedoms of natural persons",
+    "article": "35",
+    "simpleExplanation": "A prior assessment of risks to rights and freedoms, distinct from ASTRÉE MS screening.",
+    "example": "Documenting a DPIA before a high-risk deployment.",
+    "counterexample": "Only ticking the indicator without performing the required assessment.",
+    "relatedTerms": [
+      "risque_eleve"
+    ],
+    "fields": [
+      "dpia"
+    ]
+  },
+  {
+    "id": "grande_echelle",
+    "language": "en",
+    "source": "https://ec.europa.eu/newsroom/article29/items/611236",
+    "consultedAt": "2026-12-19",
+    "version": "WP248rev.01",
+    "citation": "a concept assessed using factors such as the number of data subjects, volume of data, duration and geographical scope",
+    "offlineSource": "content/sources/wp248.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Large scale",
+    "legalDefinition": "a concept assessed using factors such as the number of data subjects, volume of data, duration and geographical scope",
+    "article": "WP248",
+    "simpleExplanation": "A criterion to assess and confirm, without an automatic threshold invented by ASTRÉE MS.",
+    "example": "Monitoring explicitly confirmed as systematic and large scale in the screening.",
+    "counterexample": "Inferring large scale automatically from one volume band.",
+    "relatedTerms": [
+      "aipd"
+    ],
+    "fields": [
+      "dpia",
+      "obligations"
+    ]
+  },
+  {
+    "id": "notification",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "the controller shall notify the personal data breach to the supervisory authority competent in accordance with Article 33",
+    "offlineSource": "content/sources/rgpd-art33-35.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Breach notification",
+    "legalDefinition": "the controller shall notify the personal data breach to the supervisory authority competent in accordance with Article 33",
+    "article": "33",
+    "simpleExplanation": "The declaration prepared and then submitted by the person to the competent authority.",
+    "example": "Copying the prepared dossier into the CNIL online service.",
+    "counterexample": "Letting ASTRÉE MS send the notification automatically.",
+    "relatedTerms": [
+      "violation_donnees"
+    ],
+    "fields": [
+      "notifications"
+    ]
+  },
+  {
+    "id": "communication",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "communication to the data subject is required where the personal data breach is likely to result in a high risk to the rights and freedoms of natural persons",
+    "offlineSource": "content/sources/rgpd-art33-35.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Communication to data subjects",
+    "legalDefinition": "communication to the data subject is required where the personal data breach is likely to result in a high risk to the rights and freedoms of natural persons",
+    "article": "34",
+    "simpleExplanation": "Informing data subjects when Article 34 conditions are met, unless a documented exception applies.",
+    "example": "Informing people with a clear message and recommended measures.",
+    "counterexample": "Communicating without justification when risk is not high.",
+    "relatedTerms": [
+      "violation_donnees"
+    ],
+    "fields": [
+      "breaches"
+    ]
+  },
+  {
+    "id": "limitation",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "the marking of stored personal data with the aim of restricting their processing in the future",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Restriction of processing",
+    "legalDefinition": "the marking of stored personal data with the aim of restricting their processing in the future",
+    "article": "4.3",
+    "simpleExplanation": "A marking that freezes the use of stored data, for example during a dispute.",
+    "example": "Flagging a customer file as \"do not use\" during a complaint.",
+    "counterexample": "Permanently deleting the data: that is no longer a restriction.",
+    "relatedTerms": [
+      "traitement"
+    ],
+    "fields": [
+      "retentions",
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "fichier",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "any structured set of personal data which are accessible according to specific criteria",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Filing system",
+    "legalDefinition": "any structured set of personal data which are accessible according to specific criteria",
+    "article": "4.6",
+    "simpleExplanation": "A structured set of personal data, accessible according to specific criteria.",
+    "example": "A company recruitment applications database.",
+    "counterexample": "A pile of unfiled, unstructured paper notes.",
+    "relatedTerms": [
+      "donnee_personnelle"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "donnees_genetiques",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "personal data relating to the inherited or acquired genetic characteristics of a natural person which give unique information about the physiology or the health of that natural person and which result, in particular, from an analysis of a biological sample from the natural person in question",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Genetic data",
+    "legalDefinition": "personal data relating to the inherited or acquired genetic characteristics of a natural person which give unique information about the physiology or the health of that natural person and which result, in particular, from an analysis of a biological sample from the natural person in question",
+    "article": "4.13",
+    "simpleExplanation": "Data on inherited or acquired genetic characteristics, informing about physiology or health.",
+    "example": "The result of a genetic test performed on a biological sample.",
+    "counterexample": "Administrative information resulting from no biological analysis.",
+    "relatedTerms": [
+      "donnees_sensibles",
+      "donnees_sante"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "donnees_biometriques",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "personal data resulting from specific technical processing relating to the physical, physiological or behavioural characteristics of a natural person, which allow or confirm the unique identification of that natural person, such as facial images or dactyloscopic data",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Biometric data",
+    "legalDefinition": "personal data resulting from specific technical processing relating to the physical, physiological or behavioural characteristics of a natural person, which allow or confirm the unique identification of that natural person, such as facial images or dactyloscopic data",
+    "article": "4.14",
+    "simpleExplanation": "Data from specific technical processing of physical, physiological or behavioural characteristics allowing identification.",
+    "example": "Facial recognition to unlock a phone.",
+    "counterexample": "A passport photo stored without any technical identification processing.",
+    "relatedTerms": [
+      "donnees_sensibles"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "donnees_sante",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "personal data related to the physical or mental health of a natural person, including the provision of health care services, which reveal information about his or her health status",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Data concerning health",
+    "legalDefinition": "personal data related to the physical or mental health of a natural person, including the provision of health care services, which reveal information about his or her health status",
+    "article": "4.15",
+    "simpleExplanation": "Data related to the physical or mental health of a person, including care received.",
+    "example": "A medical report or a prescription.",
+    "counterexample": "A doctor name used as a mere professional contact.",
+    "relatedTerms": [
+      "donnees_sensibles",
+      "donnees_genetiques"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "representant",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "a natural or legal person established in the Union who, designated by the controller or processor in writing pursuant to Article 27, represents the controller or processor with regard to their respective obligations under this Regulation",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Representative (Art. 27)",
+    "legalDefinition": "a natural or legal person established in the Union who, designated by the controller or processor in writing pursuant to Article 27, represents the controller or processor with regard to their respective obligations under this Regulation",
+    "article": "4.17",
+    "simpleExplanation": "A contact established in the Union for a controller or processor outside the EU targeting people in the Union.",
+    "example": "A Paris-based firm mandated in writing by a non-EU publisher.",
+    "counterexample": "The controller DPO, who is not a representative within the meaning of Article 27.",
+    "relatedTerms": [
+      "responsable_traitement",
+      "sous_traitant"
+    ],
+    "fields": [
+      "organisation"
+    ]
+  },
+  {
+    "id": "entreprise",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "a natural or legal person engaged in an economic activity, irrespective of its legal form, including partnerships or associations regularly engaged in an economic activity",
+    "offlineSource": "content/sources/rgpd-art4.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Enterprise",
+    "legalDefinition": "a natural or legal person engaged in an economic activity, irrespective of its legal form, including partnerships or associations regularly engaged in an economic activity",
+    "article": "4.18",
+    "simpleExplanation": "Any natural or legal person engaged in an economic activity, whatever its legal form.",
+    "example": "An association regularly engaged in an economic activity.",
+    "counterexample": "A person acting purely in a personal or household context.",
+    "relatedTerms": [
+      "responsable_traitement"
+    ],
+    "fields": [
+      "organisation"
+    ]
+  },
+  {
+    "id": "donnees_infraction",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "processing of personal data relating to criminal convictions and offences or related security measures based on Article 6(1) shall be carried out only under the control of official authority or when the processing is authorised by Union or Member State law providing for appropriate safeguards for the rights and freedoms of data subjects",
+    "offlineSource": "content/sources/rgpd-art9-10.en.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Criminal offence data (Art. 10)",
+    "legalDefinition": "processing of personal data relating to criminal convictions and offences or related security measures based on Article 6(1) shall be carried out only under the control of official authority or when the processing is authorised by Union or Member State law providing for appropriate safeguards for the rights and freedoms of data subjects",
+    "article": "10",
+    "simpleExplanation": "Data on criminal convictions, offences or related security measures, processed under official authority control or with an appropriate legal basis.",
+    "example": "A criminal record handled in a framework authorised by law.",
+    "counterexample": "A rumour about an offence pasted into a commercial CRM with no Article 10 basis.",
+    "relatedTerms": [
+      "donnees_sensibles"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "anonymisation",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Anonymisation",
+    "legalDefinition": "Processing of personal data in such a way as to irreversibly prevent any identification of the data subject; anonymised data are no longer personal data.",
+    "article": "considérant 26",
+    "simpleExplanation": "Making identification impossible in an irreversible way, unlike pseudonymisation.",
+    "example": "Statistical aggregates from which re-identification is impossible.",
+    "counterexample": "Pseudonymisation with a retained mapping table.",
+    "relatedTerms": [
+      "pseudonymisation",
+      "donnee_personnelle"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "base_legale",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Legal basis",
+    "legalDefinition": "One of the six bases of Article 6(1) making a processing lawful: consent, contract, legal obligation, vital interests, public task, legitimate interest.",
+    "article": "6",
+    "simpleExplanation": "The legal reason authorising the processing, to be documented for each purpose.",
+    "example": "Consent for sending an optional newsletter.",
+    "counterexample": "\"We have always needed it\" with no Article 6 basis.",
+    "relatedTerms": [
+      "consentement",
+      "interet_legitime"
+    ],
+    "fields": [
+      "purposes"
+    ]
+  },
+  {
+    "id": "interet_legitime",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Legitimate interest",
+    "legalDefinition": "Basis of Article 6(1)(f) allowing processing necessary for the controller's legitimate interests, subject to balancing against the interests, rights and freedoms of data subjects.",
+    "article": "6.1.f",
+    "simpleExplanation": "An interest of the controller, balanced against the rights and freedoms of data subjects.",
+    "example": "Documented and proportionate IT security.",
+    "counterexample": "A legitimate interest claimed with no description or balancing.",
+    "relatedTerms": [
+      "base_legale"
+    ],
+    "fields": [
+      "purposes"
+    ]
+  },
+  {
+    "id": "finalite",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Purpose",
+    "legalDefinition": "Determined, explicit and legitimate objective for which data are collected, with no further processing incompatible with those purposes.",
+    "article": "5.1.b, 30.1.b",
+    "simpleExplanation": "The precise reason for the processing, stated and documented.",
+    "example": "\"Assess applications to fill a defined position\".",
+    "counterexample": "\"Management\" or \"miscellaneous\" as a purpose.",
+    "relatedTerms": [
+      "traitement",
+      "base_legale"
+    ],
+    "fields": [
+      "purposes",
+      "name"
+    ]
+  },
+  {
+    "id": "minimisation",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Data minimisation",
+    "legalDefinition": "Principle that processed data must be adequate, relevant and limited to what is necessary in relation to the purposes.",
+    "article": "5.1.c",
+    "simpleExplanation": "Collecting only the data genuinely necessary for the purpose.",
+    "example": "Asking only for email and CV for an application.",
+    "counterexample": "Collecting date of birth \"just in case\" with no documented use.",
+    "relatedTerms": [
+      "donnee_personnelle"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "duree_conservation",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Retention period",
+    "legalDefinition": "Limited data retention period, with a starting point, active base and possible archiving, in view of the purposes and legal obligations.",
+    "article": "5.1.e, 30.1.f",
+    "simpleExplanation": "How long data are kept, to be defined per category.",
+    "example": "Two years after the last contact for applications (suggestion to confirm against CNIL referentials).",
+    "counterexample": "\"Unlimited\" retention.",
+    "relatedTerms": [
+      "minimisation"
+    ],
+    "fields": [
+      "retentions"
+    ]
+  },
+  {
+    "id": "responsables_conjoints",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Joint controllers",
+    "legalDefinition": "Controllers who jointly determine the purposes and means of the processing, required to define their respective obligations in a transparent arrangement (Art. 26).",
+    "article": "26",
+    "simpleExplanation": "Several organisations deciding together on the why and how of the processing.",
+    "example": "Two organisations co-hosting an event and sharing the attendee list.",
+    "counterexample": "A mere processor acting on documented instructions.",
+    "relatedTerms": [
+      "responsable_traitement"
+    ],
+    "fields": [
+      "controllerRecords"
+    ]
+  },
+  {
+    "id": "sous_traitant_ulterieur",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Sub-processor",
+    "legalDefinition": "A processor engaged by the initial processor, with the controller's general or specific authorisation and subject to the same obligations (Art. 28.2 and 28.4).",
+    "article": "28.2, 28.4",
+    "simpleExplanation": "Your provider's own provider, subject to authorisation and the same obligations.",
+    "example": "The second-tier host used by your IT provider.",
+    "counterexample": "A recipient receiving data for its own purpose.",
+    "relatedTerms": [
+      "sous_traitant"
+    ],
+    "fields": [
+      "processorRecords"
+    ]
+  },
+  {
+    "id": "dpo",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Data protection officer (DPO)",
+    "legalDefinition": "A person designated to inform, advise and monitor compliance, in the mandatory cases of Article 37(1) or voluntarily; a voluntary DPO is subject to the same rules.",
+    "article": "37 à 39",
+    "simpleExplanation": "The lead for GDPR compliance and the contact with the CNIL.",
+    "example": "A DPO designated, declared to the CNIL, with published contact details.",
+    "counterexample": "An IT correspondent with no documented advisory or monitoring mission.",
+    "relatedTerms": [
+      "responsable_traitement",
+      "activite_de_base"
+    ],
+    "fields": [
+      "organisation"
+    ]
+  },
+  {
+    "id": "risque_eleve",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "High risk",
+    "legalDefinition": "Level of risk to the rights and freedoms of data subjects triggering a DPIA (Art. 35) and, if it remains after measures, prior consultation of the supervisory authority (Art. 36).",
+    "article": "35, 36",
+    "simpleExplanation": "A serious risk to people, to be assessed and documented, with no automatic threshold invented by ASTRÉE MS.",
+    "example": "Systematic large-scale monitoring documented as high risk.",
+    "counterexample": "Inferring high risk from a single ticked criterion without analysis.",
+    "relatedTerms": [
+      "aipd",
+      "violation_donnees"
+    ],
+    "fields": [
+      "dpia",
+      "breaches"
+    ]
+  },
+  {
+    "id": "activite_de_base",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Core activities",
+    "legalDefinition": "The controller's or processor's main activities, a notion used in particular for the obligation to designate a DPO (Art. 37(1); WP243 guidelines).",
+    "article": "37.1",
+    "simpleExplanation": "The organisation core business, as opposed to ancillary or support activities.",
+    "example": "Large-scale monitoring for a security company.",
+    "counterexample": "Payroll, a support activity for a software publisher.",
+    "relatedTerms": [
+      "dpo",
+      "grande_echelle"
+    ],
+    "fields": [
+      "purposes",
+      "obligations"
+    ]
+  },
+  {
+    "id": "etablissement_principal",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Main establishment",
+    "legalDefinition": "For a controller or processor established in several Member States, the place of its central administration in the Union or the establishment taking decisions on purposes and means (Art. 4(16)).",
+    "article": "4.16",
+    "simpleExplanation": "The establishment that determines which lead supervisory authority is competent.",
+    "example": "The Paris headquarters deciding purposes for the whole group.",
+    "counterexample": "A mere sales branch with no decision power over processing.",
+    "relatedTerms": [
+      "autorite_chef_de_file"
+    ],
+    "fields": [
+      "organisation"
+    ]
+  },
+  {
+    "id": "autorite_controle_concernee",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Supervisory authority concerned",
+    "legalDefinition": "A supervisory authority concerned by a processing because the controller or processor is established on its territory, data subjects residing there are concerned, or a complaint is lodged with it (Art. 4(22)).",
+    "article": "4.22",
+    "simpleExplanation": "A supervisory authority involved in the processing: establishment, residents or complaint.",
+    "example": "The CNIL when a complaint is lodged with it.",
+    "counterexample": "An authority of a country with no link to the processing.",
+    "relatedTerms": [
+      "autorite_chef_de_file"
+    ],
+    "fields": [
+      "organisation"
+    ]
+  },
+  {
+    "id": "traitement_transfrontalier",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Cross-border processing",
+    "legalDefinition": "Processing carried out in the context of the activities of establishments in more than one Member State, or which substantially affects or is likely to substantially affect data subjects in more than one Member State (Art. 4(23)).",
+    "article": "4.23",
+    "simpleExplanation": "A processing that goes beyond the borders of a single Member State.",
+    "example": "An application used by customers in several EU countries.",
+    "counterexample": "A processing with no link to other Member States.",
+    "relatedTerms": [
+      "autorite_chef_de_file",
+      "etablissement_principal"
+    ],
+    "fields": [
+      "organisation"
+    ]
+  },
+  {
+    "id": "transfert_hors_ue",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Transfer outside the European Union",
+    "legalDefinition": "Disclosure of personal data to a recipient in a third country or an international organisation, framed by the safeguards of Articles 44 to 49.",
+    "article": "44 à 49",
+    "simpleExplanation": "A data transfer outside the EU/EEA requiring a safeguard: adequacy, SCC, BCR, DPF or an Article 49 derogation.",
+    "example": "US hosting covered by an adequacy decision or SCC.",
+    "counterexample": "A transfer with no documented safeguard.",
+    "relatedTerms": [
+      "decision_adequation",
+      "cct"
+    ],
+    "fields": [
+      "transfers"
+    ]
+  },
+  {
+    "id": "decision_adequation",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Adequacy decision",
+    "legalDefinition": "A European Commission decision finding that a third country, territory or sector ensures an adequate level of protection (Art. 45).",
+    "article": "45",
+    "simpleExplanation": "The European green light authorising transfers to a given country.",
+    "example": "A transfer to a country covered by an adequacy decision in force.",
+    "counterexample": "Assuming a country is adequate with no decision in force.",
+    "relatedTerms": [
+      "transfert_hors_ue"
+    ],
+    "fields": [
+      "transfers"
+    ]
+  },
+  {
+    "id": "cct",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Standard contractual clauses (SCC)",
+    "legalDefinition": "Standard clauses adopted by the European Commission to frame transfers to third countries, usable as an appropriate safeguard (Art. 46(2)(c)).",
+    "article": "46.2.c",
+    "simpleExplanation": "The Commission model contract for securing a transfer outside the EU.",
+    "example": "SCC signed with a non-EU processor, with a transfer impact assessment where required.",
+    "counterexample": "An in-house contractual clause presented as SCC.",
+    "relatedTerms": [
+      "transfert_hors_ue",
+      "bcr"
+    ],
+    "fields": [
+      "transfers"
+    ]
+  },
+  {
+    "id": "bcr",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Binding corporate rules (BCR)",
+    "legalDefinition": "Binding internal rules approved by the competent supervisory authority to frame transfers within a group of undertakings (Art. 47).",
+    "article": "47",
+    "simpleExplanation": "The approved group policy framing internal transfers outside the EU.",
+    "example": "Approved BCR for HR data exchanges within an international group.",
+    "counterexample": "A mere unapproved internal charter presented as BCR.",
+    "relatedTerms": [
+      "cct"
+    ],
+    "fields": [
+      "transfers"
+    ]
+  },
+  {
+    "id": "dpf",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Data Privacy Framework (DPF)",
+    "legalDefinition": "A data protection framework between the European Union and the United States based on an adequacy decision, applicable to certified organisations (Art. 45).",
+    "article": "45",
+    "simpleExplanation": "The EU–US framework allowing transfers to certified companies.",
+    "example": "A transfer to a US provider with an active DPF certification.",
+    "counterexample": "A transfer to a non-certified US provider relying on the DPF.",
+    "relatedTerms": [
+      "decision_adequation",
+      "transfert_hors_ue"
+    ],
+    "fields": [
+      "transfers"
+    ]
+  },
+  {
+    "id": "autorite_chef_de_file",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Lead supervisory authority",
+    "legalDefinition": "The supervisory authority competent for supervising cross-border processing, in principle that of the controller or processor main establishment (one-stop-shop, Art. 56).",
+    "article": "56",
+    "simpleExplanation": "The authority that drives the file when a processing concerns several countries.",
+    "example": "The CNIL as lead authority for a processing whose main establishment is in Paris.",
+    "counterexample": "Seizing several authorities with no documented one-stop-shop mechanism.",
+    "relatedTerms": [
+      "autorite_controle_concernee",
+      "etablissement_principal"
+    ],
+    "fields": [
+      "organisation",
+      "notifications"
+    ]
+  },
+  {
+    "id": "confidentialite",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Confidentiality",
+    "legalDefinition": "Security property ensuring that data are accessible only to authorised persons (Art. 5(1)(f) and 32).",
+    "article": "5.1.f, 32",
+    "simpleExplanation": "Preventing unauthorised access and disclosure.",
+    "example": "Limited and logged access rights.",
+    "counterexample": "A file shared publicly by mistake.",
+    "relatedTerms": [
+      "integrite",
+      "disponibilite",
+      "violation_donnees"
+    ],
+    "fields": [
+      "securityMeasures",
+      "breaches"
+    ]
+  },
+  {
+    "id": "integrite",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Integrity",
+    "legalDefinition": "Security property ensuring that data are not altered or destroyed in an unauthorised way (Art. 5(1)(f) and 32).",
+    "article": "5.1.f, 32",
+    "simpleExplanation": "Ensuring data remain accurate and unaltered.",
+    "example": "Integrity checks and verified backups.",
+    "counterexample": "Records modifiable without trace by all users.",
+    "relatedTerms": [
+      "confidentialite",
+      "disponibilite"
+    ],
+    "fields": [
+      "securityMeasures",
+      "breaches"
+    ]
+  },
+  {
+    "id": "disponibilite",
+    "language": "en",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Availability",
+    "legalDefinition": "Security property ensuring that data remain accessible and usable in a timely manner (Art. 5(1)(f) and 32).",
+    "article": "5.1.f, 32",
+    "simpleExplanation": "Ensuring access to data when needed.",
+    "example": "Restorable backups and a tested continuity plan.",
+    "counterexample": "A prolonged outage with no usable backup.",
+    "relatedTerms": [
+      "confidentialite",
+      "integrite"
+    ],
+    "fields": [
+      "securityMeasures",
+      "breaches"
+    ]
+  }
+]

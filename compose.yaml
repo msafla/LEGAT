@@ -1,0 +1,29 @@
+# ASTRÉE MS — installation from the signed image published on GHCR.
+#
+#   curl -fsSLO https://github.com/msafla/astree_ms_consulting/releases/latest/download/compose.yaml
+#   docker compose up -d        # then open http://127.0.0.1:4318
+#
+# The release asset pins the exact version and digest. This copy follows
+# ASTREE_VERSION (default: latest). To build from source instead:
+#   docker compose -f compose.yaml -f compose.build.yaml up -d --build
+services:
+  astree:
+    image: ghcr.io/msafla/astree_ms_consulting:${ASTREE_VERSION:-latest}
+    container_name: astree
+    ports:
+      # Loopback only. To serve other machines, enable authentication and put
+      # an HTTPS reverse proxy in front: see deploy/compose.public.yaml.
+      - "127.0.0.1:4318:4318"
+    volumes:
+      - astree-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
+    restart: unless-stopped
+volumes:
+  astree-data:

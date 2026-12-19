@@ -1,0 +1,14 @@
+export const DEFAULT_PAGE_SIZE = 50;
+export const MAX_PAGE_SIZE = 100;
+export const MAX_BODY_BYTES = 10 * 1024 * 1024;
+export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+export const MAX_AUDIT_SNAPSHOT_BYTES = 64 * 1024;
+export const PROPOSAL_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+export const MAX_PENDING_PROPOSALS_PER_KEY = 20;
+export const IDEMPOTENCY_TTL_MS = 24 * 60 * 60 * 1000;
+export const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+export const RATE_LIMIT_MAX_REQUESTS = 120;
+export const MAX_EXPORT_ROWS = 10_000;
+export const MAX_IMPORT_ROWS = 5_000;
+export const DEMO_CLOCK = '2028-04-15T10:00:00.000Z';
+export const CONTENT_VERSION = '2026.12.19-brand.1';

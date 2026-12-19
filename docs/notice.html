@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASTRÉE MS — Notice</title>
+<!--
+  ASTRÉE MS notice — standalone styled document (SPEC §28, charter: DESIGN.md).
+  Brand tokens only; Poppins served locally (OFL, licences/Poppins-OFL.txt);
+  no remote font, no script, no outbound request.
+-->
+<style>
+  @font-face { font-family: "Poppins"; src: url("../public/fonts/Poppins-Light.ttf") format("truetype"); font-weight: 300; font-display: swap; }
+  @font-face { font-family: "Poppins"; src: url("../public/fonts/Poppins-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Poppins"; src: url("../public/fonts/Poppins-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Poppins"; src: url("../public/fonts/Poppins-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+  :root {
+    --brand-primary: #451DC7;
+    --brand-deep: #360058;
+    --brand-accent: #04F06A;
+    --ink: #111111;
+    --surface: #FFFFFF;
+    --surface-soft: #F7F5FC;
+    --border: #E5E0F0;
+    --text-secondary: #625B70;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+    color: var(--ink);
+    background: var(--surface-soft);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  .page { max-width: 880px; margin: 0 auto; padding: 0 24px 96px; }
+  header.hero {
+    background: radial-gradient(120% 160% at 20% 0%, var(--brand-primary) 0%, var(--brand-deep) 70%);
+    color: var(--surface);
+    padding: 64px 24px 56px;
+    margin-bottom: 40px;
+  }
+  header.hero .page { padding-bottom: 0; }
+  .mark { width: 44px; height: 44px; margin-bottom: 20px; }
+  .mark .spica { fill: var(--brand-accent); }
+  .mark .star, .mark .line { stroke: var(--surface); fill: var(--surface); }
+  .mark .line { fill: none; stroke-width: 1; opacity: .6; }
+  h1 { font-weight: 300; font-size: 40px; letter-spacing: -0.04em; margin: 0 0 8px; }
+  h1 strong { font-weight: 600; }
+  .subtitle { font-weight: 300; font-size: 17px; opacity: .85; max-width: 60ch; margin: 0; }
+  .meta { margin-top: 20px; font-size: 12.5px; color: var(--text-secondary); }
+  header.hero .meta { color: var(--surface); opacity: .75; }
+  h2 {
+    font-weight: 500; font-size: 22px; letter-spacing: -0.02em;
+    margin: 48px 0 16px; padding-top: 24px; border-top: 1px solid var(--border);
+  }
+  h3 { font-weight: 500; font-size: 16px; margin: 28px 0 8px; }
+  p { margin: 10px 0; }
+  ul, ol { margin: 10px 0; padding-left: 24px; }
+  li { margin: 5px 0; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 20px 24px; margin: 16px 0;
+  }
+  .notice {
+    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--brand-primary);
+    border-radius: 8px; padding: 16px 20px; margin: 20px 0;
+  }
+  .notice p { margin: 4px 0; }
+  .article {
+    background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 16px; margin: 12px 0; font-size: 13.5px; color: var(--text-secondary);
+  }
+  .article strong { color: var(--brand-primary); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13.5px; background: var(--surface); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-weight: 600; color: var(--text-secondary); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  tr:nth-child(even) td { background: var(--surface-soft); }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .92em; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
+  .pill {
+    display: inline-block; padding: 2px 12px; border-radius: 999px; font-size: 12px; font-weight: 500;
+    background: var(--surface-soft); border: 1px solid var(--border); color: var(--brand-primary);
+  }
+  a { color: var(--brand-primary); }
+  .layers { counter-reset: layer; margin: 16px 0; padding: 0; list-style: none; }
+  .layers li {
+    counter-increment: layer; position: relative; padding: 12px 16px 12px 52px; margin: 8px 0;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .layers li::before {
+    content: counter(layer); position: absolute; left: 16px; top: 12px;
+    width: 24px; height: 24px; border-radius: 999px; background: var(--brand-primary); color: var(--surface);
+    font-size: 12.5px; font-weight: 600; display: flex; align-items: center; justify-content: center;
+  }
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 12.5px; }
+  @media (max-width: 640px) {
+    h1 { font-size: 30px; }
+    table { display: block; overflow-x: auto; }
+  }
+  @media print {
+    body { background: var(--surface); }
+    header.hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .notice, table { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="page">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+      <path class="line" d="M24 6 L10 20 M24 6 L38 20 M10 20 L16 40 M38 20 L32 40 M16 40 L32 40"/>
+      <circle class="star spica" cx="24" cy="6" r="3.4"/>
+      <circle class="star" cx="10" cy="20" r="2.2"/>
+      <circle class="star" cx="38" cy="20" r="2.2"/>
+      <circle class="star" cx="16" cy="40" r="1.8"/>
+      <circle class="star" cx="32" cy="40" r="1.8"/>
+    </svg>
+    <h1><strong>ASTRÉE MS</strong> — Notice</h1>
+    <p class="subtitle"><strong>A</strong>ide au <strong>S</strong>uivi des <strong>T</strong>raitements, des <strong>R</strong>egistres <strong>E</strong>t des <strong>E</strong>ngagements.
+    EN: <strong>A</strong>ccountability <strong>S</strong>upport — <strong>T</strong>racking <strong>R</strong>ecords, <strong>E</strong>ngagements &amp; <strong>E</strong>vents.</p>
+    <p class="meta">Local-first GDPR records · port 4318 · FR/EN · version 0.1.0 (pre-release) · legal content 2026.12.19-brand.1</p>
+  </div>
+</header>
+<div class="page">
+
+<div class="notice">
+  <p><strong>Not legal advice.</strong> ASTRÉE MS helps you document your processing and prepare your decisions. It never sends anything for you and never replaces a human decision. <em>Ne constitue pas un conseil juridique.</em></p>
+</div>
+
+<h2>1. What ASTRÉE MS is for</h2>
+<p>ASTRÉE MS keeps the GDPR records of your organisation(s) and tells you which obligations apply, <strong>explaining every answer</strong>. Each field shows four layers, always visible — there is no « expert mode » that hides the technique:</p>
+<ol class="layers">
+  <li><strong>A simple question</strong> — « Why do you collect this data? »</li>
+  <li><strong>The exact legal term and its source</strong> — <em>Finalité du traitement</em>, art. 30.1.b, with the article extract.</li>
+  <li><strong>An explanation</strong> — what the law expects, an example, a counter-example, frequent mistakes.</li>
+  <li><strong>A check</strong> — a warning or a block, with the rule and the article.</li>
+</ol>
+<p>Underlined terms open the <strong>Definitions</strong> glossary: legal definition quoted word for word, article, source, simple explanation, example and counter-example.</p>
+
+<h2>2. First launch</h2>
+<p>One question: are you a DPO or GDPR referent of <strong>a single organisation</strong>, or of <strong>several</strong> (external DPO, shared DPO, firm)? Single mode hides the selector; multi mode adds an organisation selector in the header, a cross-organisation dashboard and strict data partitioning per organisation. You can switch from one to several at any time; going back requires a single remaining organisation.</p>
+<p>Then fill in <strong>Mon organisation</strong> once: identity, public-body status, EU establishment, workforce band, role(s) (controller, processor, both), default export language, DPO details (including CNIL declaration), EU representative if applicable, breach contact point. <strong>Parties</strong> (processors, sub-processors, clients, recipients, joint controllers) form a shared reference book with contract references and contractual alert delays.</p>
+
+<h2>3. The screens</h2>
+<p class="mono">ASTRÉE MS · Dashboard · Registers (Controller, Processor) · Breaches · Obligations · Definitions · organisation selector · FR/EN · profile</p>
+<table>
+  <tr><th>Screen</th><th>What you do there</th></tr>
+  <tr><td>Dashboard</td><td>Open breaches with countdowns (72 h CNIL, client delays), uncovered obligations, records to review, « validated by AI, not reviewed », DPIAs needed, pending AI proposals, keys expiring within 30 days, erasable items, register completeness</td></tr>
+  <tr><td>Registers → Controller (art. 30.1)</td><td>One record per processing, 11 steps, completeness gauge, draft saved at any time</td></tr>
+  <tr><td>Registers → Processor (art. 30.2)</td><td>One record per controller client and per category of processing</td></tr>
+  <tr><td>Breaches (art. 33–34)</td><td>One breach, two facets (controller / processor), ENISA severity, decisions, chronology</td></tr>
+  <tr><td>Obligations</td><td>Computed diagnosis — DPO, representative, registers, DPIA, contracts, transfers — each with its reasoning</td></tr>
+  <tr><td>Definitions</td><td>Searchable glossary linked from every underlined term</td></tr>
+  <tr><td>Keys / Proposals / Retention</td><td>API keys · AI writes awaiting approval · manual purge of expired items</td></tr>
+</table>
+
+<h2>4. Everyday workflows</h2>
+
+<h3>4.1 Controller records</h3>
+<p>Validate only when the art. 30 required fields are complete (name, purposes, data categories, recipients or « none », retention periods — « unlimited » is refused, security measures, art. 9.2 condition for sensitive data, guarantee for transfers outside the EU). Editing a validated record opens a <strong>revision draft</strong>; the validated version remains the reference. Review date defaults to validation + 1 year. A record validated by an AI key in direct mode carries the <span class="pill">Validated via AI</span> badge until a human marks it as reviewed (audited).</p>
+
+<h3>4.2 DPIA screening (art. 35)</h3>
+<p>ASTRÉE MS <strong>does not carry out DPIAs</strong>. It computes a conclusion with its trace, in order: CNIL mandatory list → art. 35.3 → CNIL exemption list → nine WP248 criteria (≥ 2 → <em>Necessary</em>; 1 → <em>To assess</em>; 0 → <em>Not required a priori</em>). High residual risk reminds you of the prior CNIL consultation (art. 36).</p>
+
+<h3>4.3 Breaches</h3>
+<ul>
+  <li><strong>Awareness</strong>: controller facet counts <strong>72 real hours</strong> (art. 33.1), robust to daylight-saving changes; processor facet counts each client's contractual delay (art. 33.2) — a processor never notifies the CNIL.</li>
+  <li><strong>Qualification</strong>: nature, circumstances, origin, processes affected, approximate numbers. <strong>Never type victims' identities</strong> — categories and numbers only.</li>
+  <li><strong>Severity (ENISA)</strong>: <span class="mono">SE = DPC × EI + CB</span>, each component explained; flags (&gt; 100 people, unintelligible data) shown without changing the score. The level is an aid; you may correct it with a justification.</li>
+  <li><strong>Decisions</strong>: notify the CNIL (suggested from <em>Medium</em>), communicate to people (suggested from <em>High</em>, art. 34.1) — each with a mandatory justification.</li>
+  <li><strong>Follow-up</strong>: timestamped chronology, measures, recorded notifications. Open → Closed; reopening is audited. A breach is never deleted before the end of retention.</li>
+</ul>
+
+<h3>4.4 CNIL notification — prepared, never sent</h3>
+<p>The breach's « Notification CNIL » tab is <strong>always in French</strong>. Pre-filled from the breach and the profile; covers the art. 33.3 base and the CNIL form fields. « Ready to notify » gauge, <strong>Copy</strong> button per block for the CNIL online service, PDF dossier, chained complementary notifications. <strong>ASTRÉE MS sends nothing: it prepares, you notify.</strong></p>
+
+<h3>4.5 Processor alert packages</h3>
+<p>One package <strong>per client</strong>, containing only that client's data: PDF in the client's language and JSON <span class="mono">astree.processor-alert/v1</span>. The breaches screen embeds an <strong>import panel</strong>: importing a package on the controller side creates a pre-filled breach whose 72 h start at the alert reception date (editable) — a controller is deemed aware when its processor informs it.</p>
+
+<h3>4.6 Working with your AI</h3>
+<p>Plug your assistant over <strong>MCP</strong> (Claude, Codex, Mistral Vibe, local model): each write scope is <strong>Direct</strong> or <strong>With approval</strong>, approved in the assistant (elicitation) or in ASTRÉE MS — the approval location (« in the assistant or in ASTRÉE MS » / « in ASTRÉE MS only ») is chosen per scope when creating the key. Or use <strong>copy-paste</strong>: « Préparer pour mon IA » copies the instruction, schema and guidance; « Coller la réponse de mon IA » saves the strictly validated JSON as a <strong>draft</strong>, never a validation. See <a href="MCP.md">MCP.md</a>.</p>
+<div class="notice">
+  <p><strong>Confidentiality warning:</strong> data read by a hosted assistant is transmitted to its model provider — itself a processing, possibly a transfer, to document. A local model is recommended for breaches.</p>
+</div>
+
+<h3>4.7 Retention and erasure</h3>
+<p>Default retention: <strong>5 years after closure</strong>, editable per organisation. Erasure is <strong>never automatic</strong>: interface button only, double confirmation, organisation administrator — neither API nor MCP. The audit keeps type, identifier, date and actor, without the erased content; an erasure report (PDF) is produced.</p>
+
+<h3>4.8 Backups and team sign-in</h3>
+<p><strong>Automatic backups</strong> run at startup then every 24 h by default, keeping the newest 12; manual backup and framed restore (integrity checks, API keys preserved) exist. Backups are <strong>not encrypted by the application</strong> — encrypt the disk or volume. In <strong>team mode</strong> (LDAP/OIDC, see <a href="AUTH.md">AUTH.md</a>), people sign in with their directory account and each organisation has <strong>members with roles</strong> (Reader, Writer, Validator, Organisation administrator), evaluated per organisation; sessions expire after 8 h of inactivity by default.</p>
+
+<h2>5. Languages</h2>
+<p>Interface FR/EN (header selector, remembered by the browser). GDPR texts in their official FR and EN versions; exports in the chosen language, <strong>except the CNIL notification dossier, always in French</strong>. API error messages follow <span class="mono">Accept-Language</span>.</p>
+
+<h2>6. Limits to keep in mind</h2>
+<ul>
+  <li>ASTRÉE MS <strong>prepares, it does not send</strong>; it <strong>does not carry out DPIAs</strong>.</li>
+  <li>Scores and obligation conclusions are <strong>decision aids</strong>, with sources shown.</li>
+  <li>Legal content is versioned and counter-verified before each release; some sources are still <strong>unverified / pending human review</strong> — current status in <a href="CONTENT.md">CONTENT.md</a>.</li>
+  <li>Backups are <strong>not encrypted</strong> by the application; encrypt the disk or volume.</li>
+  <li>This is a <strong>pre-release</strong> (0.1.0): no tag, release or published image yet; first public release planned as 1.0.0.</li>
+</ul>
+
+<p>Reference captures: <a href="../README.md#captures">README gallery</a> · <a href="VERIFICATION.md">verification evidence and complete local campaign</a>. All shown data is fictitious.</p>
+
+<footer>
+  ASTRÉE MS · MIT licence · local-first, no telemetry, no outbound network call at runtime ·
+  documentation: <a href="../README.md">README</a> · <a href="API.md">API</a> · <a href="MCP.md">MCP</a> · <a href="AUTH.md">AUTH</a> · <a href="MAINTENANCE.md">MAINTENANCE</a> · <a href="CONTENT.md">CONTENT</a> · <a href="VERIFICATION.md">VERIFICATION</a>
+</footer>
+</div>
+</body>
+</html>

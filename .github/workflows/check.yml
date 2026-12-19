@@ -1,0 +1,164 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Brand token contrast
+        run: npm run check:contrast
+      - run: npm run check
+      - run: npm run build
+      - name: Dependency audit (production dependencies, blocking on high)
+        run: npm run audit:deps
+
+  repo-preflight:
+    name: repo-preflight (fresh clone)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Fresh clone install, check and build
+        run: bash scripts/repo-preflight.sh "${GITHUB_WORKSPACE}"
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  gitleaks:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # full history: a secret removed in HEAD is still a leak
+          persist-credentials: false
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Workflow token is contents:read only; the scan result gates the job,
+          # PR comments would need pull-requests:write.
+          GITLEAKS_ENABLE_COMMENTS: 'false'
+          # Personal account (msafla): no GITLEAKS_LICENSE required.
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build image
+        run: docker build -t astree:ci .
+      - name: Trivy scan (blocking on fixable HIGH/CRITICAL)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: astree:ci
+          scanners: vuln,secret
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+      - name: Refuses a public URL without authentication
+        run: |
+          set +e
+          timeout 30 docker run --rm -e ASTREE_PUBLIC_URL=https://astree.example.com astree:ci
+          code=$?
+          set -e
+          # 0 = started and exited cleanly, 124 = still running when killed:
+          # both mean the refusal regressed. Any other non-zero = refused.
+          if [ "$code" -eq 0 ] || [ "$code" -eq 124 ]; then
+            echo "the image started exposed without authentication (exit $code)" >&2
+            exit 1
+          fi
+          echo "refused as expected (exit $code)"
+      - name: Run hardened container
+        run: |
+          docker run -d --name astree \
+            --read-only --tmpfs /tmp:size=64m \
+            --cap-drop ALL --security-opt no-new-privileges:true \
+            --pids-limit 128 -p 127.0.0.1:4318:4318 \
+            -v astree-data:/data astree:ci
+      - name: Wait for /health (max 60s)
+        run: |
+          for _ in $(seq 1 60); do
+            if curl -fsS -H 'Host: 127.0.0.1:4318' http://127.0.0.1:4318/health; then
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs astree
+          exit 1
+      - name: Foreign Host header is refused
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: evil.example:4318' http://127.0.0.1:4318/health)
+          case "$code" in
+            4??) ;;
+            *) echo "expected 4xx, got $code"; exit 1 ;;
+          esac
+      - name: Verify non-root user and hardening
+        run: |
+          test "$(docker inspect -f '{{.Config.User}}' astree:ci)" = "65532:65532"
+          test "$(docker inspect -f '{{.HostConfig.ReadonlyRootfs}}' astree)" = "true"
+          test "$(docker inspect -f '{{.HostConfig.CapDrop}}' astree)" = "[ALL]"
+      - name: Application code is not writable by the app user
+        run: |
+          ! docker exec astree /nodejs/bin/node -e "require('fs').appendFileSync('/app/package.json','x')"
+      - name: Wait for healthcheck healthy (max 90s)
+        run: |
+          for _ in $(seq 1 90); do
+            status="$(docker inspect -f '{{.State.Health.Status}}' astree)"
+            if [ "$status" = "healthy" ]; then
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs astree
+          exit 1
+      - name: MCP stdio handshake
+        run: |
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2026-07-28","capabilities":{},"clientInfo":{"name":"ci","version":"0.0.0"}}}' \
+            | timeout 20 docker exec -i astree /nodejs/bin/node dist/mcp/server.js \
+            | grep -q '"result"'
+      - name: MCP tools/list over stdio
+        run: |
+          {
+            printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2026-07-28","capabilities":{},"clientInfo":{"name":"ci","version":"0.0.0"}}}'
+            printf '%s\n' '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+            printf '%s\n' '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
+            sleep 5
+          } | timeout 30 docker exec -i astree /nodejs/bin/node dist/mcp/server.js \
+            | grep -q '"tools"'
+      - name: Logs and cleanup
+        if: always()
+        run: |
+          docker logs astree || true
+          docker rm -f astree || true

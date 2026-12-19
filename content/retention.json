@@ -1,0 +1,126 @@
+{
+  "id": "cnil-retention-referentials-v1",
+  "version": "2026.12.19",
+  "consultedAt": "2026-12-19",
+  "language": "fr",
+  "source": "https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees",
+  "offlineSource": "content/sources/cnil-retention.fr.txt",
+  "verificationStatus": "unverified",
+  "note": "Suggestions de durées issues des référentiels CNIL et d’obligations légales françaises, à contre-vérifier avant release. ASTRÉE MS n’impose aucune durée : la personne décide et documente (art. 5.1.e, 30.1.f). Les versions anglaises sont des traductions de travail ASTRÉE MS en attente de relecture. Ne constitue pas un conseil juridique.",
+  "entries": [
+    {
+      "id": "prospects-commerciaux",
+      "language": "fr",
+      "category": {
+        "fr": "Prospects (prospection commerciale)",
+        "en": "Prospects (commercial prospecting)"
+      },
+      "duration": {
+        "fr": "3 ans à compter du dernier contact",
+        "en": "3 years from the last contact"
+      },
+      "phase": "base active",
+      "legalReference": "Recommandation CNIL (référentiel des durées de conservation) — à confirmer",
+      "source": "https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees",
+      "consultedAt": "2026-12-19",
+      "version": "2026.12.19",
+      "verificationStatus": "unverified",
+      "verificationNote": "Durée de travail à contre-vérifier sur le référentiel CNIL ou le texte légal en vigueur avant toute release ; ne pas présenter comme une obligation légale ni un conseil juridique."
+    },
+    {
+      "id": "clients-relation-contractuelle",
+      "language": "fr",
+      "category": {
+        "fr": "Clients (relation contractuelle)",
+        "en": "Customers (contractual relationship)"
+      },
+      "duration": {
+        "fr": "Pendant toute la relation contractuelle, puis archivage intermédiaire selon les prescriptions légales applicables",
+        "en": "For the whole contractual relationship, then intermediate archiving according to applicable legal limitation periods"
+      },
+      "phase": "base active puis archivage intermédiaire",
+      "legalReference": "Principe de limitation de conservation (art. 5.1.e) et prescriptions légales applicables — à confirmer",
+      "source": "https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees",
+      "consultedAt": "2026-12-19",
+      "version": "2026.12.19",
+      "verificationStatus": "unverified",
+      "verificationNote": "Durée de travail à contre-vérifier sur le référentiel CNIL ou le texte legal en vigueur avant toute release ; ne pas présenter comme une obligation légale ni un conseil juridique."
+    },
+    {
+      "id": "candidatures-recrutement",
+      "language": "fr",
+      "category": {
+        "fr": "Candidatures (recrutement)",
+        "en": "Job applications (recruitment)"
+      },
+      "duration": {
+        "fr": "2 ans après le dernier contact",
+        "en": "2 years after the last contact"
+      },
+      "phase": "base active",
+      "legalReference": "Recommandation CNIL (référentiel des durées de conservation) — à confirmer",
+      "source": "https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees",
+      "consultedAt": "2026-12-19",
+      "version": "2026.12.19",
+      "verificationStatus": "unverified",
+      "verificationNote": "Durée de travail à contre-vérifier sur le référentiel CNIL ou le texte legal en vigueur avant toute release ; ne pas présenter comme une obligation légale ni un conseil juridique."
+    },
+    {
+      "id": "videosurveillance",
+      "language": "fr",
+      "category": {
+        "fr": "Images de vidéosurveillance",
+        "en": "CCTV images"
+      },
+      "duration": {
+        "fr": "1 mois au maximum, sauf procédure en cours",
+        "en": "1 month maximum, unless legal proceedings are ongoing"
+      },
+      "phase": "base active",
+      "legalReference": "Recommandation CNIL sur la vidéosurveillance — à confirmer",
+      "source": "https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees",
+      "consultedAt": "2026-12-19",
+      "version": "2026.12.19",
+      "verificationStatus": "unverified",
+      "verificationNote": "Durée de travail à contre-vérifier sur le référentiel CNIL ou le texte legal en vigueur avant toute release ; ne pas présenter comme une obligation légale ni un conseil juridique."
+    },
+    {
+      "id": "donnees-connexion-operateurs",
+      "language": "fr",
+      "category": {
+        "fr": "Données de connexion et de trafic (opérateurs)",
+        "en": "Connection and traffic data (operators)"
+      },
+      "duration": {
+        "fr": "1 an",
+        "en": "1 year"
+      },
+      "phase": "base active",
+      "legalReference": "Obligation légale française (art. L. 34-1 du CPCE) — texte à contre-vérifier ; ne pas généraliser hors champ des opérateurs",
+      "source": "https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees",
+      "consultedAt": "2026-12-19",
+      "version": "2026.12.19",
+      "verificationStatus": "unverified",
+      "verificationNote": "Durée de travail à contre-vérifier sur le référentiel CNIL ou le texte legal en vigueur avant toute release ; ne pas présenter comme une obligation légale ni un conseil juridique."
+    },
+    {
+      "id": "pieces-comptables",
+      "language": "fr",
+      "category": {
+        "fr": "Pièces comptables et factures",
+        "en": "Accounting records and invoices"
+      },
+      "duration": {
+        "fr": "10 ans",
+        "en": "10 years"
+      },
+      "phase": "archivage intermédiaire",
+      "legalReference": "Obligation légale comptable (art. L. 123-22 du code de commerce) — texte à contre-vérifier",
+      "source": "https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees",
+      "consultedAt": "2026-12-19",
+      "version": "2026.12.19",
+      "verificationStatus": "unverified",
+      "verificationNote": "Durée de travail à contre-vérifier sur le référentiel CNIL ou le texte legal en vigueur avant toute release ; ne pas présenter comme une obligation légale ni un conseil juridique."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ASTRÉE">
+  <path d="M8 34a24 9 0 1 0 48 0a24 9 0 1 0 -48 0Z" fill="none" stroke="#FFFFFF" stroke-width="2" transform="rotate(-18 32 34)"/>
+  <circle cx="52" cy="26" r="2.2" fill="#FFFFFF"/>
+  <path d="M30 21.5Q31.27 28.73 38.5 30Q31.27 31.27 30 38.5Q28.73 31.27 21.5 30Q28.73 28.73 30 21.5Z" fill="#04F06A"/>
+</svg>

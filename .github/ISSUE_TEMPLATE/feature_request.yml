@@ -1,0 +1,20 @@
+name: Évolution / Feature request
+description: Proposer une évolution / Suggest an improvement
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ASTRÉE MS est local-first et auto-hébergé : aucune instance hébergée, aucune démo en ligne (voir « Limites et hors périmètre » dans le README).
+        ASTRÉE MS is local-first and self-hosted: no hosted instance, no online demo (see the README's scope section).
+  - type: textarea
+    id: need
+    attributes:
+      label: Besoin / Need
+      description: Quel problème cherchez-vous à résoudre ? / What problem are you solving?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposition / Proposal

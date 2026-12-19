@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="ASTRÉE MS CONSULTING">
+  <style>
+    .star { fill: #451DC7; }
+    .dot { fill: #451DC7; }
+    @media (prefers-color-scheme: dark) {
+      .star { fill: #04F06A; }
+      .dot { fill: #FFFFFF; }
+    }
+  </style>
+  <path class="star" d="M8 1Q8.54 4.06 11.6 4.6Q8.54 5.14 8 8.2Q7.46 5.14 4.4 4.6Q7.46 4.06 8 1Z"/>
+  <circle class="dot" cx="3.2" cy="12.2" r="2.2"/>
+  <circle class="dot" cx="12.8" cy="12.2" r="2.2"/>
+</svg>

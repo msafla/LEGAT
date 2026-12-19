@@ -1,0 +1,44 @@
+ENISA severity methodology v1.0 reference extract
+Source: ENISA, Recommendations for a methodology of the assessment of severity of personal data breaches,
+Working Document v1.0, December 2013 (Greek and German authorities with ENISA).
+https://www.enisa.europa.eu/sites/default/files/publications/Data%20breach%20severity%20methodology_1.0.pdf
+Consulted on: 2026-12-19.
+Human verification pending against the official PDF (SPEC § 22.2 release checklist).
+The tables below are transcribed from SPEC § 8.2 (in-repo), which records a counter-check dated 19/12/2026.
+The methodology predates the GDPR (designed for the ePrivacy directive); scores have no legal scope.
+
+Formula (§ 2.2 and 3.2): SE = DPC × EI + CB
+EI corrects DPC by multiplication; CB can only increase the score.
+
+DPC (data processing context, Annex 1, table 1, p. 9-10). Final score between 1 and 4.
+If several categories are affected, the HIGHEST score is retained. Any base-score adjustment requires a written explanation.
+DPC bases: simple=1, behavioral=2, financial=3, sensitive=4
+- Simple data (identity, contact details, education, family life, career): base 1; adjustments -> 2 profiling or deducible social/financial situation; -> 3 assumptions about health, sex life, political or religious opinions; -> 4 vulnerable people or minors, security or physical/psychological state at stake.
+- Behavioral data (location, traffic, preferences, habits): base 2; -> 1 no substantial insight or public data; -> 3 detailed profile of daily life; -> 4 profile based on sensitive data.
+- Financial data (income, transactions, statements, cards, invoices, financial social benefits): base 3; -> 1 no substantial insight (mere customer status); -> 2 non-significant insight (account number alone); -> 4 complete information allowing fraud, or detailed social/financial profile.
+- Sensitive data (health, political opinions, sex life...): base 4; -> 1 no substantial insight or public data; -> 2 general assumptions; -> 3 assumptions about sensitive information.
+Context factors to explain (Annex 1, A2): volume, controller characteristics, data subject characteristics, known inaccuracy of data, public availability.
+Counter-check note: the "sensitive data -> 1" row of the document says "decreased by 1" while the resulting score is 1;
+the tool retains the RESULTING score (1), the only one consistent with base 4.
+
+EI (ease of identification, § 3.1.2 and Annex 2, p. 17-18): four linear levels, the highest applicable is retained.
+EI: negligible=0.25, limited=0.5, significant=0.75, maximum=1
+Annex 2 gives examples per identifier (full name, identification number, phone or address, email, photo, pseudonym), reused as teaching examples.
+
+CB (circumstances, § 3.1.3 and Annex 3, p. 19-20): points of each element ADD up. CB ranges from 0 to +2.
+- Confidentiality loss: 0 = exposure with no proof of illicit processing (lost computer, discarded hardware without erasure); +0.25 = disclosure to KNOWN recipients (misaddressed email, one customer accessing another account); +0.5 = disclosure to an UNKNOWN number of recipients (internet publication, P2P, resale).
+- Integrity loss: 0 = data altered with no incorrect use found, original recovered; +0.25 = altered, possibly used wrongly, recoverable; +0.5 = altered, possibly used wrongly, NOT recoverable.
+- Availability loss: 0 = recoverable without difficulty; +0.25 = TEMPORARY unavailability; +0.5 = PERMANENT unavailability.
+- Malicious intent: +0.5 = intentional action targeting the controller or data subjects.
+
+Levels (§ 3.2, p. 12):
+Levels: SE<2 low; 2<=SE<3 medium; 3<=SE<4 high; SE>=4 very high
+- Low: no effect, or a few inconveniences overcome without problem.
+- Medium: significant inconveniences, overcome despite some difficulties.
+- High: significant consequences, overcome with serious difficulties.
+- Very high: significant or even irreversible consequences, possibly insurmountable.
+
+Flags (§ 3.3), displayed without modifying the score: MORE THAN 100 DATA SUBJECTS; UNINTELLIGIBLE DATA
+(strong encryption, key not compromised). The second refers to the Art. 34.3.a exception.
+
+ASTRÉE suggestion thresholds (Medium, High) for step 4 decisions are an ASTRÉE choice, not ENISA.

@@ -1,0 +1,44 @@
+Copie hors ligne de travail pour la contre-vérification du modèle de colonnes de registre ; relecture humaine en attente.
+Source : CNIL, « Le registre des activités de traitement » — https://www.cnil.fr/fr/RGPD-le-registre-des-activites-de-traitement
+Modèle tableur CNIL (ODS) : https://www.cnil.fr/sites/cnil/files/atoms/files/registre-traitement-simplifie.ods
+- Consulté le : 2026-12-19. Version du contenu : 2026.12.19.
+
+ATTENTION : les colonnes ci-dessous sont alignées sur SPEC § 6.1 et § 7 (content/register-model.json,
+statut pending_human_review), pas retranscrites depuis le modèle tableur CNIL en vigueur.
+Action requise à chaque release : télécharger le modèle CNIL, confirmer chaque colonne et l’ordre,
+puis mettre à jour content/register-model.json (SPEC § 19.1, § 19.2, § 22.2).
+
+Registre controller (art. 30.1) :
+- [rt-name] Nom du traitement -> name
+- [rt-controller] Responsable du traitement (organisation) -> name (organisation.name)
+- [rt-joint-controllers] Responsables conjoints -> jointControllerIds
+- [rt-purposes] Finalités -> purposes
+- [rt-legal-basis] Base légale par finalité -> purposes (purposes[].legalBasis)
+- [rt-core-activity] Activité de base de l’organisation -> purposes (purposes[].coreActivity)
+- [rt-data-subjects] Catégories de personnes concernées -> dataSubjectCategories
+- [rt-vulnerable] Personnes vulnérables -> vulnerablePeople
+- [rt-minors] Mineurs -> minors
+- [rt-volume] Volume estimé (tranches) -> volumeBand
+- [rt-data-categories] Catégories de données -> dataCategories
+- [rt-sensitive] Données sensibles et condition de l’article 9.2 -> dataCategories (dataCategories[].sensitive, dataCategories[].article92Condition)
+- [rt-infraction] Données d’infraction et fondement (art. 10) -> dataCategories (dataCategories[].infraction, dataCategories[].infractionBasis)
+- [rt-source] Source des données -> source
+- [rt-recipients] Destinataires (ou « aucun ») -> recipientNames (recipientNames, recipientIds, noRecipients)
+- [rt-processors] Sous-traitants -> processorIds
+- [rt-transfers] Transferts hors UE et garanties -> transfers
+- [rt-retentions] Durées de conservation par catégorie -> retentions
+- [rt-security] Mesures de sécurité -> securityMeasures
+- [rt-dpia] AIPD : référence, date, risque résiduel élevé -> dpiaReference (dpiaReference, dpiaDate, residualHighRisk)
+- [rt-review] Date de revue -> reviewDate
+
+Registre processor (art. 30.2) :
+- [st-processor] Sous-traitant (organisation), DPO, représentant -> name (organisation.name, organisation.dpo, organisation.representative)
+- [st-client] Client responsable, son DPO, son représentant -> clientId (clientId, clientDpo, clientRepresentative)
+- [st-categories] Catégories de traitements effectuées pour le compte du client -> processingCategories
+- [st-subprocessors] Sous-traitants ultérieurs -> subprocessorIds
+- [st-authorization] Type et date d’autorisation -> authorizationType (authorizationType, authorizationDate)
+- [st-transfers] Transferts hors UE et garanties -> transfers
+- [st-security] Mesures de sécurité -> securityMeasures
+- [st-contract] Contrat : référence, date, clauses de l’article 28.3 -> contractReference (contractReference, contractDate, article283Clauses)
+- [st-alert] Délai contractuel d’alerte en cas de violation (heures) -> alertHours
+- [st-review] Date de revue -> reviewDate

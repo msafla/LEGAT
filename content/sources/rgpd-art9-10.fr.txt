@@ -1,0 +1,9 @@
+Extrait hors ligne de référence pour la contre-vérification des contenus ; relecture humaine en attente.
+Source : Règlement (UE) 2016/679 (RGPD), articles 9 et 10, version française — https://eur-lex.europa.eu/eli/reg/2016/679/oj
+Consulté le : 2026-12-19. Version : 2016/679.
+À contre-vérifier mot pour mot sur EUR-Lex avant toute release (SPEC § 22.2).
+Note 9.1 : la citation existante porte « ainsi que le traitement des données génétiques, des données biométriques » ; vérifier sur EUR-Lex la variante exacte (« de données génétiques, de données biométriques… ») et le début de phrase.
+
+[9.1] les données à caractère personnel révélant l’origine raciale ou ethnique, les opinions politiques, les convictions religieuses ou philosophiques ou l’appartenance syndicale, ainsi que le traitement des données génétiques, des données biométriques aux fins d’identifier une personne physique de manière unique, des données concernant la santé ou des données concernant la vie sexuelle ou l’orientation sexuelle d’une personne physique
+
+[10] le traitement de données à caractère personnel relatives aux condamnations pénales et aux infractions ou à des mesures de sûreté connexes sur le fondement de l’article 6, paragraphe 1, n’est effectué que sous le contrôle de l’autorité publique ou lorsque le traitement est autorisé par le droit de l’Union ou le droit d’un État membre qui prévoit des garanties appropriées

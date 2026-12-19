@@ -1,0 +1,134 @@
+{
+  "version": "2026.12.19-brand.1",
+  "consultedAt": "2026-12-19",
+  "sources": [
+    {
+      "id": "eur-lex-rgpd",
+      "language": "fr",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "consultedAt": "2026-12-19",
+      "version": "2016/679",
+      "offlineSource": "content/sources/rgpd-art4.fr.txt",
+      "verificationStatus": "pending_human_review"
+    },
+    {
+      "id": "eur-lex-rgpd-en",
+      "language": "en",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "consultedAt": "2026-12-19",
+      "version": "2016/679",
+      "offlineSource": "content/sources/rgpd-art4.en.txt",
+      "verificationStatus": "pending_human_review"
+    },
+    {
+      "id": "enisa-severity-methodology",
+      "language": "en",
+      "source": "https://www.enisa.europa.eu/sites/default/files/publications/Data%20breach%20severity%20methodology_1.0.pdf",
+      "consultedAt": "2026-12-19",
+      "version": "1.0",
+      "offlineSource": "content/sources/enisa-methodology.txt",
+      "verificationStatus": "pending_human_review"
+    },
+    {
+      "id": "cnil-aipd-lists",
+      "language": "fr",
+      "source": "https://www.cnil.fr/fr/lindicateur-aipd",
+      "consultedAt": "2026-12-19",
+      "version": "2018-327+2019-118",
+      "verificationStatus": "unverified",
+      "offlineSource": "content/sources/cnil-aipd-lists.txt"
+    },
+    {
+      "id": "wp248",
+      "language": "en",
+      "source": "https://ec.europa.eu/newsroom/article29/items/611236",
+      "consultedAt": "2026-12-19",
+      "version": "WP248rev.01",
+      "verificationStatus": "pending_human_review",
+      "offlineSource": "content/sources/wp248.en.txt"
+    },
+    {
+      "id": "eur-lex-rgpd-art9-10",
+      "language": "fr",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "consultedAt": "2026-12-19",
+      "version": "2016/679",
+      "offlineSource": "content/sources/rgpd-art9-10.fr.txt",
+      "verificationStatus": "pending_human_review"
+    },
+    {
+      "id": "eur-lex-rgpd-art9-10-en",
+      "language": "en",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "consultedAt": "2026-12-19",
+      "version": "2016/679",
+      "offlineSource": "content/sources/rgpd-art9-10.en.txt",
+      "verificationStatus": "pending_human_review"
+    },
+    {
+      "id": "eur-lex-rgpd-art33-35",
+      "language": "fr",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "consultedAt": "2026-12-19",
+      "version": "2016/679",
+      "offlineSource": "content/sources/rgpd-art33-35.fr.txt",
+      "verificationStatus": "pending_human_review"
+    },
+    {
+      "id": "eur-lex-rgpd-art33-35-en",
+      "language": "en",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "consultedAt": "2026-12-19",
+      "version": "2016/679",
+      "offlineSource": "content/sources/rgpd-art33-35.en.txt",
+      "verificationStatus": "pending_human_review"
+    },
+    {
+      "id": "wp248-fr",
+      "language": "fr",
+      "source": "https://ec.europa.eu/newsroom/article29/items/611236",
+      "consultedAt": "2026-12-19",
+      "version": "WP248rev.01",
+      "offlineSource": "content/sources/wp248.fr.txt",
+      "verificationStatus": "pending_human_review"
+    },
+    {
+      "id": "cnil-retention-referentials",
+      "language": "fr",
+      "source": "https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees",
+      "consultedAt": "2026-12-19",
+      "version": "2026.12.19",
+      "offlineSource": "content/sources/cnil-retention.fr.txt",
+      "verificationStatus": "unverified"
+    },
+    {
+      "id": "cnil-notification-form",
+      "language": "fr",
+      "source": "https://www.cnil.fr/fr/services-en-ligne/notifier-une-violation-de-donnees-personnelles",
+      "consultedAt": "2026-12-19",
+      "version": "2026.12.19",
+      "offlineSource": "content/sources/cnil-notification-form.txt",
+      "verificationStatus": "pending_human_review"
+    },
+    {
+      "id": "cnil-register-model",
+      "language": "fr",
+      "source": "https://www.cnil.fr/fr/RGPD-le-registre-des-activites-de-traitement",
+      "consultedAt": "2026-12-19",
+      "version": "2026.12.19",
+      "offlineSource": "content/sources/cnil-register-model.txt",
+      "verificationStatus": "pending_human_review"
+    }
+  ],
+  "definitions": {
+    "fr": "content/definitions.fr.json",
+    "en": "content/definitions.en.json"
+  },
+  "enisa": "content/enisa.json",
+  "aipd": "content/aipd.json",
+  "fieldHelp": "content/field-help.json",
+  "retention": "content/retention.json",
+  "notificationMap": "content/cnil-notification-map.json",
+  "registerModel": "content/register-model.json",
+  "verificationNotes": "content/verification-notes.json"
+}

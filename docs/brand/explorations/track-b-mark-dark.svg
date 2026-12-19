@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ASTRÉE">
+  <circle cx="45" cy="40" r="2.6" fill="#FFFFFF"/>
+  <circle cx="38" cy="50" r="2" fill="#FFFFFF"/>
+  <circle cx="50" cy="52" r="1.7" fill="#FFFFFF"/>
+  <path d="M26 15Q27.35 22.65 35 24Q27.35 25.35 26 33Q24.65 25.35 17 24Q24.65 22.65 26 15Z" fill="#04F06A"/>
+</svg>

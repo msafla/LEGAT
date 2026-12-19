@@ -1,0 +1,17 @@
+Copie hors ligne de travail pour la contre-vérification des durées de conservation ; relecture humaine en attente.
+Source : CNIL, « Les durées de conservation des données » — https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees
+- Consulté le : 2026-12-19. Version du contenu : 2026.12.19.
+
+ATTENTION : les durées ci-dessous sont des valeurs de travail ASTRÉE marquées « unverified » dans content/retention.json.
+Elles n’ont pas été retranscrites depuis le référentiel CNIL en vigueur. Ne pas les présenter comme des obligations légales.
+Action requise avant release : contre-vérification humaine de chaque durée sur le référentiel CNIL et les textes cités,
+puis passage des statuts en « pending_human_review » puis « verified » (SPEC § 22.2).
+
+Durées de travail reprises de content/retention.json (statut unverified) :
+
+[prospects-commerciaux] 3 ans à compter du dernier contact
+[clients-relation-contractuelle] Pendant toute la relation contractuelle, puis archivage intermédiaire selon les prescriptions légales applicables
+[candidatures-recrutement] 2 ans après le dernier contact
+[videosurveillance] 1 mois au maximum, sauf procédure en cours
+[donnees-connexion-operateurs] 1 an
+[pieces-comptables] 10 ans

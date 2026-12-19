@@ -1,0 +1,274 @@
+{
+  "id": "verification-notes-v1",
+  "version": "2026.12.19",
+  "consultedAt": "2026-12-19",
+  "language": "fr",
+  "note": "Registre explicite des notes de contre-vérification pour tout élément « unverified » ou « pending_human_review » (SPEC § 22.2). Les schémas zod stricts des fichiers existants n’autorisent pas de champ de note en ligne : ce registre la porte. Aucun élément ne doit passer en « verified » sans double contrôle indépendant (agent + personne) consigné en release.",
+  "entries": [
+    {
+      "target": "content/definitions.fr.json#donnee_personnelle (et definitions.en.json#donnee_personnelle)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.1) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#traitement (et definitions.en.json#traitement)",
+      "status": "pending_human_review",
+      "note": "Span 4.2 tronqué (« appliquées à des données à caractère personnel ») : le texte officiel se poursuit ; confirmer le span exact sur EUR-Lex avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#profilage (et definitions.en.json#profilage)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.4) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#pseudonymisation (et definitions.en.json#pseudonymisation)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.5) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#responsable_traitement (et definitions.en.json#responsable_traitement)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.7) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#sous_traitant (et definitions.en.json#sous_traitant)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.8) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#destinataire (et definitions.en.json#destinataire)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.9) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#tiers (et definitions.en.json#tiers)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.10) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#consentement (et definitions.en.json#consentement)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.11) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#violation_donnees (et definitions.en.json#violation_donnees)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.12) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#donnees_sensibles (et definitions.en.json#donnees_sensibles)",
+      "status": "pending_human_review",
+      "note": "Citation 9.1 à contre-vérifier mot pour mot : variante possible « ainsi que le traitement de données génétiques, de données biométriques… » et début de phrase à confirmer sur EUR-Lex."
+    },
+    {
+      "target": "content/definitions.fr.json#aipd (et definitions.en.json#aipd)",
+      "status": "pending_human_review",
+      "note": "Formulation de travail ASTRÉE MS, PAS une citation mot pour mot vérifiée de l’art. 35.1 ; la remplacer par le texte exact EUR-Lex avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#grande_echelle (et definitions.en.json#grande_echelle)",
+      "status": "pending_human_review",
+      "note": "Paraphrase de travail de WP248rev.01 (pas une citation vérifiée) ; remplacer par le passage exact, version FR du CEPD si disponible. URL source corrigée vers la notice WP248."
+    },
+    {
+      "target": "content/definitions.fr.json#notification (et definitions.en.json#notification)",
+      "status": "pending_human_review",
+      "note": "Formulation de travail ASTRÉE MS, PAS une citation mot pour mot vérifiée de l’art. 33.1 ; la remplacer par le texte exact EUR-Lex avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#communication (et definitions.en.json#communication)",
+      "status": "pending_human_review",
+      "note": "Formulation de travail ASTRÉE MS, PAS une citation mot pour mot vérifiée de l’art. 34.1 ; la remplacer par le texte exact EUR-Lex avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#limitation (et definitions.en.json#limitation)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.3) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#fichier (et definitions.en.json#fichier)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.6) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#donnees_genetiques (et definitions.en.json#donnees_genetiques)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.13) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#donnees_biometriques (et definitions.en.json#donnees_biometriques)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.14) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#donnees_sante (et definitions.en.json#donnees_sante)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.15) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#representant (et definitions.en.json#representant)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.17) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#entreprise (et definitions.en.json#entreprise)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art4.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 4.18) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#donnees_infraction (et definitions.en.json#donnees_infraction)",
+      "status": "pending_human_review",
+      "note": "Citation hors ligne présente dans content/sources/rgpd-art9-10.fr.txt ; à contre-vérifier mot pour mot sur la source officielle (art. 10) avant release, puis passer en « verified » (SPEC § 22.2)."
+    },
+    {
+      "target": "content/definitions.fr.json#anonymisation (et definitions.en.json#anonymisation)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. considérant 26) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#base_legale (et definitions.en.json#base_legale)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 6) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#interet_legitime (et definitions.en.json#interet_legitime)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 6.1.f) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#finalite (et definitions.en.json#finalite)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 5.1.b, 30.1.b) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#minimisation (et definitions.en.json#minimisation)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 5.1.c) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#duree_conservation (et definitions.en.json#duree_conservation)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 5.1.e, 30.1.f) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#responsables_conjoints (et definitions.en.json#responsables_conjoints)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 26) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#sous_traitant_ulterieur (et definitions.en.json#sous_traitant_ulterieur)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 28.2, 28.4) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#dpo (et definitions.en.json#dpo)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 37 à 39) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#risque_eleve (et definitions.en.json#risque_eleve)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 35, 36) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#activite_de_base (et definitions.en.json#activite_de_base)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 37.1) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#etablissement_principal (et definitions.en.json#etablissement_principal)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 4.16) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#autorite_controle_concernee (et definitions.en.json#autorite_controle_concernee)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 4.22) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#traitement_transfrontalier (et definitions.en.json#traitement_transfrontalier)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 4.23) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#transfert_hors_ue (et definitions.en.json#transfert_hors_ue)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 44 à 49) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#decision_adequation (et definitions.en.json#decision_adequation)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 45) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#cct (et definitions.en.json#cct)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 46.2.c) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#bcr (et definitions.en.json#bcr)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 47) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#dpf (et definitions.en.json#dpf)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 45) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#autorite_chef_de_file (et definitions.en.json#autorite_chef_de_file)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 56) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#confidentialite (et definitions.en.json#confidentialite)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 5.1.f, 32) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#integrite (et definitions.en.json#integrite)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 5.1.f, 32) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/definitions.fr.json#disponibilite (et definitions.en.json#disponibilite)",
+      "status": "pending_human_review",
+      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 5.1.f, 32) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+    },
+    {
+      "target": "content/aipd.json",
+      "status": "unverified",
+      "note": "Listes CNIL (délib. 2018-327 obligatoire, 2019-118 exemption) NON retranscrites : les questions sont des formulations génériques de travail. Retranscription humaine requise. Critères WP248 alignés sur DpiaCriterionSchema (9/9). Libellés de critères en FR uniquement : ajouter des libellés EN exige une évolution du schéma AipdContentSchema (src/shared/content.ts)."
+    },
+    {
+      "target": "content/enisa.json + content/sources/enisa-methodology.txt",
+      "status": "pending_human_review",
+      "note": "Barème ENISA v1.0 transcrit depuis SPEC § 8.2 (contre-vérification déclarée au 19/12/2026 dans SPEC) ; contre-vérification humaine sur le PDF officiel requise à chaque release. Note conservée sur la ligne « données sensibles → 1 » (score obtenu retenu)."
+    },
+    {
+      "target": "content/field-help.json",
+      "status": "pending_human_review",
+      "note": "40 champs cœur RT/ST/violation/AIPD × FR/EN × 4 couches (question, terme+article, explication+exemples, contrôle). La couche « control » n’est pas exposée par le type FieldHelp de src/server/core/content.ts : l’afficher dans l’UI/API exige une évolution source (hors périmètre de cette mise à jour de contenus)."
+    },
+    {
+      "target": "content/retention.json",
+      "status": "unverified",
+      "note": "6 durées de travail (prospects, clients, candidatures, vidéosurveillance, données de connexion, pièces comptables) NON contre-vérifiées sur le référentiel CNIL en vigueur ; ne pas afficher comme obligations légales. Versions EN = traductions de travail ASTRÉE MS."
+    },
+    {
+      "target": "content/cnil-notification-map.json",
+      "status": "pending_human_review",
+      "note": "25 champs de CnilNotificationInputSchema mappés vers le formulaire CNIL (22 champs formulaire + 3 champs de suivi interne). Intitulés à confirmer sur le téléservice en vigueur à chaque release (SPEC § 9)."
+    },
+    {
+      "target": "content/register-model.json",
+      "status": "pending_human_review",
+      "note": "31 colonnes (21 registre RT art. 30.1, 10 registre ST art. 30.2) alignées sur SPEC § 6.1/§ 7 ; correspondance exacte avec le modèle tableur CNIL (ODS) à confirmer à chaque release (SPEC § 19)."
+    },
+    {
+      "target": "content/manifest.json",
+      "status": "pending_human_review",
+      "note": "retention.json, cnil-notification-map.json et register-model.json ne sont PAS référencés dans le manifeste : ContentManifestSchema est strict (src/shared/content.ts). Les y ajouter + chargeurs zod + routes nécessite une évolution source, signalée ici sans modification du code. URL https://www.cnil.fr/fr/lindicateur-aipd (source cnil-aipd-lists) à confirmer ; page listes confirmée : https://www.cnil.fr/fr/listes-des-traitements-pour-lesquels-une-aipd-est-requise-ou-non."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+Copie hors ligne de travail pour la contre-vérification des listes AIPD de la CNIL ; relecture humaine en attente.
+Sources :
+- Liste obligatoire (délibération n° 2018-327) : https://www.cnil.fr/fr/analyse-dimpact-relative-la-protection-des-donnees-publication-dune-liste-des-traitements-pour
+- Liste d’exemption (délibération n° 2019-118) : https://www.cnil.fr/fr/liste-traitements-aipd-non-requise
+- Page « Listes des traitements pour lesquels une AIPD est requise ou non » : https://www.cnil.fr/fr/listes-des-traitements-pour-lesquels-une-aipd-est-requise-ou-non
+- Consulté le : 2026-12-19.
+
+ATTENTION : le contenu exact des deux délibérations n’a PAS été retranscrit hors ligne.
+Les questions ci-dessous sont des formulations de travail ASTRÉE marquées « unverified » dans content/aipd.json ;
+elles ne doivent pas être présentées comme le texte des délibérations.
+Action requise avant release : retranscription humaine des types de traitement des deux listes,
+puis passage des statuts en « pending_human_review » puis « verified » (SPEC § 11.1, § 22.2).
+Note : l’URL https://www.cnil.fr/fr/lindicateur-aipd utilisée dans manifest.json est à confirmer ;
+la page listes ci-dessus est la référence confirmée à la date de consultation.
+
+Questions de travail reprises de content/aipd.json (statut unverified) :
+
+- Le traitement effectue-t-il une évaluation systématique et approfondie avec profilage produisant des effets juridiques ou similaires ?
+- Le traitement porte-t-il sur des données sensibles ou d’infraction à grande échelle ?
+- Le traitement correspond-il à un type expressément visé par la liste d’exemption CNIL (délibération n° 2019-118) ?

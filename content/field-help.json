@@ -1,0 +1,1125 @@
+{
+  "version": "2026.12.19",
+  "fields": {
+    "name": {
+      "fr": {
+        "question": "Quel est le nom du traitement ?",
+        "term": "Nom du traitement",
+        "article": "30.1.a",
+        "explanation": "Donnez un intitulé précis et compréhensible.",
+        "example": "Gestion des candidatures",
+        "counterexample": "Divers",
+        "control": {
+          "kind": "warning",
+          "text": "Avertissement non bloquant si l’intitulé est vague (« gestion », « divers », moins de 4 mots) — contrôle pédagogique ASTRÉE MS (§ 6.2).",
+          "article": "30.1.a"
+        }
+      },
+      "en": {
+        "question": "What is the processing operation called?",
+        "term": "Processing name",
+        "article": "30.1.a",
+        "explanation": "Use a precise, understandable title.",
+        "example": "Recruitment applications",
+        "counterexample": "Miscellaneous",
+        "control": {
+          "kind": "warning",
+          "text": "Non-blocking warning if the title is vague (\"management\", \"miscellaneous\", fewer than 4 words) — ASTRÉE MS teaching control (§ 6.2).",
+          "article": "30.1.a"
+        }
+      }
+    },
+    "purposes": {
+      "fr": {
+        "question": "Pourquoi collectez-vous ces données ?",
+        "term": "Finalité du traitement",
+        "article": "30.1.b",
+        "explanation": "La finalité doit être déterminée, explicite et légitime.",
+        "example": "Évaluer les candidatures pour pourvoir un poste",
+        "counterexample": "Gestion",
+        "control": {
+          "kind": "warning",
+          "text": "Avertissement non bloquant si la finalité est vague (« gestion », « divers », « autres », moins de 4 mots) (§ 6.2).",
+          "article": "30.1.b, 5.1.b"
+        }
+      },
+      "en": {
+        "question": "Why do you collect this data?",
+        "term": "Processing purpose",
+        "article": "30.1.b",
+        "explanation": "The purpose must be determined, explicit and legitimate.",
+        "example": "Assess applications to fill a position",
+        "counterexample": "Management",
+        "control": {
+          "kind": "warning",
+          "text": "Non-blocking warning if the purpose is vague (\"management\", \"miscellaneous\", \"other\", fewer than 4 words) (§ 6.2).",
+          "article": "30.1.b, 5.1.b"
+        }
+      }
+    },
+    "legalBasis": {
+      "fr": {
+        "question": "Sur quel fondement juridique repose chaque finalité ?",
+        "term": "Base légale du traitement",
+        "article": "6",
+        "explanation": "Choisissez l’une des six bases de l’article 6.1 pour chaque finalité ; si intérêt légitime, décrivez l’intérêt poursuivi ; si obligation légale, citez le texte.",
+        "example": "Mesures précontractuelles pour une candidature",
+        "counterexample": "Aucun fondement choisi",
+        "control": {
+          "kind": "warning",
+          "text": "Le consentement comme base pour des salariés ou candidats déclenche un avertissement pédagogique ; l’intérêt légitime sans intérêt décrit aussi (§ 6.2). Conseillé, non bloquant (hors art. 30).",
+          "article": "6, 6.1.f"
+        }
+      },
+      "en": {
+        "question": "Which legal basis supports each purpose?",
+        "term": "Legal basis of the processing",
+        "article": "6",
+        "explanation": "Choose one of the six Article 6(1) bases for each purpose; for legitimate interest, describe the interest pursued; for legal obligation, cite the text.",
+        "example": "Pre-contractual measures for an application",
+        "counterexample": "No basis chosen",
+        "control": {
+          "kind": "warning",
+          "text": "Consent as the basis for employees or candidates triggers a teaching warning; undocumented legitimate interest too (§ 6.2). Advised, non-blocking (outside Art. 30).",
+          "article": "6, 6.1.f"
+        }
+      }
+    },
+    "dataSubjectCategories": {
+      "fr": {
+        "question": "Quelles catégories de personnes sont concernées ?",
+        "term": "Catégories de personnes concernées",
+        "article": "30.1.c",
+        "explanation": "Clients, prospects, salariés, candidats… listez les catégories, pas les individus.",
+        "example": "Candidats à un poste",
+        "counterexample": "« Tout le monde »",
+        "control": {
+          "kind": "blocking",
+          "text": "Au moins une catégorie est requise pour valider la fiche (§ 6.1).",
+          "article": "30.1.c"
+        }
+      },
+      "en": {
+        "question": "Which categories of data subjects are concerned?",
+        "term": "Data subject categories",
+        "article": "30.1.c",
+        "explanation": "Customers, prospects, employees, candidates… list categories, not individuals.",
+        "example": "Job candidates",
+        "counterexample": "\"Everyone\"",
+        "control": {
+          "kind": "blocking",
+          "text": "At least one category is required to validate the record (§ 6.1).",
+          "article": "30.1.c"
+        }
+      }
+    },
+    "dataCategories": {
+      "fr": {
+        "question": "Quelles catégories de données traitez-vous ?",
+        "term": "Catégories de données",
+        "article": "30.1.c, 9, 10",
+        "explanation": "Distinguez les données simples, sensibles et relatives aux infractions.",
+        "example": "Identité et coordonnées",
+        "counterexample": "Toutes les données",
+        "control": {
+          "kind": "blocking",
+          "text": "Bloquant pour valider : une donnée sensible (art. 9) exige une condition de l’article 9.2 documentée ; une donnée d’infraction (art. 10) exige un fondement (§ 6.2).",
+          "article": "9.2, 10"
+        }
+      },
+      "en": {
+        "question": "Which data categories do you process?",
+        "term": "Data categories",
+        "article": "30.1.c, 9, 10",
+        "explanation": "Distinguish simple, sensitive and criminal-offence data.",
+        "example": "Identity and contact details",
+        "counterexample": "All data",
+        "control": {
+          "kind": "blocking",
+          "text": "Blocking for validation: sensitive data (Art. 9) require a documented Article 9.2 condition; criminal-offence data (Art. 10) require a basis (§ 6.2).",
+          "article": "9.2, 10"
+        }
+      }
+    },
+    "source": {
+      "fr": {
+        "question": "D’où viennent les données ?",
+        "term": "Source des données",
+        "article": "14",
+        "explanation": "Personne concernée, tiers, source publique ou mixte : cela détermine les mentions d’information à fournir.",
+        "example": "Collecte directe auprès de la personne",
+        "counterexample": "Source inconnue non documentée",
+        "control": {
+          "kind": "info",
+          "text": "Champ non bloquant, mais les mentions de l’article 14 sont attendues lorsque les données ne sont pas collectées auprès de la personne concernée (§ 6.1, étape 6).",
+          "article": "13, 14"
+        }
+      },
+      "en": {
+        "question": "Where does the data come from?",
+        "term": "Data source",
+        "article": "14",
+        "explanation": "Data subject, third party, public source or mixed: this determines the information notices to provide.",
+        "example": "Collected directly from the data subject",
+        "counterexample": "Undocumented unknown source",
+        "control": {
+          "kind": "info",
+          "text": "Non-blocking field, but Article 14 notices are expected when data are not collected from the data subject (§ 6.1, step 6).",
+          "article": "13, 14"
+        }
+      }
+    },
+    "recipients": {
+      "fr": {
+        "question": "Qui reçoit les données ?",
+        "term": "Destinataires",
+        "article": "30.1.d",
+        "explanation": "Destinataires internes ou externes ; cochez « aucun » si personne ne reçoit les données.",
+        "example": "Le service paie et l’hébergeur",
+        "counterexample": "« Tous les services » sans précision",
+        "control": {
+          "kind": "blocking",
+          "text": "Au moins un destinataire ou la case « aucun destinataire » est requis pour valider (§ 6.1, étape 7).",
+          "article": "30.1.d"
+        }
+      },
+      "en": {
+        "question": "Who receives the data?",
+        "term": "Recipients",
+        "article": "30.1.d",
+        "explanation": "Internal or external recipients; tick \"none\" if nobody receives the data.",
+        "example": "The payroll department and the host",
+        "counterexample": "\"All departments\" with no detail",
+        "control": {
+          "kind": "blocking",
+          "text": "At least one recipient or the \"no recipients\" tickbox is required to validate (§ 6.1, step 7).",
+          "article": "30.1.d"
+        }
+      }
+    },
+    "transfers": {
+      "fr": {
+        "question": "Les données sortent-elles de l’Union européenne ?",
+        "term": "Transferts hors UE et garanties",
+        "article": "30.1.e, 30.2.c, 44 à 49",
+        "explanation": "Pour chaque transfert : pays, destinataire et garantie (adéquation, CCT, BCR, DPF, dérogation de l’article 49).",
+        "example": "États-Unis, prestataire certifié DPF",
+        "counterexample": "Transfert sans garantie",
+        "control": {
+          "kind": "blocking",
+          "text": "Bloquant pour valider : tout transfert hors UE sans garantie documentée (§ 6.2).",
+          "article": "44 à 49"
+        }
+      },
+      "en": {
+        "question": "Does data leave the European Union?",
+        "term": "Transfers outside the EU and safeguards",
+        "article": "30.1.e, 30.2.c, 44 to 49",
+        "explanation": "For each transfer: country, recipient and safeguard (adequacy, SCC, BCR, DPF, Article 49 derogation).",
+        "example": "United States, DPF-certified provider",
+        "counterexample": "Transfer with no safeguard",
+        "control": {
+          "kind": "blocking",
+          "text": "Blocking for validation: any transfer outside the EU with no documented safeguard (§ 6.2).",
+          "article": "44 to 49"
+        }
+      }
+    },
+    "retentions": {
+      "fr": {
+        "question": "Combien de temps conservez-vous chaque catégorie ?",
+        "term": "Durée de conservation",
+        "article": "30.1.f",
+        "explanation": "La durée doit être limitée et avoir un point de départ.",
+        "example": "Deux ans après le dernier contact",
+        "counterexample": "Illimitée",
+        "control": {
+          "kind": "blocking",
+          "text": "Bloquant : la durée « illimitée » est refusée ; un point de départ est attendu (§ 6.2). Des suggestions issues des référentiels CNIL sont proposées, à confirmer (content/retention.json, statut unverified).",
+          "article": "30.1.f, 5.1.e"
+        }
+      },
+      "en": {
+        "question": "How long do you retain each category?",
+        "term": "Retention period",
+        "article": "30.1.f",
+        "explanation": "The period must be limited and have a starting point.",
+        "example": "Two years after the last contact",
+        "counterexample": "Unlimited",
+        "control": {
+          "kind": "blocking",
+          "text": "Blocking: \"unlimited\" retention is refused; a starting point is expected (§ 6.2). Suggestions from CNIL referentials are offered, to be confirmed (content/retention.json, unverified status).",
+          "article": "30.1.f, 5.1.e"
+        }
+      }
+    },
+    "securityMeasures": {
+      "fr": {
+        "question": "Quelles mesures de sécurité protègent les données ?",
+        "term": "Mesures de sécurité",
+        "article": "30.1.g, 30.2.d, 32",
+        "explanation": "Mesures techniques et organisationnelles : contrôle d’accès, chiffrement, sauvegardes, journalisation…",
+        "example": "Chiffrement au repos et habilitations revues chaque année",
+        "counterexample": "Aucune mesure listée",
+        "control": {
+          "kind": "blocking",
+          "text": "Au moins une mesure est requise pour valider (§ 6.1, étape 10).",
+          "article": "32"
+        }
+      },
+      "en": {
+        "question": "Which security measures protect the data?",
+        "term": "Security measures",
+        "article": "30.1.g, 30.2.d, 32",
+        "explanation": "Technical and organisational measures: access control, encryption, backups, logging…",
+        "example": "Encryption at rest and access rights reviewed yearly",
+        "counterexample": "No measure listed",
+        "control": {
+          "kind": "blocking",
+          "text": "At least one measure is required to validate (§ 6.1, step 10).",
+          "article": "32"
+        }
+      }
+    },
+    "reviewDate": {
+      "fr": {
+        "question": "Quand cette fiche sera-t-elle revue ?",
+        "term": "Date de revue",
+        "article": "30 (tenue à jour)",
+        "explanation": "ASTRÉE MS propose validation + 1 an par défaut ; la fiche passe « à réviser » après cette date (§ 6.3).",
+        "example": "Un an après la validation",
+        "counterexample": "Aucune date de revue",
+        "control": {
+          "kind": "info",
+          "text": "Choix d’ASTRÉE MS pour tenir le registre à jour ; ce n’est pas une échéance légale (§ 6.3).",
+          "article": "30"
+        }
+      },
+      "en": {
+        "question": "When will this record be reviewed?",
+        "term": "Review date",
+        "article": "30 (keeping up to date)",
+        "explanation": "ASTRÉE MS suggests validation + 1 year by default; the record becomes \"to review\" after that date (§ 6.3).",
+        "example": "One year after validation",
+        "counterexample": "No review date",
+        "control": {
+          "kind": "info",
+          "text": "An ASTRÉE MS choice to keep the register up to date; not a legal deadline (§ 6.3).",
+          "article": "30"
+        }
+      }
+    },
+    "clientId": {
+      "fr": {
+        "question": "Pour quel client responsable traitez-vous ces données ?",
+        "term": "Client responsable du traitement",
+        "article": "30.2.a",
+        "explanation": "Une fiche ST par client et par catégorie de traitement ; renseignez aussi le DPO ou le représentant du client.",
+        "example": "Le client pour lequel vous hébergez l’application",
+        "counterexample": "« Divers clients » regroupés sur une fiche",
+        "control": {
+          "kind": "blocking",
+          "text": "Le client est requis : un paquet d’alerte est préparé par client concerné (§ 7, § 10).",
+          "article": "30.2.a, 33.2"
+        }
+      },
+      "en": {
+        "question": "For which controller client do you process this data?",
+        "term": "Controller client",
+        "article": "30.2.a",
+        "explanation": "One processor record per client and per processing category; also fill in the client DPO or representative.",
+        "example": "The client for whom you host the application",
+        "counterexample": "\"Various clients\" grouped on one record",
+        "control": {
+          "kind": "blocking",
+          "text": "The client is required: one alert package is prepared per concerned client (§ 7, § 10).",
+          "article": "30.2.a, 33.2"
+        }
+      }
+    },
+    "processingCategories": {
+      "fr": {
+        "question": "Quelles catégories de traitements effectuez-vous pour ce client ?",
+        "term": "Catégories de traitements effectuées pour le compte du client",
+        "article": "30.2.b",
+        "explanation": "Décrivez les catégories de traitements, pas chaque opération.",
+        "example": "Hébergement et maintenance de l’application de gestion",
+        "counterexample": "« Tout »",
+        "control": {
+          "kind": "blocking",
+          "text": "Au moins une catégorie est attendue pour tenir le registre ST (art. 30.2.b).",
+          "article": "30.2.b"
+        }
+      },
+      "en": {
+        "question": "Which processing categories do you perform for this client?",
+        "term": "Categories of processing carried out on behalf of the client",
+        "article": "30.2.b",
+        "explanation": "Describe processing categories, not each operation.",
+        "example": "Hosting and maintenance of the management application",
+        "counterexample": "\"Everything\"",
+        "control": {
+          "kind": "blocking",
+          "text": "At least one category is expected to maintain the processor register (Art. 30.2.b).",
+          "article": "30.2.b"
+        }
+      }
+    },
+    "subprocessors": {
+      "fr": {
+        "question": "Faites-vous appel à des sous-traitants ultérieurs ?",
+        "term": "Sous-traitants ultérieurs",
+        "article": "28.2, 28.4",
+        "explanation": "Listez-les avec le type d’autorisation du client et la date d’information ou d’accord.",
+        "example": "Hébergeur de second rang autorisé par le client",
+        "counterexample": "Sous-traitant ultérieur non déclaré",
+        "control": {
+          "kind": "warning",
+          "text": "Un sous-traitant ultérieur sans autorisation référencée déclenche un avertissement (§ 7).",
+          "article": "28.2, 28.4"
+        }
+      },
+      "en": {
+        "question": "Do you use sub-processors?",
+        "term": "Sub-processors",
+        "article": "28.2, 28.4",
+        "explanation": "List them with the client authorisation type and the information or agreement date.",
+        "example": "Second-tier host authorised by the client",
+        "counterexample": "Undeclared sub-processor",
+        "control": {
+          "kind": "warning",
+          "text": "A sub-processor with no referenced authorisation triggers a warning (§ 7).",
+          "article": "28.2, 28.4"
+        }
+      }
+    },
+    "authorizationType": {
+      "fr": {
+        "question": "L’autorisation du client est-elle générale ou spécifique ?",
+        "term": "Type d’autorisation (sous-traitance ultérieure)",
+        "article": "28.2",
+        "explanation": "Autorisation générale (avec information des changements) ou spécifique (accord préalable).",
+        "example": "Autorisation générale avec information préalable de tout changement",
+        "counterexample": "Aucun type choisi alors que des sous-traitants ultérieurs existent",
+        "control": {
+          "kind": "warning",
+          "text": "Requis lorsque des sous-traitants ultérieurs sont déclarés (art. 28.2).",
+          "article": "28.2"
+        }
+      },
+      "en": {
+        "question": "Is the client authorisation general or specific?",
+        "term": "Authorisation type (sub-processing)",
+        "article": "28.2",
+        "explanation": "General authorisation (with information about changes) or specific (prior agreement).",
+        "example": "General authorisation with prior information of any change",
+        "counterexample": "No type chosen although sub-processors exist",
+        "control": {
+          "kind": "warning",
+          "text": "Required when sub-processors are declared (Art. 28.2).",
+          "article": "28.2"
+        }
+      }
+    },
+    "contractReference": {
+      "fr": {
+        "question": "Quel contrat encadre la sous-traitance ?",
+        "term": "Contrat de sous-traitance",
+        "article": "28.3",
+        "explanation": "Référence et date du contrat ou de l’acte juridique qui lie le sous-traitant au responsable.",
+        "example": "Contrat de services n° 2028-114 du 2028-01-15",
+        "counterexample": "Aucun contrat référencé",
+        "control": {
+          "kind": "warning",
+          "text": "Un sous-traitant sans contrat référencé déclenche un avertissement (§ 6.2, § 7) et une alerte dans « Mes obligations » (§ 12).",
+          "article": "28.3"
+        }
+      },
+      "en": {
+        "question": "Which contract governs the sub-processing?",
+        "term": "Processing contract",
+        "article": "28.3",
+        "explanation": "Reference and date of the contract or legal act binding the processor to the controller.",
+        "example": "Service contract No. 2028-114 dated 2028-01-15",
+        "counterexample": "No referenced contract",
+        "control": {
+          "kind": "warning",
+          "text": "A processor with no referenced contract triggers a warning (§ 6.2, § 7) and an alert in \"My obligations\" (§ 12).",
+          "article": "28.3"
+        }
+      }
+    },
+    "article283Clauses": {
+      "fr": {
+        "question": "Quelles clauses de l’article 28.3 le contrat contient-il ?",
+        "term": "Clauses obligatoires du contrat (art. 28.3)",
+        "article": "28.3",
+        "explanation": "Cochez les clauses une à une : instruction documentée, confidentialité, sécurité, sous-traitance ultérieure, assistance, destruction ou restitution, audits.",
+        "example": "Toutes les clauses cochées et vérifiées dans le contrat",
+        "counterexample": "Clauses supposées sans vérification",
+        "control": {
+          "kind": "warning",
+          "text": "Des clauses manquantes déclenchent une alerte dans « Mes obligations » (§ 12).",
+          "article": "28.3"
+        }
+      },
+      "en": {
+        "question": "Which Article 28.3 clauses does the contract contain?",
+        "term": "Mandatory contract clauses (Art. 28.3)",
+        "article": "28.3",
+        "explanation": "Tick the clauses one by one: documented instruction, confidentiality, security, sub-processing, assistance, deletion or return, audits.",
+        "example": "All clauses ticked and verified in the contract",
+        "counterexample": "Clauses assumed without verification",
+        "control": {
+          "kind": "warning",
+          "text": "Missing clauses trigger an alert in \"My obligations\" (§ 12).",
+          "article": "28.3"
+        }
+      }
+    },
+    "alertHours": {
+      "fr": {
+        "question": "Quel délai contractuel d’alerte en cas de violation ?",
+        "term": "Délai d’alerte du sous-traitant",
+        "article": "33.2",
+        "explanation": "En heures, selon le contrat ; à défaut, l’alerte doit être faite « dans les meilleurs délais ».",
+        "example": "48 heures",
+        "counterexample": "Délai ignoré",
+        "control": {
+          "kind": "info",
+          "text": "Sans délai contractuel, ASTRÉE MS rappelle « dans les meilleurs délais » (art. 33.2) ; un sous-traitant ne notifie pas la CNIL (§ 8.2, § 10.3).",
+          "article": "33.2"
+        }
+      },
+      "en": {
+        "question": "What is the contractual breach alert deadline?",
+        "term": "Processor alert deadline",
+        "article": "33.2",
+        "explanation": "In hours, per the contract; failing that, the alert must be made \"without undue delay\".",
+        "example": "48 hours",
+        "counterexample": "Deadline ignored",
+        "control": {
+          "kind": "info",
+          "text": "With no contractual deadline, ASTRÉE MS recalls \"without undue delay\" (Art. 33.2); a processor does not notify the CNIL (§ 8.2, § 10.3).",
+          "article": "33.2"
+        }
+      }
+    },
+    "awarenessAt": {
+      "fr": {
+        "question": "Quand avez-vous pris connaissance de la violation ?",
+        "term": "Prise de connaissance de la violation",
+        "article": "33.1, 33.2",
+        "explanation": "Instant stocké en UTC ; il déclenche le compte à rebours de 72 h réelles (volet responsable) ou le délai contractuel (volet sous-traitant).",
+        "example": "2028-03-04T09:30:00Z",
+        "counterexample": "Date approximative non assumée",
+        "control": {
+          "kind": "info",
+          "text": "Le compte à rebours de 72 h démarre à cet instant, robustesse aux changements d’heure incluse (§ 8.2).",
+          "article": "33.1"
+        }
+      },
+      "en": {
+        "question": "When did you become aware of the breach?",
+        "term": "Breach awareness",
+        "article": "33.1, 33.2",
+        "explanation": "An instant stored in UTC; it starts the 72-hour real-time countdown (controller side) or the contractual deadline (processor side).",
+        "example": "2028-03-04T09:30:00Z",
+        "counterexample": "Unassumed approximate date",
+        "control": {
+          "kind": "info",
+          "text": "The 72-hour countdown starts at this instant, including robustness to clock changes (§ 8.2).",
+          "article": "33.1"
+        }
+      }
+    },
+    "description": {
+      "fr": {
+        "question": "Que s’est-il passé ?",
+        "term": "Description de la violation",
+        "article": "33.3",
+        "explanation": "Faits, systèmes et données touchés ; ne saisissez pas l’identité des victimes (minimisation).",
+        "example": "Envoi d’un export clients au mauvais destinataire",
+        "counterexample": "Noms des victimes dans la description",
+        "control": {
+          "kind": "warning",
+          "text": "Rappel de minimisation : catégories et nombres, pas l’identité des personnes (§ 8.2, étape 2).",
+          "article": "33.3, 5.1.c"
+        }
+      },
+      "en": {
+        "question": "What happened?",
+        "term": "Breach description",
+        "article": "33.3",
+        "explanation": "Facts, systems and data affected; do not enter victim identities (minimisation).",
+        "example": "A customer export sent to the wrong recipient",
+        "counterexample": "Victim names in the description",
+        "control": {
+          "kind": "warning",
+          "text": "Minimisation reminder: categories and counts, not people identities (§ 8.2, step 2).",
+          "article": "33.3, 5.1.c"
+        }
+      }
+    },
+    "nature": {
+      "fr": {
+        "question": "Quelle est la nature de la violation ?",
+        "term": "Nature : confidentialité, intégrité, disponibilité",
+        "article": "4.12, 33.3.a",
+        "explanation": "Plusieurs choix possibles : perte de confidentialité, d’intégrité ou de disponibilité.",
+        "example": "Confidentialité (divulgation non autorisée)",
+        "counterexample": "Nature non qualifiée",
+        "control": {
+          "kind": "info",
+          "text": "Alimente le volet CB du barème ENISA (§ 8.2, étape 3).",
+          "article": "4.12"
+        }
+      },
+      "en": {
+        "question": "What is the nature of the breach?",
+        "term": "Nature: confidentiality, integrity, availability",
+        "article": "4.12, 33.3.a",
+        "explanation": "Several choices possible: loss of confidentiality, integrity or availability.",
+        "example": "Confidentiality (unauthorised disclosure)",
+        "counterexample": "Unqualified nature",
+        "control": {
+          "kind": "info",
+          "text": "Feeds the CB component of the ENISA scale (§ 8.2, step 3).",
+          "article": "4.12"
+        }
+      }
+    },
+    "circumstances": {
+      "fr": {
+        "question": "Dans quelles circonstances ?",
+        "term": "Circonstances de la violation",
+        "article": "33.3",
+        "explanation": "Perte ou vol d’équipement, publication non voulue, mauvais destinataire, piratage, logiciel malveillant, erreur interne, autre.",
+        "example": "Envoi au mauvais destinataire",
+        "counterexample": "« Autre » sans précision",
+        "control": {
+          "kind": "info",
+          "text": "Alimente le volet CB du barème ENISA (annexe 3) (§ 8.2).",
+          "article": "33.3"
+        }
+      },
+      "en": {
+        "question": "In which circumstances?",
+        "term": "Breach circumstances",
+        "article": "33.3",
+        "explanation": "Lost or stolen equipment, unwanted publication, wrong recipient, hacking, malware, internal error, other.",
+        "example": "Sent to the wrong recipient",
+        "counterexample": "\"Other\" with no detail",
+        "control": {
+          "kind": "info",
+          "text": "Feeds the CB component of the ENISA scale (annex 3) (§ 8.2).",
+          "article": "33.3"
+        }
+      }
+    },
+    "origin": {
+      "fr": {
+        "question": "Quelle est l’origine de la violation ?",
+        "term": "Origine interne ou externe, accidentelle ou malveillante",
+        "article": "33.3",
+        "explanation": "Interne ou externe ; accidentelle, malveillante ou inconnue.",
+        "example": "Externe, malveillante (piratage)",
+        "counterexample": "Origine inconnue non assumée",
+        "control": {
+          "kind": "info",
+          "text": "L’intention malveillante établie ajoute +0,5 au CB ENISA (§ 8.2).",
+          "article": "33.3"
+        }
+      },
+      "en": {
+        "question": "What is the origin of the breach?",
+        "term": "Internal or external origin, accidental or malicious",
+        "article": "33.3",
+        "explanation": "Internal or external; accidental, malicious or unknown.",
+        "example": "External, malicious (hacking)",
+        "counterexample": "Unassumed unknown origin",
+        "control": {
+          "kind": "info",
+          "text": "Established malicious intent adds +0.5 to the ENISA CB (§ 8.2).",
+          "article": "33.3"
+        }
+      }
+    },
+    "affectedPeopleCount": {
+      "fr": {
+        "question": "Combien de personnes sont approximativement concernées ?",
+        "term": "Nombre approximatif de personnes concernées",
+        "article": "33.3.a",
+        "explanation": "Un ordre de grandeur suffit ; par client pour le volet sous-traitant.",
+        "example": "Environ 250 personnes",
+        "counterexample": "Nombre exact exigé alors qu’il est inconnu",
+        "control": {
+          "kind": "info",
+          "text": "Au-delà de 100 personnes, un drapeau ENISA s’affiche sans modifier le score (§ 3.3 de la méthode).",
+          "article": "33.3.a"
+        }
+      },
+      "en": {
+        "question": "Approximately how many people are affected?",
+        "term": "Approximate number of data subjects",
+        "article": "33.3.a",
+        "explanation": "An order of magnitude is enough; per client on the processor side.",
+        "example": "About 250 people",
+        "counterexample": "Exact count demanded although unknown",
+        "control": {
+          "kind": "info",
+          "text": "Above 100 people, an ENISA flag is displayed without changing the score (method § 3.3).",
+          "article": "33.3.a"
+        }
+      }
+    },
+    "dpcCategory": {
+      "fr": {
+        "question": "Quelle catégorie de données est touchée (DPC) ?",
+        "term": "DPC — contexte de traitement des données (ENISA)",
+        "article": "ENISA v1.0, annexe 1",
+        "explanation": "Simple, comportementale, financière ou sensible ; si plusieurs catégories, le score le plus élevé est retenu ; tout ajustement exige une justification.",
+        "example": "Données financières (base 3)",
+        "counterexample": "Score ajusté sans justification écrite",
+        "control": {
+          "kind": "warning",
+          "text": "Tout ajustement du score de base DPC exige une explication écrite (§ 8.2, étape 3).",
+          "article": "ENISA v1.0, annexe 1"
+        }
+      },
+      "en": {
+        "question": "Which data category is affected (DPC)?",
+        "term": "DPC — data processing context (ENISA)",
+        "article": "ENISA v1.0, annex 1",
+        "explanation": "Simple, behavioural, financial or sensitive; if several categories, the highest score is retained; any adjustment requires a justification.",
+        "example": "Financial data (base 3)",
+        "counterexample": "Adjusted score with no written justification",
+        "control": {
+          "kind": "warning",
+          "text": "Any adjustment of the DPC base score requires a written explanation (§ 8.2, step 3).",
+          "article": "ENISA v1.0, annex 1"
+        }
+      }
+    },
+    "eiLevel": {
+      "fr": {
+        "question": "Quelle est la facilité d’identification des personnes (EI) ?",
+        "term": "EI — facilité d’identification (ENISA)",
+        "article": "ENISA v1.0, § 3.1.2",
+        "explanation": "Négligeable (0,25), limitée (0,5), significative (0,75) ou maximale (1) ; le niveau le plus élevé applicable est retenu.",
+        "example": "Maximale : identification directe sans recherche",
+        "counterexample": "Niveau minimisé sans élément",
+        "control": {
+          "kind": "info",
+          "text": "L’EI multiplie le DPC dans la formule SE = DPC × EI + CB (§ 8.2).",
+          "article": "ENISA v1.0, § 3.1.2"
+        }
+      },
+      "en": {
+        "question": "How easy is it to identify the people (EI)?",
+        "term": "EI — ease of identification (ENISA)",
+        "article": "ENISA v1.0, § 3.1.2",
+        "explanation": "Negligible (0.25), limited (0.5), significant (0.75) or maximum (1); the highest applicable level is retained.",
+        "example": "Maximum: direct identification with no research",
+        "counterexample": "Minimised level with no element",
+        "control": {
+          "kind": "info",
+          "text": "EI multiplies DPC in the formula SE = DPC × EI + CB (§ 8.2).",
+          "article": "ENISA v1.0, § 3.1.2"
+        }
+      }
+    },
+    "cbConfidentiality": {
+      "fr": {
+        "question": "Quel impact sur la confidentialité (CB) ?",
+        "term": "CB — perte de confidentialité (ENISA)",
+        "article": "ENISA v1.0, § 3.1.3, annexe 3",
+        "explanation": "0 : exposition sans preuve de traitement illicite ; +0,25 : diffusion à des destinataires connus ; +0,5 : diffusion à un nombre inconnu de destinataires.",
+        "example": "+0,25 : e-mail mal adressé à un destinataire connu",
+        "counterexample": "+0,5 pour un e-mail mal adressé à une personne identifiée",
+        "control": {
+          "kind": "info",
+          "text": "Les points CB s’additionnent, dans la limite de +2 (§ 8.2).",
+          "article": "ENISA v1.0, annexe 3"
+        }
+      },
+      "en": {
+        "question": "What is the confidentiality impact (CB)?",
+        "term": "CB — loss of confidentiality (ENISA)",
+        "article": "ENISA v1.0, § 3.1.3, annex 3",
+        "explanation": "0: exposure with no proof of illicit processing; +0.25: disclosure to known recipients; +0.5: disclosure to an unknown number of recipients.",
+        "example": "+0.25: misaddressed email to a known recipient",
+        "counterexample": "+0.5 for a misaddressed email to an identified person",
+        "control": {
+          "kind": "info",
+          "text": "CB points add up, capped at +2 (§ 8.2).",
+          "article": "ENISA v1.0, annex 3"
+        }
+      }
+    },
+    "cbIntegrity": {
+      "fr": {
+        "question": "Quel impact sur l’intégrité (CB) ?",
+        "term": "CB — perte d’intégrité (ENISA)",
+        "article": "ENISA v1.0, § 3.1.3, annexe 3",
+        "explanation": "0 : données modifiées sans usage incorrect constaté, original récupéré ; +0,25 : modifiées, possiblement utilisées à tort, récupérables ; +0,5 : non récupérables.",
+        "example": "+0,25 : modification récupérable",
+        "counterexample": "+0,5 alors que l’original est récupéré",
+        "control": {
+          "kind": "info",
+          "text": "Les points CB s’additionnent, dans la limite de +2 (§ 8.2).",
+          "article": "ENISA v1.0, annexe 3"
+        }
+      },
+      "en": {
+        "question": "What is the integrity impact (CB)?",
+        "term": "CB — loss of integrity (ENISA)",
+        "article": "ENISA v1.0, § 3.1.3, annex 3",
+        "explanation": "0: data altered with no incorrect use found, original recovered; +0.25: altered, possibly used wrongly, recoverable; +0.5: not recoverable.",
+        "example": "+0.25: recoverable alteration",
+        "counterexample": "+0.5 although the original is recovered",
+        "control": {
+          "kind": "info",
+          "text": "CB points add up, capped at +2 (§ 8.2).",
+          "article": "ENISA v1.0, annex 3"
+        }
+      }
+    },
+    "cbAvailability": {
+      "fr": {
+        "question": "Quel impact sur la disponibilité (CB) ?",
+        "term": "CB — perte de disponibilité (ENISA)",
+        "article": "ENISA v1.0, § 3.1.3, annexe 3",
+        "explanation": "0 : récupérables sans difficulté ; +0,25 : indisponibilité temporaire ; +0,5 : indisponibilité définitive.",
+        "example": "+0,25 : indisponibilité temporaire",
+        "counterexample": "+0,5 pour une panne résolue le jour même",
+        "control": {
+          "kind": "info",
+          "text": "Les points CB s’additionnent, dans la limite de +2 (§ 8.2).",
+          "article": "ENISA v1.0, annexe 3"
+        }
+      },
+      "en": {
+        "question": "What is the availability impact (CB)?",
+        "term": "CB — loss of availability (ENISA)",
+        "article": "ENISA v1.0, § 3.1.3, annex 3",
+        "explanation": "0: recoverable without difficulty; +0.25: temporary unavailability; +0.5: permanent unavailability.",
+        "example": "+0.25: temporary unavailability",
+        "counterexample": "+0.5 for an outage resolved the same day",
+        "control": {
+          "kind": "info",
+          "text": "CB points add up, capped at +2 (§ 8.2).",
+          "article": "ENISA v1.0, annex 3"
+        }
+      }
+    },
+    "maliciousIntent": {
+      "fr": {
+        "question": "La violation résulte-t-elle d’une intention malveillante ?",
+        "term": "Intention malveillante (CB, ENISA)",
+        "article": "ENISA v1.0, annexe 3",
+        "explanation": "Action intentionnelle visant le responsable ou les personnes : +0,5 au CB.",
+        "example": "Piratage délibéré établi",
+        "counterexample": "Intention malveillante supposée sans indice",
+        "control": {
+          "kind": "info",
+          "text": "N’ajoutez le +0,5 que si l’intention est établie (§ 8.2).",
+          "article": "ENISA v1.0, annexe 3"
+        }
+      },
+      "en": {
+        "question": "Does the breach result from malicious intent?",
+        "term": "Malicious intent (CB, ENISA)",
+        "article": "ENISA v1.0, annex 3",
+        "explanation": "Intentional action targeting the controller or data subjects: +0.5 to CB.",
+        "example": "Established deliberate hacking",
+        "counterexample": "Malicious intent assumed with no evidence",
+        "control": {
+          "kind": "info",
+          "text": "Only add the +0.5 when intent is established (§ 8.2).",
+          "article": "ENISA v1.0, annex 3"
+        }
+      }
+    },
+    "notifyCnil": {
+      "fr": {
+        "question": "Notifiez-vous la CNIL ?",
+        "term": "Notification à l’autorité de contrôle",
+        "article": "33.1",
+        "explanation": "Suggéré à partir du niveau Moyen (choix ASTRÉE MS, pas ENISA) ; ne pas notifier exige d’expliquer pourquoi la violation est peu susceptible d’engendrer un risque.",
+        "example": "Notification préparée dans le délai de 72 h",
+        "counterexample": "Non-notification sans justification",
+        "control": {
+          "kind": "blocking",
+          "text": "Une justification est obligatoire en cas de non-notification ; après 72 h, le motif du retard est obligatoire (§ 8.2, étape 4). ASTRÉE MS n’envoie rien : la personne notifie (§ 9).",
+          "article": "33.1"
+        }
+      },
+      "en": {
+        "question": "Do you notify the CNIL?",
+        "term": "Notification to the supervisory authority",
+        "article": "33.1",
+        "explanation": "Suggested from the Medium level (an ASTRÉE MS choice, not ENISA); not notifying requires explaining why the breach is unlikely to result in a risk.",
+        "example": "Notification prepared within the 72-hour deadline",
+        "counterexample": "Non-notification with no justification",
+        "control": {
+          "kind": "blocking",
+          "text": "A justification is mandatory when not notifying; after 72 hours, the late reason is mandatory (§ 8.2, step 4). ASTRÉE MS sends nothing: the person notifies (§ 9).",
+          "article": "33.1"
+        }
+      }
+    },
+    "communicateToPeople": {
+      "fr": {
+        "question": "Communiquez-vous aux personnes concernées ?",
+        "term": "Communication aux personnes concernées",
+        "article": "34.1, 34.3",
+        "explanation": "Suggéré à partir du niveau Élevé ; les exceptions de l’article 34.3 (données inintelligibles, risque supprimé, effort disproportionné) se choisissent explicitement.",
+        "example": "Information claire avec mesures recommandées",
+        "counterexample": "Exception invoquée sans justification",
+        "control": {
+          "kind": "blocking",
+          "text": "Toute exception de l’article 34.3 doit être choisie et justifiée explicitement (§ 8.2, étape 4).",
+          "article": "34.1, 34.3"
+        }
+      },
+      "en": {
+        "question": "Do you communicate to data subjects?",
+        "term": "Communication to data subjects",
+        "article": "34.1, 34.3",
+        "explanation": "Suggested from the High level; Article 34.3 exceptions (unintelligible data, risk removed, disproportionate effort) are chosen explicitly.",
+        "example": "Clear information with recommended measures",
+        "counterexample": "Exception claimed with no justification",
+        "control": {
+          "kind": "blocking",
+          "text": "Every Article 34.3 exception must be explicitly chosen and justified (§ 8.2, step 4).",
+          "article": "34.1, 34.3"
+        }
+      }
+    },
+    "consequences": {
+      "fr": {
+        "question": "Quelles sont les conséquences probables ?",
+        "term": "Conséquences probables de la violation",
+        "article": "33.3.c",
+        "explanation": "Effets possibles pour les personnes : usurpation d’identité, préjudice financier, atteinte à la réputation…",
+        "example": "Risque de phishing ciblé pour les personnes concernées",
+        "counterexample": "« Aucune conséquence » sans analyse",
+        "control": {
+          "kind": "blocking",
+          "text": "Champ du socle obligatoire de la notification (art. 33.3) ; la jauge « prêt à notifier » le signale manquant (§ 9).",
+          "article": "33.3.c"
+        }
+      },
+      "en": {
+        "question": "What are the likely consequences?",
+        "term": "Likely consequences of the breach",
+        "article": "33.3.c",
+        "explanation": "Possible effects on people: identity theft, financial loss, reputational damage…",
+        "example": "Targeted phishing risk for data subjects",
+        "counterexample": "\"No consequences\" with no analysis",
+        "control": {
+          "kind": "blocking",
+          "text": "Part of the mandatory notification core (Art. 33.3); the \"ready to notify\" gauge flags it as missing (§ 9).",
+          "article": "33.3.c"
+        }
+      }
+    },
+    "measuresTaken": {
+      "fr": {
+        "question": "Quelles mesures avez-vous prises ou envisagez-vous ?",
+        "term": "Mesures prises ou envisagées",
+        "article": "33.3.d",
+        "explanation": "Y compris les mesures pour atténuer les effets sur les personnes.",
+        "example": "Rappel du message, rotation des accès, information des personnes",
+        "counterexample": "Aucune mesure documentée",
+        "control": {
+          "kind": "blocking",
+          "text": "Champ du socle obligatoire de la notification (art. 33.3) ; la jauge « prêt à notifier » le signale manquant (§ 9).",
+          "article": "33.3.d"
+        }
+      },
+      "en": {
+        "question": "Which measures have you taken or planned?",
+        "term": "Measures taken or envisaged",
+        "article": "33.3.d",
+        "explanation": "Including measures to mitigate effects on data subjects.",
+        "example": "Message recall, access rotation, people information",
+        "counterexample": "No documented measure",
+        "control": {
+          "kind": "blocking",
+          "text": "Part of the mandatory notification core (Art. 33.3); the \"ready to notify\" gauge flags it as missing (§ 9).",
+          "article": "33.3.d"
+        }
+      }
+    },
+    "mandatoryListType": {
+      "fr": {
+        "question": "Le traitement correspond-il à un type de la liste obligatoire de la CNIL ?",
+        "term": "Liste obligatoire AIPD (délibération n° 2018-327)",
+        "article": "35.1 ; délib. CNIL 2018-327",
+        "explanation": "Si oui, l’AIPD est nécessaire ; les types sont présentés en questions oui/non (§ 11). Contenu de la liste en cours de contre-vérification (content/aipd.json, statut unverified).",
+        "example": "Type de la liste confirmé après vérification",
+        "counterexample": "Case cochée sans vérifier la liste en vigueur",
+        "control": {
+          "kind": "info",
+          "text": "Réponse oui → conclusion « Nécessaire » (§ 11.1, règle 1).",
+          "article": "35.1"
+        }
+      },
+      "en": {
+        "question": "Does the processing match a type on the CNIL mandatory list?",
+        "term": "Mandatory DPIA list (délibération No. 2018-327)",
+        "article": "35.1; CNIL délib. 2018-327",
+        "explanation": "If yes, the DPIA is required; types are presented as yes/no questions (§ 11). List content being counter-checked (content/aipd.json, unverified status).",
+        "example": "List type confirmed after verification",
+        "counterexample": "Box ticked without checking the list in force",
+        "control": {
+          "kind": "info",
+          "text": "Yes answer → \"Required\" conclusion (§ 11.1, rule 1).",
+          "article": "35.1"
+        }
+      }
+    },
+    "article35_3": {
+      "fr": {
+        "question": "Le traitement entre-t-il dans un cas de l’article 35.3 ?",
+        "term": "Cas de l’article 35.3",
+        "article": "35.3",
+        "explanation": "Évaluation systématique avec profilage à effets juridiques ; données sensibles ou d’infraction à grande échelle ; surveillance systématique à grande échelle d’une zone accessible au public.",
+        "example": "Surveillance systématique à grande échelle d’une zone publique",
+        "counterexample": "Case cochée sans élément de la fiche",
+        "control": {
+          "kind": "info",
+          "text": "Réponse oui → conclusion « Nécessaire » (§ 11.1, règle 2).",
+          "article": "35.3"
+        }
+      },
+      "en": {
+        "question": "Does the processing fall within an Article 35.3 case?",
+        "term": "Article 35.3 cases",
+        "article": "35.3",
+        "explanation": "Systematic evaluation with profiling producing legal effects; large-scale sensitive or criminal-offence data; systematic large-scale monitoring of a publicly accessible area.",
+        "example": "Systematic large-scale monitoring of a public area",
+        "counterexample": "Box ticked with no record element",
+        "control": {
+          "kind": "info",
+          "text": "Yes answer → \"Required\" conclusion (§ 11.1, rule 2).",
+          "article": "35.3"
+        }
+      }
+    },
+    "exemptionListType": {
+      "fr": {
+        "question": "Le traitement correspond-il à un type de la liste d’exemption de la CNIL ?",
+        "term": "Liste d’exemption AIPD (délibération n° 2019-118)",
+        "article": "délib. CNIL 2019-118",
+        "explanation": "Si oui, l’AIPD n’est pas requise, après les règles 1 et 2 (§ 11.1). Contenu en cours de contre-vérification (statut unverified).",
+        "example": "Type d’exemption confirmé après vérification",
+        "counterexample": "Exemption invoquée alors qu’un cas de l’article 35.3 est présent",
+        "control": {
+          "kind": "info",
+          "text": "Ne s’applique qu’après les règles 1 et 2 (§ 11.1, règle 3).",
+          "article": "35"
+        }
+      },
+      "en": {
+        "question": "Does the processing match a type on the CNIL exemption list?",
+        "term": "DPIA exemption list (délibération No. 2019-118)",
+        "article": "CNIL délib. 2019-118",
+        "explanation": "If yes, the DPIA is not required, after rules 1 and 2 (§ 11.1). Content being counter-checked (unverified status).",
+        "example": "Exemption type confirmed after verification",
+        "counterexample": "Exemption claimed although an Article 35.3 case is present",
+        "control": {
+          "kind": "info",
+          "text": "Only applies after rules 1 and 2 (§ 11.1, rule 3).",
+          "article": "35"
+        }
+      }
+    },
+    "criteria": {
+      "fr": {
+        "question": "Quels critères du CEPD (WP248) le traitement remplit-il ?",
+        "term": "Critères WP248 de l’AIPD",
+        "article": "WP248rev.01",
+        "explanation": "Neuf critères pré-cochés depuis la fiche puis confirmés : ≥ 2 → nécessaire ; 1 → à apprécier ; 0 → non requise a priori.",
+        "example": "Deux critères confirmés et documentés",
+        "counterexample": "Critères cochés sans confirmation humaine",
+        "control": {
+          "kind": "info",
+          "text": "Les critères sont pré-cochés depuis la fiche, puis confirmés par la personne (§ 11.2).",
+          "article": "WP248rev.01"
+        }
+      },
+      "en": {
+        "question": "Which EDPB (WP248) criteria does the processing meet?",
+        "term": "WP248 DPIA criteria",
+        "article": "WP248rev.01",
+        "explanation": "Nine criteria pre-ticked from the record then confirmed: ≥ 2 → required; 1 → to assess; 0 → not required a priori.",
+        "example": "Two criteria confirmed and documented",
+        "counterexample": "Criteria ticked with no human confirmation",
+        "control": {
+          "kind": "info",
+          "text": "Criteria are pre-ticked from the record, then confirmed by the person (§ 11.2).",
+          "article": "WP248rev.01"
+        }
+      }
+    },
+    "residualHighRisk": {
+      "fr": {
+        "question": "Un risque résiduel élevé demeure-t-il après les mesures ?",
+        "term": "Risque résiduel élevé",
+        "article": "36.1",
+        "explanation": "Si oui, une consultation préalable de la CNIL est requise avant la mise en œuvre.",
+        "example": "Risque résiduel documenté et consultation préparée",
+        "counterexample": "Case ignorée alors que l’AIPD signale un risque élevé",
+        "control": {
+          "kind": "warning",
+          "text": "Risque résiduel élevé → rappel de la consultation préalable (art. 36) dans « Mes obligations » (§ 11.2, § 12).",
+          "article": "36.1"
+        }
+      },
+      "en": {
+        "question": "Does a high residual risk remain after measures?",
+        "term": "High residual risk",
+        "article": "36.1",
+        "explanation": "If yes, prior consultation of the CNIL is required before implementation.",
+        "example": "Documented residual risk and prepared consultation",
+        "counterexample": "Box ignored although the DPIA flags a high risk",
+        "control": {
+          "kind": "warning",
+          "text": "High residual risk → prior consultation reminder (Art. 36) in \"My obligations\" (§ 11.2, § 12).",
+          "article": "36.1"
+        }
+      }
+    },
+    "dpiaReference": {
+      "fr": {
+        "question": "Quelle est la référence de l’AIPD réalisée ?",
+        "term": "Référence et date de l’AIPD",
+        "article": "35",
+        "explanation": "Référence du document et date ; ASTRÉE MS ne réalise pas l’AIPD à votre place (§ 11).",
+        "example": "AIPD-2028-007 du 2028-02-01",
+        "counterexample": "Référence inventée sans document",
+        "control": {
+          "kind": "info",
+          "text": "Si l’AIPD est nécessaire, référence et date sont attendues (§ 11.2).",
+          "article": "35"
+        }
+      },
+      "en": {
+        "question": "What is the reference of the completed DPIA?",
+        "term": "DPIA reference and date",
+        "article": "35",
+        "explanation": "Document reference and date; ASTRÉE MS does not perform the DPIA for you (§ 11).",
+        "example": "DPIA-2028-007 dated 2028-02-01",
+        "counterexample": "Invented reference with no document",
+        "control": {
+          "kind": "info",
+          "text": "If the DPIA is required, reference and date are expected (§ 11.2).",
+          "article": "35"
+        }
+      }
+    }
+  }
+}

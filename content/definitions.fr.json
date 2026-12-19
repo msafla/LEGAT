@@ -1,0 +1,998 @@
+[
+  {
+    "id": "donnee_personnelle",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "toute information se rapportant à une personne physique identifiée ou identifiable",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Donnée à caractère personnel",
+    "legalDefinition": "toute information se rapportant à une personne physique identifiée ou identifiable",
+    "article": "4.1",
+    "simpleExplanation": "Une information qui permet d’identifier une personne, directement ou indirectement.",
+    "example": "Le nom et l’e-mail professionnel d’une salariée.",
+    "counterexample": "Une donnée véritablement anonymisée et irréversible.",
+    "relatedTerms": [
+      "anonymisation"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "traitement",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "toute opération ou tout ensemble d’opérations effectuées ou non à l’aide de procédés automatisés et appliquées à des données à caractère personnel",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Traitement",
+    "legalDefinition": "toute opération ou tout ensemble d’opérations effectuées ou non à l’aide de procédés automatisés et appliquées à des données à caractère personnel",
+    "article": "4.2",
+    "simpleExplanation": "Une opération réalisée sur des données personnelles, comme les collecter, les consulter ou les effacer.",
+    "example": "Enregistrer une candidature dans un outil de recrutement.",
+    "counterexample": "Une réflexion sans aucune opération sur des données.",
+    "relatedTerms": [
+      "donnee_personnelle"
+    ],
+    "fields": [
+      "name",
+      "purposes"
+    ]
+  },
+  {
+    "id": "profilage",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "toute forme de traitement automatisé de données à caractère personnel consistant à utiliser ces données pour évaluer certains aspects personnels",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Profilage",
+    "legalDefinition": "toute forme de traitement automatisé de données à caractère personnel consistant à utiliser ces données pour évaluer certains aspects personnels",
+    "article": "4.4",
+    "simpleExplanation": "Une évaluation automatisée d’aspects personnels, par exemple des préférences ou des comportements.",
+    "example": "Attribuer un score de risque à partir de l’historique.",
+    "counterexample": "Une simple addition manuelle sans évaluation de personne.",
+    "relatedTerms": [
+      "traitement"
+    ],
+    "fields": [
+      "purposes",
+      "dpia"
+    ]
+  },
+  {
+    "id": "pseudonymisation",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "le traitement de données à caractère personnel de façon que celles-ci ne puissent plus être attribuées à une personne concernée précise sans informations supplémentaires",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Pseudonymisation",
+    "legalDefinition": "le traitement de données à caractère personnel de façon que celles-ci ne puissent plus être attribuées à une personne concernée précise sans informations supplémentaires",
+    "article": "4.5",
+    "simpleExplanation": "Un traitement qui remplace les identifiants, tout en conservant une possibilité de réassociation avec des informations supplémentaires.",
+    "example": "Remplacer un nom par un identifiant technique en gardant la table de correspondance séparée.",
+    "counterexample": "Une anonymisation irréversible.",
+    "relatedTerms": [
+      "anonymisation"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "responsable_traitement",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "la personne physique ou morale, l’autorité publique, le service ou l’organisme qui, seul ou conjointement avec d’autres, détermine les finalités et les moyens du traitement",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Responsable du traitement",
+    "legalDefinition": "la personne physique ou morale, l’autorité publique, le service ou l’organisme qui, seul ou conjointement avec d’autres, détermine les finalités et les moyens du traitement",
+    "article": "4.7",
+    "simpleExplanation": "L’acteur qui décide pourquoi et comment les données sont traitées.",
+    "example": "L’employeur qui définit la gestion de ses candidatures.",
+    "counterexample": "Un prestataire qui agit uniquement sur instruction documentée.",
+    "relatedTerms": [
+      "sous_traitant"
+    ],
+    "fields": [
+      "organisation",
+      "controllerRecords"
+    ]
+  },
+  {
+    "id": "sous_traitant",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "la personne physique ou morale, l’autorité publique, le service ou l’organisme qui traite des données à caractère personnel pour le compte du responsable du traitement",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Sous-traitant",
+    "legalDefinition": "la personne physique ou morale, l’autorité publique, le service ou l’organisme qui traite des données à caractère personnel pour le compte du responsable du traitement",
+    "article": "4.8",
+    "simpleExplanation": "Le prestataire qui traite des données pour le compte du responsable, sur instruction documentée.",
+    "example": "Un hébergeur qui maintient une application pour un client.",
+    "counterexample": "Un prestataire qui détermine lui-même les finalités.",
+    "relatedTerms": [
+      "responsable_traitement"
+    ],
+    "fields": [
+      "processorRecords"
+    ]
+  },
+  {
+    "id": "destinataire",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "la personne physique ou morale, l’autorité publique, le service ou un autre organisme qui reçoit communication de données à caractère personnel",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Destinataire",
+    "legalDefinition": "la personne physique ou morale, l’autorité publique, le service ou un autre organisme qui reçoit communication de données à caractère personnel",
+    "article": "4.9",
+    "simpleExplanation": "Le destinataire reçoit des données, qu’il soit interne ou externe.",
+    "example": "Le service paie qui reçoit les coordonnées bancaires.",
+    "counterexample": "La personne concernée qui consulte ses propres données.",
+    "relatedTerms": [
+      "tiers"
+    ],
+    "fields": [
+      "recipientNames"
+    ]
+  },
+  {
+    "id": "tiers",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "une personne physique ou morale, une autorité publique, un service ou un organisme autre que la personne concernée, le responsable du traitement, le sous-traitant et les personnes placées sous leur autorité directe",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Tiers",
+    "legalDefinition": "une personne physique ou morale, une autorité publique, un service ou un organisme autre que la personne concernée, le responsable du traitement, le sous-traitant et les personnes placées sous leur autorité directe",
+    "article": "4.10",
+    "simpleExplanation": "Un acteur extérieur au responsable, au sous-traitant et à la personne concernée.",
+    "example": "Un partenaire qui reçoit des données pour sa propre finalité.",
+    "counterexample": "Le DPO agissant sous l’autorité du responsable.",
+    "relatedTerms": [
+      "destinataire"
+    ],
+    "fields": [
+      "recipientNames"
+    ]
+  },
+  {
+    "id": "consentement",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "toute manifestation de volonté, libre, spécifique, éclairée et univoque par laquelle la personne concernée accepte le traitement de données à caractère personnel la concernant",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Consentement",
+    "legalDefinition": "toute manifestation de volonté, libre, spécifique, éclairée et univoque par laquelle la personne concernée accepte le traitement de données à caractère personnel la concernant",
+    "article": "4.11",
+    "simpleExplanation": "Un accord libre, spécifique, éclairé et univoque, démontrable et retirable.",
+    "example": "Une case non cochée par défaut pour une finalité facultative.",
+    "counterexample": "Un consentement imposé comme condition d’un contrat sans alternative réelle.",
+    "relatedTerms": [
+      "base_legale"
+    ],
+    "fields": [
+      "purposes"
+    ]
+  },
+  {
+    "id": "violation_donnees",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "une violation de sécurité entraînant, de manière accidentelle ou illicite, la destruction, la perte, l’altération, la divulgation non autorisée de données à caractère personnel transmises, conservées ou traitées d’une autre manière, ou l’accès non autorisé à de telles données",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Violation de données à caractère personnel",
+    "legalDefinition": "une violation de sécurité entraînant, de manière accidentelle ou illicite, la destruction, la perte, l’altération, la divulgation non autorisée de données à caractère personnel transmises, conservées ou traitées d’une autre manière, ou l’accès non autorisé à de telles données",
+    "article": "4.12",
+    "simpleExplanation": "Un incident de confidentialité, d’intégrité ou de disponibilité affectant des données personnelles.",
+    "example": "Un e-mail contenant des données envoyé au mauvais destinataire.",
+    "counterexample": "Une panne sans aucune donnée personnelle affectée.",
+    "relatedTerms": [
+      "notification"
+    ],
+    "fields": [
+      "breaches"
+    ]
+  },
+  {
+    "id": "donnees_sensibles",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "les données à caractère personnel révélant l’origine raciale ou ethnique, les opinions politiques, les convictions religieuses ou philosophiques ou l’appartenance syndicale, ainsi que le traitement des données génétiques, des données biométriques aux fins d’identifier une personne physique de manière unique, des données concernant la santé ou des données concernant la vie sexuelle ou l’orientation sexuelle d’une personne physique",
+    "offlineSource": "content/sources/rgpd-art9-10.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Données sensibles",
+    "legalDefinition": "les données à caractère personnel révélant l’origine raciale ou ethnique, les opinions politiques, les convictions religieuses ou philosophiques ou l’appartenance syndicale, ainsi que le traitement des données génétiques, des données biométriques aux fins d’identifier une personne physique de manière unique, des données concernant la santé ou des données concernant la vie sexuelle ou l’orientation sexuelle d’une personne physique",
+    "article": "9.1",
+    "simpleExplanation": "Des catégories particulièrement protégées qui exigent une condition de l’article 9.2.",
+    "example": "Des données de santé traitées avec une base et une condition documentées.",
+    "counterexample": "Une adresse postale ordinaire, qui n’est pas à elle seule une donnée sensible.",
+    "relatedTerms": [
+      "donnee_personnelle"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "aipd",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "une analyse d’impact relative à la protection des données est requise lorsqu’un traitement est susceptible d’engendrer un risque élevé pour les droits et libertés des personnes physiques",
+    "offlineSource": "content/sources/rgpd-art33-35.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Analyse d’impact relative à la protection des données (AIPD)",
+    "legalDefinition": "une analyse d’impact relative à la protection des données est requise lorsqu’un traitement est susceptible d’engendrer un risque élevé pour les droits et libertés des personnes physiques",
+    "article": "35",
+    "simpleExplanation": "Une évaluation préalable des risques pour les droits et libertés, distincte du simple criblage ASTRÉE MS.",
+    "example": "Documenter une AIPD avant un déploiement à risque élevé.",
+    "counterexample": "Cocher uniquement l’indicateur sans réaliser l’analyse requise.",
+    "relatedTerms": [
+      "risque_eleve"
+    ],
+    "fields": [
+      "dpia"
+    ]
+  },
+  {
+    "id": "grande_echelle",
+    "language": "fr",
+    "source": "https://ec.europa.eu/newsroom/article29/items/611236",
+    "consultedAt": "2026-12-19",
+    "version": "WP248rev.01",
+    "citation": "notion appréciée selon le nombre de personnes, le volume de données, la durée et la portée géographique du traitement",
+    "offlineSource": "content/sources/wp248.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Grande échelle",
+    "legalDefinition": "notion appréciée selon le nombre de personnes, le volume de données, la durée et la portée géographique du traitement",
+    "article": "WP248",
+    "simpleExplanation": "Un critère à apprécier et confirmer, sans seuil automatique inventé par ASTRÉE MS.",
+    "example": "Une surveillance documentée comme systématique et à grande échelle dans le criblage confirmé.",
+    "counterexample": "Déduire automatiquement la grande échelle d’une seule tranche de volume.",
+    "relatedTerms": [
+      "aipd"
+    ],
+    "fields": [
+      "dpia",
+      "obligations"
+    ]
+  },
+  {
+    "id": "notification",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "le responsable du traitement notifie la violation à l’autorité de contrôle compétente conformément à l’article 33",
+    "offlineSource": "content/sources/rgpd-art33-35.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Notification d’une violation",
+    "legalDefinition": "le responsable du traitement notifie la violation à l’autorité de contrôle compétente conformément à l’article 33",
+    "article": "33",
+    "simpleExplanation": "La déclaration préparée puis effectuée par la personne auprès de l’autorité compétente.",
+    "example": "Recopier le dossier préparé dans le téléservice de la CNIL.",
+    "counterexample": "Laisser ASTRÉE MS envoyer automatiquement la notification.",
+    "relatedTerms": [
+      "violation_donnees"
+    ],
+    "fields": [
+      "notifications"
+    ]
+  },
+  {
+    "id": "communication",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "la communication aux personnes concernées est requise lorsque la violation est susceptible d’engendrer un risque élevé pour leurs droits et libertés",
+    "offlineSource": "content/sources/rgpd-art33-35.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Communication aux personnes concernées",
+    "legalDefinition": "la communication aux personnes concernées est requise lorsque la violation est susceptible d’engendrer un risque élevé pour leurs droits et libertés",
+    "article": "34",
+    "simpleExplanation": "L’information des personnes lorsque les conditions de l’article 34 sont réunies, sauf exception documentée.",
+    "example": "Informer les personnes avec un message clair et les mesures recommandées.",
+    "counterexample": "Communiquer sans justification lorsque le risque n’est pas élevé.",
+    "relatedTerms": [
+      "violation_donnees"
+    ],
+    "fields": [
+      "breaches"
+    ]
+  },
+  {
+    "id": "limitation",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "le marquage de données à caractère personnel conservées en vue de limiter leur traitement futur",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Limitation du traitement",
+    "legalDefinition": "le marquage de données à caractère personnel conservées en vue de limiter leur traitement futur",
+    "article": "4.3",
+    "simpleExplanation": "Un marquage qui gèle l’usage de données conservées, par exemple pendant un litige.",
+    "example": "Marquer un dossier client comme « ne plus utiliser » pendant une réclamation.",
+    "counterexample": "Supprimer définitivement les données : ce n’est plus une limitation.",
+    "relatedTerms": [
+      "traitement"
+    ],
+    "fields": [
+      "retentions",
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "fichier",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "tout ensemble structuré et stable de données à caractère personnel accessibles selon des critères déterminés",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Fichier",
+    "legalDefinition": "tout ensemble structuré et stable de données à caractère personnel accessibles selon des critères déterminés",
+    "article": "4.6",
+    "simpleExplanation": "Un ensemble structuré de données personnelles, consultable selon des critères déterminés.",
+    "example": "La base de données des candidatures d’une entreprise.",
+    "counterexample": "Une pile de notes papier non classées et non structurées.",
+    "relatedTerms": [
+      "donnee_personnelle"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "donnees_genetiques",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "les données à caractère personnel relatives aux caractères génétiques hérités ou acquis d’une personne physique qui donnent des informations uniques sur la physiologie ou l’état de santé de cette personne physique et qui résultent, notamment, d’une analyse d’un échantillon biologique de la personne physique en question",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Données génétiques",
+    "legalDefinition": "les données à caractère personnel relatives aux caractères génétiques hérités ou acquis d’une personne physique qui donnent des informations uniques sur la physiologie ou l’état de santé de cette personne physique et qui résultent, notamment, d’une analyse d’un échantillon biologique de la personne physique en question",
+    "article": "4.13",
+    "simpleExplanation": "Des données sur les caractères génétiques hérités ou acquis, qui renseignent sur la physiologie ou la santé.",
+    "example": "Le résultat d’un test génétique réalisé sur un échantillon biologique.",
+    "counterexample": "Une information administrative qui ne résulte d’aucune analyse biologique.",
+    "relatedTerms": [
+      "donnees_sensibles",
+      "donnees_sante"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "donnees_biometriques",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "les données à caractère personnel résultant d’un traitement technique spécifique relatives aux caractéristiques physiques, physiologiques ou comportementales d’une personne physique, qui permettent ou confirment son identification unique, telles que des images faciales ou des données dactyloscopiques",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Données biométriques",
+    "legalDefinition": "les données à caractère personnel résultant d’un traitement technique spécifique relatives aux caractéristiques physiques, physiologiques ou comportementales d’une personne physique, qui permettent ou confirment son identification unique, telles que des images faciales ou des données dactyloscopiques",
+    "article": "4.14",
+    "simpleExplanation": "Des données issues d’un traitement technique des caractéristiques physiques, physiologiques ou comportementales permettant d’identifier une personne.",
+    "example": "La reconnaissance faciale pour déverrouiller un téléphone.",
+    "counterexample": "Une photo de passeport stockée sans traitement technique d’identification.",
+    "relatedTerms": [
+      "donnees_sensibles"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "donnees_sante",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "les données à caractère personnel relatives à la santé physique ou mentale d’une personne physique, y compris la prestation de services de soins de santé, qui révèlent des informations sur l’état de santé de cette personne",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Données concernant la santé",
+    "legalDefinition": "les données à caractère personnel relatives à la santé physique ou mentale d’une personne physique, y compris la prestation de services de soins de santé, qui révèlent des informations sur l’état de santé de cette personne",
+    "article": "4.15",
+    "simpleExplanation": "Des données sur la santé physique ou mentale d’une personne, y compris les soins reçus.",
+    "example": "Un compte rendu médical ou une ordonnance.",
+    "counterexample": "Le nom d’un médecin utilisé comme simple contact professionnel.",
+    "relatedTerms": [
+      "donnees_sensibles",
+      "donnees_genetiques"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "representant",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "la personne physique ou morale établie dans l’Union qui, désignée par écrit par le responsable du traitement ou le sous-traitant conformément à l’article 27, représente le responsable du traitement ou le sous-traitant pour ce qui concerne leurs obligations respectives découlant du présent règlement",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Représentant (art. 27)",
+    "legalDefinition": "la personne physique ou morale établie dans l’Union qui, désignée par écrit par le responsable du traitement ou le sous-traitant conformément à l’article 27, représente le responsable du traitement ou le sous-traitant pour ce qui concerne leurs obligations respectives découlant du présent règlement",
+    "article": "4.17",
+    "simpleExplanation": "Un interlocuteur établi dans l’Union pour un responsable ou sous-traitant hors UE qui cible des personnes dans l’Union.",
+    "example": "Un cabinet établi à Paris mandaté par écrit par un éditeur hors UE.",
+    "counterexample": "Le DPO du responsable, qui n’est pas un représentant au sens de l’article 27.",
+    "relatedTerms": [
+      "responsable_traitement",
+      "sous_traitant"
+    ],
+    "fields": [
+      "organisation"
+    ]
+  },
+  {
+    "id": "entreprise",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "une personne physique ou morale qui exerce une activité économique, indépendamment de sa forme juridique, y compris les partenariats ou les associations qui exercent régulièrement une activité économique",
+    "offlineSource": "content/sources/rgpd-art4.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Entreprise",
+    "legalDefinition": "une personne physique ou morale qui exerce une activité économique, indépendamment de sa forme juridique, y compris les partenariats ou les associations qui exercent régulièrement une activité économique",
+    "article": "4.18",
+    "simpleExplanation": "Toute personne physique ou morale exerçant une activité économique, quelle que soit sa forme juridique.",
+    "example": "Une association qui exerce régulièrement une activité économique.",
+    "counterexample": "Une personne agissant uniquement dans un cadre purement personnel ou domestique.",
+    "relatedTerms": [
+      "responsable_traitement"
+    ],
+    "fields": [
+      "organisation"
+    ]
+  },
+  {
+    "id": "donnees_infraction",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "citation": "le traitement de données à caractère personnel relatives aux condamnations pénales et aux infractions ou à des mesures de sûreté connexes sur le fondement de l’article 6, paragraphe 1, n’est effectué que sous le contrôle de l’autorité publique ou lorsque le traitement est autorisé par le droit de l’Union ou le droit d’un État membre qui prévoit des garanties appropriées",
+    "offlineSource": "content/sources/rgpd-art9-10.fr.txt",
+    "verificationStatus": "pending_human_review",
+    "term": "Données relatives aux infractions (art. 10)",
+    "legalDefinition": "le traitement de données à caractère personnel relatives aux condamnations pénales et aux infractions ou à des mesures de sûreté connexes sur le fondement de l’article 6, paragraphe 1, n’est effectué que sous le contrôle de l’autorité publique ou lorsque le traitement est autorisé par le droit de l’Union ou le droit d’un État membre qui prévoit des garanties appropriées",
+    "article": "10",
+    "simpleExplanation": "Des données sur les condamnations pénales, infractions ou mesures de sûreté, traitées sous contrôle de l’autorité publique ou avec un fondement légal approprié.",
+    "example": "Un casier judiciaire traité dans un cadre habilité par la loi.",
+    "counterexample": "Une rumeur sur une infraction collée dans un CRM commercial sans fondement de l’article 10.",
+    "relatedTerms": [
+      "donnees_sensibles"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "anonymisation",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Anonymisation",
+    "legalDefinition": "Traitement de données à caractère personnel de façon à empêcher irréversiblement toute identification de la personne concernée ; les données ainsi anonymisées ne sont plus des données à caractère personnel.",
+    "article": "considérant 26",
+    "simpleExplanation": "Rendre l’identification impossible de manière irréversible, contrairement à la pseudonymisation.",
+    "example": "Des agrégats statistiques dont la réidentification est impossible.",
+    "counterexample": "Une pseudonymisation avec table de correspondance conservée.",
+    "relatedTerms": [
+      "pseudonymisation",
+      "donnee_personnelle"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "base_legale",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Base légale",
+    "legalDefinition": "L’un des six fondements de l’article 6.1 qui rend un traitement licite : consentement, contrat, obligation légale, intérêt vital, mission d’intérêt public, intérêt légitime.",
+    "article": "6",
+    "simpleExplanation": "La raison juridique qui autorise le traitement, à documenter pour chaque finalité.",
+    "example": "Le consentement pour l’envoi d’une newsletter facultative.",
+    "counterexample": "« Nous en avons toujours besoin » sans aucun fondement de l’article 6.",
+    "relatedTerms": [
+      "consentement",
+      "interet_legitime"
+    ],
+    "fields": [
+      "purposes"
+    ]
+  },
+  {
+    "id": "interet_legitime",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Intérêt légitime",
+    "legalDefinition": "Fondement de l’article 6.1.f permettant un traitement nécessaire aux intérêts légitimes du responsable, sous réserve de la mise en balance avec les intérêts, droits et libertés des personnes.",
+    "article": "6.1.f",
+    "simpleExplanation": "Un intérêt propre au responsable, mis en balance avec les droits et libertés des personnes.",
+    "example": "La sécurité informatique documentée et proportionnée.",
+    "counterexample": "Un intérêt légitime invoqué sans description ni mise en balance.",
+    "relatedTerms": [
+      "base_legale"
+    ],
+    "fields": [
+      "purposes"
+    ]
+  },
+  {
+    "id": "finalite",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Finalité",
+    "legalDefinition": "Objectif déterminé, explicite et légitime pour lequel les données sont collectées, sans traitement ultérieur incompatible avec ces finalités.",
+    "article": "5.1.b, 30.1.b",
+    "simpleExplanation": "La raison précise du traitement, annoncée et documentée.",
+    "example": "« Évaluer les candidatures pour pourvoir un poste déterminé ».",
+    "counterexample": "« Gestion » ou « divers » comme finalité.",
+    "relatedTerms": [
+      "traitement",
+      "base_legale"
+    ],
+    "fields": [
+      "purposes",
+      "name"
+    ]
+  },
+  {
+    "id": "minimisation",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Minimisation des données",
+    "legalDefinition": "Principe selon lequel les données traitées doivent être adéquates, pertinentes et limitées à ce qui est nécessaire au regard des finalités.",
+    "article": "5.1.c",
+    "simpleExplanation": "Ne collecter que les données réellement nécessaires à la finalité.",
+    "example": "Ne demander que l’e-mail et le CV pour une candidature.",
+    "counterexample": "Collecter la date de naissance « au cas où » sans utilité documentée.",
+    "relatedTerms": [
+      "donnee_personnelle"
+    ],
+    "fields": [
+      "dataCategories"
+    ]
+  },
+  {
+    "id": "duree_conservation",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Durée de conservation",
+    "legalDefinition": "Durée limitée de conservation des données, avec point de départ, base active et archivage éventuel, au regard des finalités et des obligations légales.",
+    "article": "5.1.e, 30.1.f",
+    "simpleExplanation": "Le temps pendant lequel les données sont conservées, à définir par catégorie.",
+    "example": "Deux ans après le dernier contact pour des candidatures (suggestion à confirmer avec les référentiels CNIL).",
+    "counterexample": "Une conservation « illimitée ».",
+    "relatedTerms": [
+      "minimisation"
+    ],
+    "fields": [
+      "retentions"
+    ]
+  },
+  {
+    "id": "responsables_conjoints",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Responsables conjoints",
+    "legalDefinition": "Responsables qui déterminent conjointement les finalités et les moyens du traitement, tenus de définir leurs obligations respectives par un accord transparent (art. 26).",
+    "article": "26",
+    "simpleExplanation": "Plusieurs organismes qui décident ensemble du pourquoi et du comment du traitement.",
+    "example": "Deux organismes coorganisant un événement et partageant la liste des participants.",
+    "counterexample": "Un simple sous-traitant agissant sur instruction documentée.",
+    "relatedTerms": [
+      "responsable_traitement"
+    ],
+    "fields": [
+      "controllerRecords"
+    ]
+  },
+  {
+    "id": "sous_traitant_ulterieur",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Sous-traitant ultérieur",
+    "legalDefinition": "Sous-traitant auquel le sous-traitant initial recourt, avec autorisation générale ou spécifique du responsable et soumis aux mêmes obligations (art. 28.2 et 28.4).",
+    "article": "28.2, 28.4",
+    "simpleExplanation": "Le prestataire de votre prestataire, soumis à autorisation et aux mêmes obligations.",
+    "example": "L’hébergeur de second rang utilisé par votre prestataire informatique.",
+    "counterexample": "Un destinataire qui reçoit les données pour sa propre finalité.",
+    "relatedTerms": [
+      "sous_traitant"
+    ],
+    "fields": [
+      "processorRecords"
+    ]
+  },
+  {
+    "id": "dpo",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Délégué à la protection des données (DPO)",
+    "legalDefinition": "Personne désignée pour informer, conseiller et contrôler la conformité, dans les cas obligatoires de l’article 37.1 ou volontairement ; un DPO volontaire est soumis aux mêmes règles.",
+    "article": "37 à 39",
+    "simpleExplanation": "Le référent chargé de la conformité RGPD et du contact avec la CNIL.",
+    "example": "Un DPO désigné, déclaré à la CNIL, avec coordonnées publiées.",
+    "counterexample": "Un correspondant informatique sans mission de conseil ni de contrôle documentée.",
+    "relatedTerms": [
+      "responsable_traitement",
+      "activite_de_base"
+    ],
+    "fields": [
+      "organisation"
+    ]
+  },
+  {
+    "id": "risque_eleve",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Risque élevé",
+    "legalDefinition": "Niveau de risque pour les droits et libertés des personnes qui déclenche l’AIPD (art. 35) et, s’il demeure après les mesures, la consultation préalable de l’autorité de contrôle (art. 36).",
+    "article": "35, 36",
+    "simpleExplanation": "Un risque sérieux pour les personnes, à évaluer et documenter, sans seuil automatique inventé par ASTRÉE MS.",
+    "example": "Une surveillance systématique à grande échelle documentée comme à risque élevé.",
+    "counterexample": "Déduire un risque élevé d’un seul critère coché sans analyse.",
+    "relatedTerms": [
+      "aipd",
+      "violation_donnees"
+    ],
+    "fields": [
+      "dpia",
+      "breaches"
+    ]
+  },
+  {
+    "id": "activite_de_base",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Activité de base",
+    "legalDefinition": "Activités principales de l’organisme, notion utilisée notamment pour l’obligation de désigner un DPO (art. 37.1 ; lignes directrices WP243).",
+    "article": "37.1",
+    "simpleExplanation": "Le cœur de métier de l’organisme, par opposition aux activités annexes ou de support.",
+    "example": "La surveillance à grande échelle pour une entreprise de sécurité.",
+    "counterexample": "La paie du personnel, activité de support pour un éditeur de logiciels.",
+    "relatedTerms": [
+      "dpo",
+      "grande_echelle"
+    ],
+    "fields": [
+      "purposes",
+      "obligations"
+    ]
+  },
+  {
+    "id": "etablissement_principal",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Établissement principal",
+    "legalDefinition": "Pour un responsable ou sous-traitant établi dans plusieurs États membres, le lieu de son administration centrale dans l’Union ou l’établissement qui prend les décisions sur les finalités et les moyens (art. 4.16).",
+    "article": "4.16",
+    "simpleExplanation": "L’établissement déterminant pour identifier l’autorité chef de file.",
+    "example": "Le siège parisien qui décide des finalités pour tout le groupe.",
+    "counterexample": "Une simple agence commerciale sans pouvoir de décision sur les traitements.",
+    "relatedTerms": [
+      "autorite_chef_de_file"
+    ],
+    "fields": [
+      "organisation"
+    ]
+  },
+  {
+    "id": "autorite_controle_concernee",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Autorité de contrôle concernée",
+    "legalDefinition": "Autorité de contrôle concernée par un traitement du fait de l’établissement du responsable ou du sous-traitant sur son territoire, des personnes concernées y résidant, ou d’une plainte qui y est introduite (art. 4.22).",
+    "article": "4.22",
+    "simpleExplanation": "Une autorité de contrôle impliquée par le traitement : établissement, résidents ou plainte.",
+    "example": "La CNIL lorsqu’une plainte est déposée auprès d’elle.",
+    "counterexample": "Une autorité d’un pays sans aucun lien avec le traitement.",
+    "relatedTerms": [
+      "autorite_chef_de_file"
+    ],
+    "fields": [
+      "organisation"
+    ]
+  },
+  {
+    "id": "traitement_transfrontalier",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Traitement transfrontalier",
+    "legalDefinition": "Traitement effectué dans le cadre des activités d’établissements situés dans plusieurs États membres, ou qui affecte ou est susceptible d’affecter des personnes concernées dans plusieurs États membres (art. 4.23).",
+    "article": "4.23",
+    "simpleExplanation": "Un traitement qui dépasse les frontières d’un seul État membre.",
+    "example": "Une application utilisée par des clients dans plusieurs pays de l’Union.",
+    "counterexample": "Un traitement sans aucun lien avec d’autres États membres.",
+    "relatedTerms": [
+      "autorite_chef_de_file",
+      "etablissement_principal"
+    ],
+    "fields": [
+      "organisation"
+    ]
+  },
+  {
+    "id": "transfert_hors_ue",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Transfert hors Union européenne",
+    "legalDefinition": "Communication de données à caractère personnel à un destinataire situé dans un pays tiers ou à une organisation internationale, encadrée par les garanties des articles 44 à 49.",
+    "article": "44 à 49",
+    "simpleExplanation": "Un envoi de données hors UE/EEE qui exige une garantie : adéquation, CCT, BCR, DPF ou dérogation de l’article 49.",
+    "example": "Un hébergement aux États-Unis couvert par une décision d’adéquation ou des CCT.",
+    "counterexample": "Un transfert sans aucune garantie documentée.",
+    "relatedTerms": [
+      "decision_adequation",
+      "cct"
+    ],
+    "fields": [
+      "transfers"
+    ]
+  },
+  {
+    "id": "decision_adequation",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Décision d’adéquation",
+    "legalDefinition": "Décision de la Commission européenne constatant qu’un pays tiers, un territoire ou un secteur assure un niveau de protection approprié (art. 45).",
+    "article": "45",
+    "simpleExplanation": "Le feu vert européen autorisant les transferts vers un pays donné.",
+    "example": "Un transfert vers un pays bénéficiant d’une décision d’adéquation en vigueur.",
+    "counterexample": "Supposer l’adéquation d’un pays sans décision en vigueur.",
+    "relatedTerms": [
+      "transfert_hors_ue"
+    ],
+    "fields": [
+      "transfers"
+    ]
+  },
+  {
+    "id": "cct",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Clauses contractuelles types (CCT)",
+    "legalDefinition": "Clauses types adoptées par la Commission européenne pour encadrer les transferts vers des pays tiers, utilisables comme garantie appropriée (art. 46.2.c).",
+    "article": "46.2.c",
+    "simpleExplanation": "Le contrat type de la Commission pour sécuriser un transfert hors UE.",
+    "example": "Les CCT signées avec un sous-traitant hors UE, avec évaluation d’impact si requise.",
+    "counterexample": "Une clause contractuelle maison présentée comme des CCT.",
+    "relatedTerms": [
+      "transfert_hors_ue",
+      "bcr"
+    ],
+    "fields": [
+      "transfers"
+    ]
+  },
+  {
+    "id": "bcr",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Règles d’entreprise contraignantes (BCR)",
+    "legalDefinition": "Règles internes contraignantes approuvées par l’autorité de contrôle compétente pour encadrer les transferts au sein d’un groupe d’entreprises (art. 47).",
+    "article": "47",
+    "simpleExplanation": "La politique de groupe approuvée qui encadre les transferts internes hors UE.",
+    "example": "Des BCR approuvées pour les échanges de données RH au sein d’un groupe international.",
+    "counterexample": "Une simple charte interne non approuvée présentée comme des BCR.",
+    "relatedTerms": [
+      "cct"
+    ],
+    "fields": [
+      "transfers"
+    ]
+  },
+  {
+    "id": "dpf",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Data Privacy Framework (DPF)",
+    "legalDefinition": "Cadre de protection des données entre l’Union européenne et les États-Unis fondé sur une décision d’adéquation, applicable aux organismes certifiés (art. 45).",
+    "article": "45",
+    "simpleExplanation": "Le cadre UE–États-Unis permettant des transferts vers des entreprises certifiées.",
+    "example": "Un transfert vers un prestataire américain dont la certification DPF est active.",
+    "counterexample": "Un transfert vers un prestataire américain non certifié en s’appuyant sur le DPF.",
+    "relatedTerms": [
+      "decision_adequation",
+      "transfert_hors_ue"
+    ],
+    "fields": [
+      "transfers"
+    ]
+  },
+  {
+    "id": "autorite_chef_de_file",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Autorité chef de file",
+    "legalDefinition": "Autorité de contrôle compétente pour le contrôle des traitements transfrontaliers, en principe celle de l’établissement principal du responsable ou du sous-traitant (guichet unique, art. 56).",
+    "article": "56",
+    "simpleExplanation": "L’autorité qui pilote le dossier lorsqu’un traitement concerne plusieurs pays.",
+    "example": "La CNIL comme chef de file pour un traitement dont l’établissement principal est à Paris.",
+    "counterexample": "Saisir plusieurs autorités sans mécanisme de guichet unique documenté.",
+    "relatedTerms": [
+      "autorite_controle_concernee",
+      "etablissement_principal"
+    ],
+    "fields": [
+      "organisation",
+      "notifications"
+    ]
+  },
+  {
+    "id": "confidentialite",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Confidentialité",
+    "legalDefinition": "Propriété de sécurité visant à ce que les données ne soient accessibles qu’aux personnes autorisées (art. 5.1.f et 32).",
+    "article": "5.1.f, 32",
+    "simpleExplanation": "Empêcher les accès et les divulgations non autorisés.",
+    "example": "Des droits d’accès limités et journalisés.",
+    "counterexample": "Un fichier partagé publiquement par erreur.",
+    "relatedTerms": [
+      "integrite",
+      "disponibilite",
+      "violation_donnees"
+    ],
+    "fields": [
+      "securityMeasures",
+      "breaches"
+    ]
+  },
+  {
+    "id": "integrite",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Intégrité",
+    "legalDefinition": "Propriété de sécurité visant à ce que les données ne soient pas modifiées ou détruites de manière non autorisée (art. 5.1.f et 32).",
+    "article": "5.1.f, 32",
+    "simpleExplanation": "Garantir que les données restent exactes et non altérées.",
+    "example": "Des contrôles d’intégrité et des sauvegardes vérifiées.",
+    "counterexample": "Des enregistrements modifiables sans trace par tous les utilisateurs.",
+    "relatedTerms": [
+      "confidentialite",
+      "disponibilite"
+    ],
+    "fields": [
+      "securityMeasures",
+      "breaches"
+    ]
+  },
+  {
+    "id": "disponibilite",
+    "language": "fr",
+    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "consultedAt": "2026-12-19",
+    "version": "2016/679",
+    "verificationStatus": "pending_human_review",
+    "term": "Disponibilité",
+    "legalDefinition": "Propriété de sécurité visant à ce que les données restent accessibles et utilisables en temps voulu (art. 5.1.f et 32).",
+    "article": "5.1.f, 32",
+    "simpleExplanation": "Garantir l’accès aux données quand il est nécessaire.",
+    "example": "Des sauvegardes restaurables et un plan de continuité testé.",
+    "counterexample": "Une panne prolongée sans sauvegarde exploitable.",
+    "relatedTerms": [
+      "confidentialite",
+      "integrite"
+    ],
+    "fields": [
+      "securityMeasures",
+      "breaches"
+    ]
+  }
+]

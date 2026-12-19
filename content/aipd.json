@@ -1,0 +1,102 @@
+{
+  "id": "aipd-screening-v1",
+  "version": "2026.12.19",
+  "mandatoryList": [
+    {
+      "id": "systematic-profiling-legal-effects",
+      "question": "Le traitement effectue-t-il une évaluation systématique et approfondie avec profilage produisant des effets juridiques ou similaires ?",
+      "source": "https://www.cnil.fr/fr/lindicateur-aipd",
+      "status": "unverified"
+    },
+    {
+      "id": "sensitive-large-scale",
+      "question": "Le traitement porte-t-il sur des données sensibles ou d’infraction à grande échelle ?",
+      "source": "https://www.cnil.fr/fr/lindicateur-aipd",
+      "status": "unverified"
+    }
+  ],
+  "exemptionList": [
+    {
+      "id": "cnil-exemption-example",
+      "question": "Le traitement correspond-il à un type expressément visé par la liste d’exemption CNIL (délibération n° 2019-118) ?",
+      "source": "https://www.cnil.fr/fr/lindicateur-aipd",
+      "status": "unverified"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "evaluation_scoring",
+      "label": "Évaluation ou scoring",
+      "article": "WP248"
+    },
+    {
+      "id": "automated_decision",
+      "label": "Décision automatisée avec effet juridique ou similaire",
+      "article": "WP248"
+    },
+    {
+      "id": "systematic_monitoring",
+      "label": "Surveillance systématique",
+      "article": "WP248"
+    },
+    {
+      "id": "sensitive_data",
+      "label": "Données sensibles ou hautement personnelles",
+      "article": "WP248"
+    },
+    {
+      "id": "large_scale",
+      "label": "Grande échelle",
+      "article": "WP248"
+    },
+    {
+      "id": "data_matching",
+      "label": "Croisement ou combinaison d’ensembles de données",
+      "article": "WP248"
+    },
+    {
+      "id": "vulnerable_people",
+      "label": "Personnes vulnérables",
+      "article": "WP248"
+    },
+    {
+      "id": "innovative_technology",
+      "label": "Usage innovant ou nouvelle technologie",
+      "article": "WP248"
+    },
+    {
+      "id": "prevents_right_or_service",
+      "label": "Empêche d’exercer un droit ou de bénéficier d’un service ou contrat",
+      "article": "WP248"
+    }
+  ],
+  "sources": [
+    {
+      "id": "wp248",
+      "language": "en",
+      "source": "https://ec.europa.eu/newsroom/article29/items/611236",
+      "consultedAt": "2026-12-19",
+      "version": "WP248rev.01",
+      "verificationStatus": "pending_human_review",
+      "offlineSource": "content/sources/wp248.en.txt"
+    },
+    {
+      "id": "cnil-2018-327",
+      "language": "fr",
+      "source": "https://www.cnil.fr/fr/lindicateur-aipd",
+      "consultedAt": "2026-12-19",
+      "version": "2018-327",
+      "verificationStatus": "unverified",
+      "offlineSource": "content/sources/cnil-aipd-lists.txt"
+    },
+    {
+      "id": "cnil-2019-118",
+      "language": "fr",
+      "source": "https://www.cnil.fr/fr/lindicateur-aipd",
+      "consultedAt": "2026-12-19",
+      "version": "2019-118",
+      "verificationStatus": "unverified",
+      "offlineSource": "content/sources/cnil-aipd-lists.txt"
+    }
+  ]
+}
