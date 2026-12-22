@@ -4,6 +4,7 @@ import { currentRequestContext } from '../context';
 import { AppError } from '../http/errors';
 import { insertAudit, insertEvent, type AuditInput } from './audit';
 import { CURRENT_SCHEMA_VERSION, migrate } from './migrate';
+import { registerSearchFunctions } from './search';
 
 export type DatabaseHandle = {
   db: Database.Database;
@@ -17,6 +18,7 @@ export function openDatabase(path: string): DatabaseHandle {
   db.pragma('journal_mode = WAL');
   db.pragma('foreign_keys = ON');
   db.pragma('busy_timeout = 5000');
+  registerSearchFunctions(db);
   const schemaVersion = migrate(db);
   return { db, path, schemaVersion, close: () => db.close() };
 }

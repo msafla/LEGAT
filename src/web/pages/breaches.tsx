@@ -1,6 +1,6 @@
 import { FilePlus2, ShieldAlert } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { BreachStatusBadge, SeverityBadge } from '@/components/badges';
 import { ImportAlertPanel } from '@/components/breach-alerts';
 import { Countdown } from '@/components/countdown';
@@ -16,7 +16,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { api } from '@/lib/api';
+import { api, getServerNow, listAll } from '@/lib/api';
 import { formatDateTime, shortId } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { useApp } from '@/lib/store';
@@ -26,8 +26,9 @@ export function BreachesPage() {
   const { t, lang } = useI18n();
   const { currentOrg } = useApp();
   const orgId = currentOrg?.id;
+  const navigate = useNavigate();
   const { data, error, loading, reload } = useAsync(
-    () => (orgId ? api.listBreaches(orgId, { limit: 100 }) : Promise.resolve(null)),
+    () => (orgId ? listAll((query) => api.listBreaches(orgId, query)) : Promise.resolve(null)),
     [orgId],
   );
 
@@ -49,18 +50,18 @@ export function BreachesPage() {
   if (loading) return <Loading />;
   if (error) return <ErrorState error={error} onRetry={reload} />;
 
-  const breaches = data?.items ?? [];
+  const breaches = data ?? [];
 
   const create = async () => {
     setBusy(true);
     setCreateError(null);
     try {
-      await api.createBreach(orgId, { description, awarenessAt });
+      const created = await api.createBreach(orgId, { description, awarenessAt });
       setCreateOpen(false);
       setDescription(undefined);
       setAwarenessAt(undefined);
-      setNotice(t('breaches.created'));
-      reload();
+      // The clock is running: go straight to the qualification of the breach.
+      navigate(`/breaches/${created.id}`);
     } catch (cause) {
       setCreateError(asError(cause));
     } finally {
@@ -74,7 +75,11 @@ export function BreachesPage() {
         title={t('breaches.title')}
         description={t('breaches.subtitle')}
         actions={
-          <Button type="button" className="rounded-full" onClick={() => setCreateOpen(true)}>
+          <Button type="button" className="rounded-full" onClick={() => {
+              // "Now" is the usual answer, and an empty date leaves no deadline at all.
+              setAwarenessAt(new Date(getServerNow()).toISOString());
+              setCreateOpen(true);
+            }}>
             <FilePlus2 className="size-4" aria-hidden="true" />
             {t('breaches.create')}
           </Button>
@@ -123,14 +128,15 @@ export function BreachesPage() {
                   <td className="px-4 py-3">
                     <div className="flex flex-col gap-1">
                       {breach.data.status !== 'closed' && breach.controllerDeadline && (
-                        <Countdown deadline={breach.controllerDeadline} label={t('dashboard.deadlineCnil')} />
+                        <Countdown deadline={breach.controllerDeadline} doneAt={breach.cnilNotifiedAt} label={t('dashboard.deadlineCnil')} />
                       )}
                       {breach.data.status !== 'closed' &&
-                        breach.processorDeadlines.map((deadline) => (
+                        breach.processorDeadlines.filter((deadline) => deadline.deadline).map((deadline) => (
                           <Countdown
                             key={deadline.clientId}
                             deadline={deadline.deadline}
-                            label={`${t('dashboard.deadlineClient')} · ${shortId(deadline.clientId, 6)}`}
+                            doneAt={deadline.alertedAt}
+                            label={`${t('dashboard.deadlineClient')} · ${deadline.clientName ?? shortId(deadline.clientId, 6)}`}
                           />
                         ))}
                     </div>

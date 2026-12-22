@@ -241,7 +241,7 @@ describe('corpus completing SPEC § 22.1', () => {
     expect(notificationMap.art33_3Core).toHaveLength(4);
   });
 
-  it('maps register columns to real ASTRÉE MS schema fields', () => {
+  it('maps register columns to real LEGAT schema fields', () => {
     const shapes: Record<string, Record<string, unknown>> = {
       controller: ControllerRecordDataSchema.shape as Record<string, unknown>,
       processor: ProcessorRecordDataSchema.shape as Record<string, unknown>,

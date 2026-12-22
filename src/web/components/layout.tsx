@@ -1,5 +1,5 @@
-import { ChevronDown, DatabaseBackup, FlaskConical, KeyRound, Languages, Search, Sparkles, Trash2, Users } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { ChevronDown, CircleUserRound, DatabaseBackup, FlaskConical, KeyRound, Languages, LogOut, Search, Sparkles, Trash2, Users } from 'lucide-react';
+import { useEffect, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { BrandMark } from '@/components/BrandMark';
 import { Button } from '@/components/ui/button';
@@ -9,7 +9,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { useI18n } from '@/lib/i18n';
+import { api } from '@/lib/api';
+import { useI18n, type MessageKey } from '@/lib/i18n';
 import { isInstanceAdmin, useApp } from '@/lib/store';
 import { cn } from '@/lib/utils';
 
@@ -29,17 +30,34 @@ function Pill({ to, label, end }: { to: string; label: string; end?: boolean }) 
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { t, lang, setLang } = useI18n();
-  const { instance, me, orgs, currentOrg, selectOrg } = useApp();
+  const { instance, me, orgs, currentOrg, selectOrg, reload } = useApp();
   const location = useLocation();
   const multiple = instance?.mode === 'multiple';
 
   const recordsActive = location.pathname.startsWith('/records');
+  const moreActive = ['/accounts', '/keys', '/backups', '/retention', '/ai'].some((path) => location.pathname.startsWith(path));
+  const session = me?.kind === 'session' ? me.user : null;
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: each new screen starts at its top
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname]);
+
+  const signOut = async () => {
+    try {
+      await api.logout();
+    } finally {
+      // The next request answers 401 and shows the sign-in screen.
+      await reload();
+    }
+  };
 
   return (
     <div className="app-backdrop flex min-h-screen flex-col">
-      <a href="#main-content" className="skip-link">
+      {/* A button, not an anchor: the router owns the URL hash. */}
+      <button type="button" className="skip-link" onClick={() => document.getElementById('main-content')?.focus()}>
         {t('common.skipToContent')}
-      </a>
+      </button>
 
       {DEMO && (
         <div role="status" className="bg-brand-deep px-4 py-2 text-center text-xs font-medium text-white">
@@ -49,13 +67,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       )}
 
       <header className="glass sticky top-0 z-40">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
           <Link to="/" className="flex items-center gap-2 text-brand-primary" aria-label={t('app.name')}>
             <BrandMark className="size-8" />
             <span className="text-lg font-light tracking-[0.06em]">{t('app.shortName')}</span>
           </Link>
 
-          <nav aria-label="Main" className="order-3 -mx-1 flex w-full items-center gap-1 overflow-x-auto px-1 pb-1 md:order-none md:w-auto md:flex-1 md:overflow-visible md:pb-0">
+          <nav aria-label={t('nav.main')} className="order-3 -mx-1 flex w-full items-center gap-1 overflow-x-auto px-1 pb-1 md:order-none md:w-auto md:flex-1 md:overflow-visible md:pb-0">
             <Pill to="/" label={t('nav.dashboard')} end />
             <Pill to="/organisation" label={t('nav.organisation')} />
             <DropdownMenu>
@@ -79,10 +97,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Pill to="/definitions" label={t('nav.definitions')} />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button type="button" className="nav-pill inline-flex items-center gap-1">
+                <button type="button" className="nav-pill inline-flex items-center gap-1" data-active={moreActive}>
+                  {t('nav.more')}
                   <ChevronDown className="size-3.5" aria-hidden="true" />
-                  <span className="sr-only">{t('nav.openMenu')}</span>
-                  ···
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="start">
@@ -118,24 +135,22 @@ export function AppShell({ children }: { children: ReactNode }) {
                     {t('nav.ai')}
                   </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link to="/search">
-                    <Search className="mr-2 size-4" aria-hidden="true" />
-                    {t('nav.search')}
-                  </Link>
-                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </nav>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex min-w-0 max-w-full items-center gap-2">
+            <Link to="/search" className="nav-pill inline-flex items-center" aria-label={t('nav.search')} title={t('nav.search')}>
+              <Search className="size-4" aria-hidden="true" />
+            </Link>
             {multiple && orgs.length > 0 && (
-              <label className="flex items-center gap-2 text-sm">
+              <label className="flex min-w-0 items-center gap-2 text-sm">
                 <span className="sr-only">{t('org.selector.label')}</span>
                 <select
                   aria-label={t('org.selector.label')}
-                  className="border-input bg-surface h-9 max-w-44 rounded-full border px-3 text-sm shadow-xs"
+                  className="border-input bg-surface h-9 w-full max-w-52 min-w-0 rounded-full text-ellipsis md:max-w-44 border px-3 text-sm shadow-xs"
                   value={currentOrg?.id ?? ''}
+                  title={currentOrg?.name}
                   onChange={(event) => selectOrg(event.target.value)}
                 >
                   {orgs.map((org) => (
@@ -152,9 +167,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               </span>
             )}
 
-            <fieldset className="flex min-w-0 items-center rounded-full border border-border-brand bg-surface p-0.5">
+            <fieldset className="flex shrink-0 items-center rounded-full border border-border-brand bg-surface p-0.5">
               <legend className="sr-only">{t('lang.label')}</legend>
-              <Languages className="mx-1.5 size-4 text-text-secondary" aria-hidden="true" />
+              <Languages className="mx-1.5 hidden size-4 text-text-secondary xl:block" aria-hidden="true" />
               {(['fr', 'en'] as const).map((code) => (
                 <Button
                   key={code}
@@ -169,6 +184,33 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </Button>
               ))}
             </fieldset>
+
+            {session && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button type="button" className="nav-pill inline-flex items-center" aria-label={`${t('nav.profile')} : ${session.displayName}`}>
+                    <CircleUserRound className="size-5" aria-hidden="true" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-64">
+                  <div className="px-2 py-1.5 text-sm">
+                    <p className="font-medium">{session.displayName}</p>
+                    {session.email && <p className="truncate text-xs text-text-secondary">{session.email}</p>}
+                    <ul className="mt-1 text-xs text-text-secondary">
+                      {session.memberships.map((membership) => (
+                        <li key={membership.orgId}>
+                          {membership.orgName} · {t(`members.role.${membership.role}` as MessageKey)}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <DropdownMenuItem onSelect={() => void signOut()}>
+                    <LogOut className="mr-2 size-4" aria-hidden="true" />
+                    {t('nav.signOut')}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </div>
         </div>
       </header>

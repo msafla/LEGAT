@@ -1,8 +1,8 @@
-# ASTRÉE MS CONSULTING — API reference
+# LEGAT — API reference
 
-ASTRÉE MS is **API-first**: every feature is an operation of the `/api/v1` API, and the
+LEGAT is **API-first**: every feature is an operation of the `/api/v1` API, and the
 web interface, the MCP server and the exports are clients of it (SPEC §16). The
-OpenAPI catalog declares **100 operations** (`src/server/openapi/catalog.ts`).
+OpenAPI catalog declares **101 operations** (`src/server/openapi/catalog.ts`).
 
 - **Base URL**: `http://127.0.0.1:4318` by default (port **4318**, loopback).
 - **OpenAPI 3.1**: `GET /api/v1/openapi.json`, generated from the zod schemas.
@@ -23,7 +23,7 @@ OpenAPI catalog declares **100 operations** (`src/server/openapi/catalog.ts`).
 | **Rate limiting** | **120 requests / 60 s** per API key (or per IP when anonymous), configurable via `ASTREE_RATE_LIMIT_MAX_REQUESTS` / `ASTREE_RATE_LIMIT_WINDOW_MS`; login additionally limited to **10/min/IP**; `429` beyond |
 | **Body / upload limits** | JSON body **10 MiB**; multipart upload **10 MiB**, 1 file |
 | **Guidance** | Every write response and `GET …/guidance` returns the didactic object (SPEC §15.2): `missing`, `warnings` (with `blocking` flag), `next`, `terms` |
-| **Events, not webhooks** | `GET /api/v1/events?since=<cursor>` streams events (record validated, breach opened, deadline near, key expiring…). **ASTRÉE MS never calls out** |
+| **Events, not webhooks** | `GET /api/v1/events?since=<cursor>` streams events (record validated, breach opened, deadline near, key expiring…). **LEGAT never calls out** |
 | **Injectable server clock** | Responses carry `X-Astree-Server-Time` from the server clock and `X-Astree-Clock-Frozen` (`1` / `0`). The web client uses an offset for a normal ticking clock and an absolute instant for a frozen demo/test clock; `Date` remains a compatibility fallback |
 
 ### Guidance object
@@ -193,6 +193,7 @@ Prefixes: `/api/v1/orgs/{orgId}/controller-records` and `…/processor-records`
 | --- | --- | --- |
 | GET | `/api/v1/orgs/{orgId}/obligations` | `obligations:read` (computed, not stored) |
 | POST | `…/obligations/{id}/override` | `obligations:override` (written justification, audited) |
+| DELETE | `…/obligations/{id}/override` | `obligations:override` (`If-Match` required; withdraws the override, audited) |
 | GET | `…/obligations/export` | `exports:*` by format — obligations report |
 | GET | `/api/v1/orgs/{orgId}/retention/candidates` | `retention:read` |
 | GET | `…/retention/erasures`, `…/retention/erasures/{erasureId}/export` | `retention:read` / `exports:pdf` — reports without erased content |
@@ -279,7 +280,7 @@ From `src/shared/limits.ts` and `src/server/config.ts`:
 | Rate limit | 120 requests / 60 s (configurable via `ASTREE_RATE_LIMIT_*`); login 10/min/IP |
 | Export / import rows | 10 000 / 5 000 |
 | Demo clock | `2028-04-15T10:00:00Z` (`ASTREE_DEMO=1`) |
-| Content version | `2026.12.19-brand.1` |
+| Content version | `2026.12.20-brand.1` |
 | Schema version | 6 (migrations `001`–`006`; next free migration `007`) |
 
 ## 7. Examples

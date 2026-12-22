@@ -5,7 +5,7 @@ control, not a claim that Docker named volumes are encrypted by default.
 
 ## 1. Protection decision
 
-ASTRÉE MS deliberately has **no application-level backup encryption** (SPEC §31).
+LEGAT deliberately has **no application-level backup encryption** (SPEC §31).
 The required protection is:
 
 1. encrypt the host disk or the storage volume that contains **the whole data
@@ -68,7 +68,7 @@ sudo install -d -m 0700 -o 65532 -g 65532 /srv/astree /srv/astree/app
 
 For the supplied non-root image, UID/GID `65532` must be able to write `/data`
 and the sibling lock. Adapt ownership to the actual deployment. Ensure the
-encrypted mount is available **before** Docker starts ASTRÉE MS; otherwise Docker
+encrypted mount is available **before** Docker starts LEGAT; otherwise Docker
 may create an unencrypted directory on the root filesystem.
 
 Use a bind mount instead of the named volume:
@@ -89,7 +89,7 @@ services:
 - Document passphrase rotation and personnel departure procedures. A rotated
   passphrase does not re-encrypt already copied off-machine backups.
 - For off-machine copies, use a separate encrypted repository and separate
-  credentials. The operator initiates restic/borg copies; ASTRÉE MS itself makes no
+  credentials. The operator initiates restic/borg copies; LEGAT itself makes no
   outbound connection and has no webhook.
 
 ## 4. Routine backup procedure
@@ -117,7 +117,7 @@ services:
    ```
 
 3. Copy the backup and manifest to the encrypted off-machine repository. For a
-   file-level copy of the **whole** data directory, stop ASTRÉE MS first; never copy
+   file-level copy of the **whole** data directory, stop LEGAT first; never copy
    a live WAL database as though it were a coherent backup. The application's
    SQLite `serialize()` backup is the coherent online mechanism.
 4. Monitor backup failures, available disk space, manifest count and retention.
@@ -161,7 +161,7 @@ pre-restore backup until the restored service has been accepted.
 
 ### 5.2 Disaster recovery of the volume
 
-1. Stop ASTRÉE MS and preserve the current volume for investigation.
+1. Stop LEGAT and preserve the current volume for investigation.
 2. Open the encrypted volume and restore the **entire** `/data` tree from a
    known-good encrypted copy, including manifests and the writable lock location.
 3. Restore ownership/permissions, then start the same or a compatible application
@@ -190,3 +190,9 @@ Acceptance requires all of the following:
 A fast drill on a small fictive database is **not** a production RTO guarantee.
 Measure representative data size, storage latency, decryption and off-machine
 download time separately.
+
+## Erased data in old backups
+
+A retention purge does not change existing backups. Delete the backups made before
+the purge when they pass your backup retention period, including off-machine copies.
+Restoring one brings the erased data back: run the purge again after the restore.

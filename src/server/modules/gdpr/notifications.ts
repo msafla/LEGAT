@@ -1,8 +1,10 @@
+import { applyPatch, type Clearable } from '../../../shared/gdpr';
 import type {
   CnilNotificationInput,
   ControllerRecordData,
 } from '../../../shared/gdpr';
 import type { Guidance, Lang } from '../../../shared/core';
+import { breachLabel, breachLabels } from '../../../shared/breach-labels';
 import { withOrgMutation, type MutationDeps } from '../../db/database';
 import { newId } from '../../db/ids';
 import { AppError } from '../../http/errors';
@@ -131,7 +133,7 @@ export function prefillNotification(
     type: 'initial',
     organizationIdentity: org.name,
     sector: org.sector,
-    nature: (data.nature ?? []).join(', '),
+    nature: breachLabels('nature', data.nature, 'fr'),
     peopleCategories,
     peopleCount: data.affectedPeopleCount,
     recordCategories,
@@ -143,12 +145,15 @@ export function prefillNotification(
     startedAt: data.startedAt,
     endedAt: data.endedAt,
     awarenessAt: data.awarenessAt,
-    circumstances: (data.circumstances ?? []).join(', '),
-    origin: [data.origin, data.originIntent].filter(Boolean).join(' / '),
+    circumstances: breachLabels('circumstance', data.circumstances, 'fr'),
+    origin: [
+      data.origin ? breachLabel('origin', data.origin, 'fr') : '',
+      data.originIntent ? breachLabel('originIntent', data.originIntent, 'fr') : '',
+    ].filter(Boolean).join(', '),
     otherMemberStatesExplanation: (data.otherMemberStates ?? []).length
       ? `Personnes situées dans : ${(data.otherMemberStates ?? []).join(', ')}. Examiner le guichet unique et l’autorité chef de file (article 56).`
       : undefined,
-    communicationStatus: data.communicateToPeople === true ? 'done' : data.communicateToPeople === false ? 'not_done' : 'planned',
+    communicationStatus: data.communicateToPeople === false ? 'not_done' : data.communicateToPeople === true ? 'planned' : undefined,
     communicationJustification: data.communicationJustification,
     lateReason: data.lateNotificationReason,
   };
@@ -176,7 +181,7 @@ export function createNotification(
       .run(id, orgId, breachId, data.parentId ?? null, type, status, JSON.stringify(data), tx.nowUtc, tx.nowUtc);
     const dto = rowToDto(getRow(deps, orgId, id));
     tx.audit({ entityType: 'cnil_notification', entityId: id, action: 'create', after: dto });
-    addChronology(tx, breachId, 'automatic', 'cnil_notification.prepared', `Notification ${type} préparée`);
+    addChronology(tx, breachId, 'automatic', 'cnil_notification.prepared');
     tx.event('cnil_notification.prepared', id, { breachId, type });
     tx.markChanged();
     return dto;
@@ -187,14 +192,14 @@ export function updateNotification(
   deps: MutationDeps,
   orgId: string,
   id: string,
-  input: CnilNotificationInput,
+  input: Clearable<CnilNotificationInput>,
   expectedRevision: number,
 ): CnilNotificationDto {
   return withOrgMutation(deps, orgId, (tx) => {
     const row = getRow(deps, orgId, id);
     if (row.revision !== expectedRevision) throw new AppError(412, 'precondition_failed', 'Notification revision does not match If-Match');
     const before = rowToDto(row);
-    const data = { ...JSON.parse(row.data_json), ...input } as CnilNotificationInput;
+    const data = applyPatch(JSON.parse(row.data_json) as CnilNotificationInput, input);
     const guidance = notificationGuidance(data);
     const status = row.status === 'sent' ? 'sent' : guidance.missing.length === 0 && !guidance.warnings.some((warning) => warning.blocking) ? 'ready' : 'draft';
     tx.db
@@ -205,7 +210,7 @@ export function updateNotification(
       .run(JSON.stringify(data), data.type ?? row.type, status, tx.nowUtc, id, orgId);
     const after = rowToDto(getRow(deps, orgId, id));
     tx.audit({ entityType: 'cnil_notification', entityId: id, action: 'update', before, after });
-    addChronology(tx, row.breach_id, 'automatic', 'cnil_notification.updated', 'Dossier CNIL versionné par révision');
+    addChronology(tx, row.breach_id, 'automatic', 'cnil_notification.updated');
     tx.markChanged();
     return after;
   });
@@ -249,7 +254,7 @@ export function recordNotificationSent(
       .run(JSON.stringify(data), input.sentAt, input.cnilNumber ?? null, input.type ?? row.type, tx.nowUtc, id, orgId);
     const after = rowToDto(getRow(deps, orgId, id));
     tx.audit({ entityType: 'cnil_notification', entityId: id, action: 'record_sent', before, after });
-    addChronology(tx, row.breach_id, 'automatic', 'cnil_notification.sent', input.cnilNumber ?? 'Notification enregistrée comme envoyée');
+    addChronology(tx, row.breach_id, 'automatic', 'cnil_notification.sent', input.cnilNumber ?? '');
     tx.event('cnil_notification.sent', id, { breachId: row.breach_id, sentAt: input.sentAt });
     tx.markChanged();
     return after;

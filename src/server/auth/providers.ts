@@ -224,7 +224,15 @@ export class OpenIdConnectProvider implements OidcProviderBoundary {
   constructor(private readonly options: OidcProviderOptions) {}
 
   private configuration(): Promise<client.Configuration> {
-    this.configurationPromise ??= this.discover();
+    if (!this.configurationPromise) {
+      const pending = this.discover();
+      this.configurationPromise = pending;
+      // Only a success is cached: an identity provider that was down for one
+      // attempt must not block every later login until the server restarts.
+      pending.catch(() => {
+        if (this.configurationPromise === pending) this.configurationPromise = undefined;
+      });
+    }
     return this.configurationPromise;
   }
 

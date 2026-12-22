@@ -12,7 +12,7 @@ const PROMPTS = [
   ['create-controller-record', 'Créer une fiche responsable (art. 30.1)', 'Guide la création d’un brouillon RT avec les 11 étapes, les champs obligatoires et le guidage. Ne valide jamais à la place de la personne.'],
   ['create-processor-record', 'Créer une fiche sous-traitant (art. 30.2)', 'Guide la création d’un brouillon ST par client et catégorie de traitement, avec contrat et clauses art. 28.3.'],
   ['declare-breach', 'Déclarer une violation', 'Guide la prise de connaissance, la qualification, le calcul ENISA, les décisions et la chronologie. Ne saisis aucune identité de victime.'],
-  ['prepare-cnil-notification', 'Préparer la notification CNIL', 'Prépare un dossier toujours en français, avec les champs art. 33.3 et les éléments manquants. ASTRÉE MS n’envoie rien.'],
+  ['prepare-cnil-notification', 'Préparer la notification CNIL', 'Prépare un dossier toujours en français, avec les champs art. 33.3 et les éléments manquants. LEGAT n’envoie rien.'],
   ['alert-controller', 'Alerter un responsable', 'Prépare un paquet par client avec uniquement les données de ce client, en PDF et JSON astree.processor-alert/v1.'],
   ['diagnose-obligations', 'Diagnostiquer mes obligations', 'Explique les obligations calculées, leurs sources, leurs alertes et les critères WP248 confirmés.'],
   ['screen-dpia', 'Cribler un traitement pour l’AIPD', 'Applique dans l’ordre liste CNIL obligatoire, art. 35.3, liste d’exemption puis critères WP248. Ne réalise pas l’AIPD.'],
@@ -21,7 +21,7 @@ const PROMPTS = [
 ] as const;
 
 serveStdio(async () => {
-  const server = new McpServer({ name: 'astree', version: '0.1.0' });
+  const server = new McpServer({ name: 'legat', version: '0.1.0' });
   let items: Awaited<ReturnType<BackendClient['catalog']>> = [];
   try {
     items = await client.catalog();
@@ -33,11 +33,11 @@ serveStdio(async () => {
       isError: true,
     };
     server.registerTool('search_api', {
-      description: 'Search the ASTRÉE MS API (backend unavailable).',
+      description: 'Search the LEGAT API (backend unavailable).',
       inputSchema: z.object({ query: z.string().max(200).optional() }).strict(),
     }, async () => unavailable);
     server.registerTool('execute', {
-      description: 'Execute ASTRÉE MS operations (backend unavailable).',
+      description: 'Execute LEGAT operations (backend unavailable).',
       inputSchema: z.object({ code: z.string().min(1).max(20_000) }).strict(),
     }, async () => unavailable);
   }

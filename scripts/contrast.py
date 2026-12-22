@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the ASTRÉE MS CONSULTING brand-token contrast ratios published in DESIGN.md.
+"""Verify the LEGAT brand-token contrast ratios published in DESIGN.md.
 
 The expected values are rounded to two decimals. A token change therefore
 requires a deliberate charter update instead of silently leaving stale ratios.

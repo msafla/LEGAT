@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        ASTRÉE MS est local-first et auto-hébergé : aucune instance hébergée, aucune démo en ligne (voir « Limites et hors périmètre » dans le README).
-        ASTRÉE MS is local-first and self-hosted: no hosted instance, no online demo (see the README's scope section).
+        LEGAT est local-first et auto-hébergé : aucune instance hébergée, aucune démo en ligne (voir « Limites et hors périmètre » dans le README).
+        LEGAT is local-first and self-hosted: no hosted instance, no online demo (see the README's scope section).
   - type: textarea
     id: need
     attributes:

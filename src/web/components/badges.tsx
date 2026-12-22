@@ -6,6 +6,7 @@ import {
   FilePenLine,
   GitBranch,
   HelpCircle,
+  Scale,
   ShieldAlert,
   ShieldCheck,
   ShieldX,
@@ -95,7 +96,7 @@ export function SeverityBadge({ level }: { level: SeverityLevel | null | undefin
 
 const OBLIGATION_STATUS: Record<string, { tone: Tone; icon: LucideIcon; key: MessageKey }> = {
   applicable: { tone: 'red', icon: Siren, key: 'status.applicable' },
-  not_applicable: { tone: 'emerald', icon: CheckCircle2, key: 'status.not_applicable' },
+  not_applicable: { tone: 'slate', icon: CheckCircle2, key: 'status.not_applicable' },
   to_verify: { tone: 'amber', icon: HelpCircle, key: 'status.to_verify' },
 };
 const DEFAULT_OBLIGATION_STATUS: { tone: Tone; icon: LucideIcon; key: MessageKey } = {
@@ -104,9 +105,11 @@ const DEFAULT_OBLIGATION_STATUS: { tone: Tone; icon: LucideIcon; key: MessageKey
   key: 'status.to_verify',
 };
 
-export function ObligationStatusBadge({ status }: { status: string }) {
+export function ObligationStatusBadge({ status, alerts = 0 }: { status: string; alerts?: number }) {
   const { t } = useI18n();
-  const config = OBLIGATION_STATUS[status] ?? DEFAULT_OBLIGATION_STATUS;
+  const base = OBLIGATION_STATUS[status] ?? DEFAULT_OBLIGATION_STATUS;
+  // An obligation that applies and has no alert is a fact, not a problem.
+  const config = status === 'applicable' && alerts === 0 ? { ...base, tone: 'violet' as Tone, icon: Scale } : base;
   const Icon = config.icon;
   return <StatusBadge tone={config.tone} icon={<Icon />} label={t(config.key)} />;
 }

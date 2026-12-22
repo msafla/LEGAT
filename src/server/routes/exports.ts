@@ -8,9 +8,10 @@ import { getBreach } from '../modules/gdpr/breaches';
 import { getNotification } from '../modules/gdpr/notifications';
 import { getProcessorAlert, processorAlertPackage } from '../modules/gdpr/alerts';
 import { getObligations } from '../modules/gdpr/obligations';
-import { getRecord, listRecords } from '../modules/gdpr/records';
+import { getRecord } from '../modules/gdpr/records';
 import { listErasures } from '../core/retention';
-import { buildTemplatePdf, organisationExport, recordsCsv, recordsXlsx } from '../reports/exporters';
+import { additionalScopes } from '../openapi/catalog';
+import { allRecords, buildTemplatePdf, organisationExport, recordsCsv, recordsXlsx, reportContext } from '../reports/exporters';
 import {
   breachFicheTemplate,
   cnilNotificationTemplate,
@@ -59,6 +60,7 @@ export function registerExportRoutes(app: FastifyInstance, runtime: Runtime): vo
     const { orgId } = params(OrgParamsSchema, request);
     const { language } = query(ExportQuerySchema, request);
     assertScope(request, 'exports:json', orgId);
+    for (const scope of additionalScopes('organisations.export', {})) assertScope(request, scope, orgId);
     const value = await organisationExport(runtime, orgId, language ?? lang(request));
     return reply.header('Content-Disposition', 'attachment; filename="astree-organisation.json"').send(value);
   });
@@ -67,14 +69,14 @@ export function registerExportRoutes(app: FastifyInstance, runtime: Runtime): vo
     const { orgId, kind } = params(ExportKindParams, request);
     const { format = 'pdf', language } = query(ExportQuerySchema, request);
     assertScope(request, exportScope(format), orgId);
+    for (const scope of additionalScopes('records.export', { kind })) assertScope(request, scope, orgId);
     const recordKind = kind === 'controller-records' ? 'controller' : 'processor';
     const selectedLanguage = language ?? lang(request);
     if (format === 'json') {
-      const value = listRecords(runtime, recordKind, orgId, { limit: 100 }, selectedLanguage);
-      return value;
+      return { items: allRecords(runtime, recordKind, orgId, selectedLanguage), nextCursor: null };
     }
     if (format === 'csv') {
-      return reply.type('text/csv; charset=utf-8').header('Content-Disposition', `attachment; filename="${kind}.csv"`).send(await recordsCsv(runtime, orgId, recordKind, selectedLanguage));
+      return reply.type('text/csv; charset=utf-8').header('Content-Disposition', `attachment; filename="${kind}.csv"`).send(recordsCsv(runtime, orgId, recordKind, selectedLanguage));
     }
     if (format === 'xlsx') {
       return reply
@@ -82,17 +84,19 @@ export function registerExportRoutes(app: FastifyInstance, runtime: Runtime): vo
         .header('Content-Disposition', `attachment; filename="${kind}.xlsx"`)
         .send(await recordsXlsx(runtime, orgId, recordKind, selectedLanguage));
     }
-    const records = listRecords(runtime, recordKind, orgId, { limit: 100 }, selectedLanguage).items;
+    const records = allRecords(runtime, recordKind, orgId, selectedLanguage);
+    const context = reportContext(runtime, orgId);
     const template =
       recordKind === 'controller'
-        ? controllerRegisterTemplate(records, selectedLanguage)
-        : processorRegisterTemplate(records, selectedLanguage);
+        ? controllerRegisterTemplate(records, selectedLanguage, context)
+        : processorRegisterTemplate(records, selectedLanguage, context);
     return renderTemplatePdf(reply, runtime, orgId, template, records, `${kind}.pdf`);
   });
 
   app.get('/api/orgs/:orgId/obligations/export', async (request, reply) => {
     const { orgId } = params(OrgParamsSchema, request);
     const { format = 'pdf', language } = query(ExportQuerySchema, request);
+    assertScope(request, 'obligations:read', orgId);
     assertScope(request, exportScope(format), orgId);
     const selectedLanguage = language ?? lang(request);
     const obligations = getObligations(runtime, orgId, selectedLanguage);
@@ -135,7 +139,7 @@ export function registerExportRoutes(app: FastifyInstance, runtime: Runtime): vo
     assertScope(request, exportScope(format), orgId);
     const alert = getProcessorAlert(runtime, orgId, alertId);
     if (format === 'json') return processorAlertPackage(runtime, orgId, alertId);
-    return renderTemplatePdf(reply, runtime, orgId, processorAlertPacketTemplate(alert), alert, `processor-alert-${alertId}.pdf`);
+    return renderTemplatePdf(reply, runtime, orgId, processorAlertPacketTemplate(alert, reportContext(runtime, orgId)), alert, `processor-alert-${alertId}.pdf`);
   });
 
   for (const [kind, prefix] of [['controller', 'controller-records'], ['processor', 'processor-records']] as const) {
@@ -150,8 +154,8 @@ export function registerExportRoutes(app: FastifyInstance, runtime: Runtime): vo
       if (format !== 'pdf') throw new AppError(422, 'unsupported_export_format', 'A single record supports PDF or JSON export');
       const template =
         kind === 'controller'
-          ? controllerRecordFicheTemplate(record, selectedLanguage)
-          : processorRecordFicheTemplate(record, selectedLanguage);
+          ? controllerRecordFicheTemplate(record, selectedLanguage, reportContext(runtime, orgId))
+          : processorRecordFicheTemplate(record, selectedLanguage, reportContext(runtime, orgId));
       return renderTemplatePdf(reply, runtime, orgId, template, record, `${prefix}-${id}.pdf`);
     });
   }

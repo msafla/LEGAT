@@ -7,25 +7,24 @@ import { DpiaPanel } from '@/components/dpia-panel';
 import {
   CheckboxField,
   DateField,
-  JsonField,
   NumberField,
   PartyMultiSelect,
   SelectField,
   StringListField,
   TextField,
 } from '@/components/fields';
-import { FieldShell, GuidancePanel } from '@/components/guidance';
-import { DataCategoriesEditor, PurposesEditor } from '@/components/record-editors';
+import { GuidancePanel, HelpField } from '@/components/guidance';
+import { ClausesField, DataCategoriesEditor, PurposesEditor, RetentionsEditor, TransfersEditor } from '@/components/record-editors';
 import { ErrorState, Loading, Notice } from '@/components/states';
-import { asError } from '@/components/states';
+import { asError, useDocumentTitle } from '@/components/states';
 import { Button } from '@/components/ui/button';
-import { api, RevisionConflictError } from '@/lib/api';
+import { api, listAll, RevisionConflictError } from '@/lib/api';
 import { formatDate, formatDateTime } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { useApp } from '@/lib/store';
 import type { PartyDto, RecordKind } from '@/lib/types';
 import type { ControllerRecordData, ProcessorRecordData } from '../../shared/gdpr';
-import { useAsync } from '@/lib/use-async';
+import { useAsync, useLeaveWarning } from '@/lib/use-async';
 
 type RecordData = ControllerRecordData | ProcessorRecordData;
 
@@ -34,6 +33,11 @@ const text = (value: string | undefined): string | undefined => {
   return trimmed ? trimmed : undefined;
 };
 const arr = <T,>(value: T[] | undefined): T[] | undefined => (value && value.length > 0 ? value : undefined);
+
+/** Rows left entirely empty are dropped; partial rows go to the server, which names the missing part. */
+function cleanTransfers(rows: ControllerRecordData['transfers']): ControllerRecordData['transfers'] {
+  return arr(rows?.filter((row) => row.guarantee || [row.country, row.recipient, row.guaranteeReference].some((value) => text(value))));
+}
 
 function cleanController(data: ControllerRecordData): ControllerRecordData {
   return {
@@ -66,8 +70,10 @@ function cleanController(data: ControllerRecordData): ControllerRecordData {
     recipientIds: arr(data.recipientIds),
     noRecipients: data.noRecipients,
     processorIds: arr(data.processorIds),
-    transfers: arr(data.transfers as never[]) as never,
-    retentions: arr(data.retentions as never[]) as never,
+    transfers: cleanTransfers(data.transfers),
+    retentions: arr(
+      data.retentions?.filter((row) => [row.category, row.activeDuration, row.startPoint, row.archiveDuration].some((value) => text(value))),
+    ),
     securityMeasures: arr(data.securityMeasures),
     reviewDate: data.reviewDate,
     dpiaReference: text(data.dpiaReference),
@@ -87,7 +93,7 @@ function cleanProcessor(data: ProcessorRecordData): ProcessorRecordData {
     subprocessorIds: arr(data.subprocessorIds),
     authorizationType: data.authorizationType,
     authorizationDate: data.authorizationDate,
-    transfers: arr(data.transfers as never[]) as never,
+    transfers: cleanTransfers(data.transfers),
     securityMeasures: arr(data.securityMeasures),
     contractReference: text(data.contractReference),
     contractDate: data.contractDate,
@@ -119,9 +125,9 @@ function ControllerForm({
     <div className="flex flex-col gap-6">
       <section className="panel flex flex-col gap-4 p-5">
         <h2 className="text-lg font-medium">{t('record.section.identity')}</h2>
-        <FieldShell question={t('field.name')} legalTerm="Nom du traitement" article="30.1.a">
+        <HelpField field="name">
           <TextField id="rec-name" label={t('field.name')} required value={form.name} onChange={(v) => set('name', v)} />
-        </FieldShell>
+        </HelpField>
         <PartyMultiSelect
           label={t('field.jointControllers')}
           parties={parties}
@@ -133,21 +139,21 @@ function ControllerForm({
 
       <section className="panel flex flex-col gap-4 p-5">
         <h2 className="text-lg font-medium">{t('record.section.purposes')}</h2>
-        <FieldShell question={t('field.purposes')} legalTerm="Finalité du traitement" article="30.1.b">
+        <HelpField field="purposes">
           <PurposesEditor value={form.purposes} onChange={(v) => set('purposes', v)} />
-        </FieldShell>
+        </HelpField>
       </section>
 
       <section className="panel flex flex-col gap-4 p-5">
         <h2 className="text-lg font-medium">{t('record.section.people')}</h2>
-        <FieldShell question={t('field.dataSubjectCategories')} legalTerm="Catégories de personnes concernées" article="30.1.c">
+        <HelpField field="dataSubjectCategories">
           <StringListField
             id="rec-subjects"
             label={t('field.dataSubjectCategories')}
             value={form.dataSubjectCategories}
             onChange={(v) => set('dataSubjectCategories', v)}
           />
-        </FieldShell>
+        </HelpField>
         <div className="flex flex-wrap gap-6">
           <CheckboxField id="rec-vulnerable" label={t('field.vulnerablePeople')} checked={form.vulnerablePeople} onChange={(v) => set('vulnerablePeople', v)} />
           <CheckboxField id="rec-minors" label={t('field.minors')} checked={form.minors} onChange={(v) => set('minors', v)} />
@@ -166,14 +172,15 @@ function ControllerForm({
 
       <section className="panel flex flex-col gap-4 p-5">
         <h2 className="text-lg font-medium">{t('record.section.data')}</h2>
-        <FieldShell question={t('field.dataCategories')} legalTerm="Catégories de données" article="30.1.c, 9, 10">
+        <HelpField field="dataCategories">
           <DataCategoriesEditor value={form.dataCategories} onChange={(v) => set('dataCategories', v)} />
-        </FieldShell>
+        </HelpField>
       </section>
 
       <section className="panel flex flex-col gap-4 p-5">
         <h2 className="text-lg font-medium">{t('record.section.source')}</h2>
-        <SelectField
+        <HelpField field="source">
+          <SelectField
           id="rec-source"
           label={t('field.source')}
           value={form.source}
@@ -183,18 +190,19 @@ function ControllerForm({
             label: t(`field.source.${value}`),
           }))}
         />
+        </HelpField>
       </section>
 
       <section className="panel flex flex-col gap-4 p-5">
         <h2 className="text-lg font-medium">{t('record.section.recipients')}</h2>
-        <FieldShell question={t('field.recipientNames')} legalTerm="Destinataires" article="30.1.d">
+        <HelpField field="recipients">
           <StringListField
             id="rec-recipients"
             label={t('field.recipientNames')}
             value={form.recipientNames}
             onChange={(v) => set('recipientNames', v)}
           />
-        </FieldShell>
+        </HelpField>
         <PartyMultiSelect
           label={t('field.recipientIds')}
           parties={parties}
@@ -215,40 +223,28 @@ function ControllerForm({
 
       <section className="panel flex flex-col gap-4 p-5">
         <h2 className="text-lg font-medium">{t('record.section.transfers')}</h2>
-        <FieldShell question={t('field.transfers')} legalTerm="Transferts hors UE" article="30.1.e, 44 à 49">
-          <JsonField
-            id="rec-transfers"
-            label={t('field.transfers')}
-            value={form.transfers ?? []}
-            onChange={(v) => set('transfers', v as ControllerRecordData['transfers'])}
-            hint={t('field.transfersHint')}
-          />
-        </FieldShell>
+        <HelpField field="transfers">
+          <TransfersEditor value={form.transfers} onChange={(v) => set('transfers', v)} />
+        </HelpField>
       </section>
 
       <section className="panel flex flex-col gap-4 p-5">
         <h2 className="text-lg font-medium">{t('record.section.retention')}</h2>
-        <FieldShell question={t('field.retentions')} legalTerm="Durées de conservation" article="30.1.f">
-          <JsonField
-            id="rec-retentions"
-            label={t('field.retentions')}
-            value={form.retentions ?? []}
-            onChange={(v) => set('retentions', v as ControllerRecordData['retentions'])}
-            hint={t('field.retentionsHint')}
-          />
-        </FieldShell>
+        <HelpField field="retentions">
+          <RetentionsEditor value={form.retentions} onChange={(v) => set('retentions', v)} />
+        </HelpField>
       </section>
 
       <section className="panel flex flex-col gap-4 p-5">
         <h2 className="text-lg font-medium">{t('record.section.security')}</h2>
-        <FieldShell question={t('field.securityMeasures')} legalTerm="Mesures de sécurité" article="30.1.g, 32">
+        <HelpField field="securityMeasures">
           <StringListField
             id="rec-security"
             label={t('field.securityMeasures')}
             value={form.securityMeasures}
             onChange={(v) => set('securityMeasures', v)}
           />
-        </FieldShell>
+        </HelpField>
       </section>
 
       <section className="panel flex flex-col gap-4 p-5">
@@ -287,26 +283,30 @@ function ProcessorForm({
     <div className="flex flex-col gap-6">
       <section className="panel flex flex-col gap-4 p-5">
         <h2 className="text-lg font-medium">{t('record.section.processor')}</h2>
-        <FieldShell question={t('field.name')} legalTerm="Catégories de traitements" article="30.2.b">
+        <HelpField field="name">
           <TextField id="prec-name" label={t('field.name')} required value={form.name} onChange={(v) => set('name', v)} />
-        </FieldShell>
-        <SelectField
+        </HelpField>
+        <HelpField field="clientId">
+          <SelectField
           id="prec-client"
           label={t('field.clientId')}
           value={form.clientId}
           onChange={(v) => set('clientId', v)}
           options={clients.map((client) => ({ value: client.id, label: client.name }))}
         />
+        </HelpField>
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField id="prec-client-dpo" label={t('field.clientDpo')} value={form.clientDpo} onChange={(v) => set('clientDpo', v)} />
           <TextField id="prec-client-rep" label={t('field.clientRepresentative')} value={form.clientRepresentative} onChange={(v) => set('clientRepresentative', v)} />
         </div>
-        <StringListField
+        <HelpField field="processingCategories">
+          <StringListField
           id="prec-categories"
           label={t('field.processingCategories')}
           value={form.processingCategories}
           onChange={(v) => set('processingCategories', v)}
         />
+        </HelpField>
         <PartyMultiSelect
           label={t('field.subprocessorIds')}
           parties={parties}
@@ -331,23 +331,21 @@ function ProcessorForm({
 
       <section className="panel flex flex-col gap-4 p-5">
         <h2 className="text-lg font-medium">{t('record.section.transfers')}</h2>
-        <JsonField
-          id="prec-transfers"
-          label={t('field.transfers')}
-          value={form.transfers ?? []}
-          onChange={(v) => set('transfers', v as ProcessorRecordData['transfers'])}
-          hint={t('field.transfersHint')}
-        />
+        <HelpField field="transfers">
+          <TransfersEditor value={form.transfers} onChange={(v) => set('transfers', v)} />
+        </HelpField>
       </section>
 
       <section className="panel flex flex-col gap-4 p-5">
         <h2 className="text-lg font-medium">{t('record.section.security')}</h2>
-        <StringListField
+        <HelpField field="securityMeasures">
+          <StringListField
           id="prec-security"
           label={t('field.securityMeasures')}
           value={form.securityMeasures}
           onChange={(v) => set('securityMeasures', v)}
         />
+        </HelpField>
       </section>
 
       <section className="panel flex flex-col gap-4 p-5">
@@ -357,13 +355,9 @@ function ProcessorForm({
           <DateField id="prec-contract-date" label={t('field.contractDate')} value={form.contractDate} onChange={(v) => set('contractDate', v)} />
           <NumberField id="prec-alert-hours" label={t('field.alertHours')} value={form.alertHours ?? undefined} onChange={(v) => set('alertHours', v ?? null)} min={0} max={720} />
         </div>
-        <JsonField
-          id="prec-clauses"
-          label={t('field.article283Clauses')}
-          value={form.article283Clauses ?? []}
-          onChange={(v) => set('article283Clauses', v as ProcessorRecordData['article283Clauses'])}
-          hint='["28.3.a", "28.3.b", …]'
-        />
+        <HelpField field="article283Clauses">
+          <ClausesField value={form.article283Clauses} onChange={(v) => set('article283Clauses', v)} />
+        </HelpField>
       </section>
 
       <section className="panel flex flex-col gap-4 p-5">
@@ -393,7 +387,7 @@ export function RecordEditPage() {
     [orgId, kind, id],
   );
   const partiesQuery = useAsync(
-    () => (orgId ? api.listParties(orgId, { limit: 100 }) : Promise.resolve(null)),
+    () => (orgId ? listAll((query) => api.listParties(orgId, query)) : Promise.resolve(null)),
     [orgId],
   );
 
@@ -407,9 +401,15 @@ export function RecordEditPage() {
   const [notice, setNotice] = useState<string | null>(null);
   const [actionError, setActionError] = useState<Error | null>(null);
 
+  // Keyed on the revision: refreshing guidance or switching language keeps the
+  // edits that are not saved yet.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: see above
   useEffect(() => {
     if (record) setForm(record.data);
-  }, [record]);
+  }, [record?.id, record?.revision]);
+  useDocumentTitle(record?.data.name ?? t('nav.records'));
+  const edited = Boolean(record && form && form !== record.data);
+  useLeaveWarning(edited);
 
   if (!orgId || !id) {
     return <ErrorState error={new Error(t('org.none'))} />;
@@ -418,7 +418,7 @@ export function RecordEditPage() {
   if (recordQuery.error) return <ErrorState error={recordQuery.error} onRetry={recordQuery.reload} />;
   if (!record || !form) return null;
 
-  const parties = partiesQuery.data?.items ?? [];
+  const parties = partiesQuery.data ?? [];
   const recordLabel = form.name ?? record.id;
 
   const run = async (action: string, operation: () => Promise<unknown>, successKey: string) => {
@@ -431,25 +431,41 @@ export function RecordEditPage() {
       recordQuery.reload();
     } catch (cause) {
       setActionError(asError(cause));
+      // The edits may be saved although the action was refused: read the record again.
+      if (action !== 'save' && !(cause instanceof RevisionConflictError)) recordQuery.reload();
     } finally {
       setBusy(null);
     }
   };
 
-  const save = () =>
-    run('save', () => {
-      const payload = kind === 'controller' ? cleanController(form as ControllerRecordData) : cleanProcessor(form as ProcessorRecordData);
-      return api.updateRecord(orgId, kind, record.id, payload, { revision: record.revision });
-    }, 'record.saved');
+  const payloadOf = (data: RecordData) =>
+    kind === 'controller' ? cleanController(data as ControllerRecordData) : cleanProcessor(data as ProcessorRecordData);
+  const dirty = JSON.stringify(payloadOf(form)) !== JSON.stringify(payloadOf(record.data));
 
+  /** Saves the pending edits and returns the revision to act on. */
+  const saveEdits = async (): Promise<number> => {
+    const saved = await api.updateRecord(orgId, kind, record.id, payloadOf(form), { revision: record.revision });
+    return saved.revision;
+  };
+
+  const save = () => run('save', saveEdits, 'record.saved');
+
+  // Validating or closing applies to what is on screen: pending edits are saved first.
   const action = (name: 'validate' | 'close' | 'review', successKey: string) =>
-    run(name, () => api.recordAction(orgId, kind, record.id, name, { revision: record.revision }), successKey);
+    run(
+      name,
+      async () => {
+        const revision = dirty ? await saveEdits() : record.revision;
+        await api.recordAction(orgId, kind, record.id, name, { revision });
+      },
+      successKey,
+    );
 
   const removeDraft = () =>
     run('delete', async () => {
       await api.deleteRecord(orgId, kind, record.id, { revision: record.revision });
       window.location.hash = `#/records/${kind}`;
-    }, 'record.saved');
+    }, 'record.deleted');
 
   const conflict = actionError instanceof RevisionConflictError;
 
@@ -530,7 +546,8 @@ export function RecordEditPage() {
         />
       </fieldset>
 
-      {notice && <Notice tone="success">{notice}</Notice>}
+      {dirty && <Notice tone="warning">{t('common.unsaved')}</Notice>}
+      {notice && !dirty && <Notice tone="success">{notice}</Notice>}
       {actionError && (
         <ErrorState
           error={actionError}

@@ -174,7 +174,7 @@ test.describe('organisation and records', () => {
     await page.goto('/#/organisation');
     await expect(page.locator('#org-name')).toHaveValue(ORG_NAME);
     await page.locator('#org-sector').fill('Secteur E2E modifié (fictif)');
-    await page.getByRole('button', { name: 'Enregistrer le brouillon' }).click();
+    await page.getByRole('button', { name: 'Enregistrer', exact: true }).click();
     await expect(page.getByText('Profil enregistré.')).toBeVisible();
     const saved = await call(request, 'GET', `/orgs/${orgId}`);
     expect(saved.json.sector).toBe('Secteur E2E modifié (fictif)');
@@ -186,7 +186,7 @@ test.describe('organisation and records', () => {
     await partyDialog.locator('#party-name').fill('Client E2E (fictif)');
     await partyDialog.locator('#party-type-client').check();
     await partyDialog.locator('#party-alert-hours').fill('24');
-    await partyDialog.getByRole('button', { name: 'Enregistrer le brouillon' }).click();
+    await partyDialog.getByRole('button', { name: 'Enregistrer', exact: true }).click();
     await expect(page.getByRole('cell', { name: 'Client E2E (fictif)' })).toBeVisible();
     const parties = await call(request, 'GET', `/orgs/${orgId}/parties?limit=100`);
     const client = ((parties.json.items as Json[]) ?? []).find((party) => party.name === 'Client E2E (fictif)') as IdDto;

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { RecordStatusBadge } from '@/components/badges';
 import { TextField } from '@/components/fields';
+import { RegisterImportPanel } from '@/components/register-import';
 import { EmptyState, ErrorState, Loading, Notice, PageHeader } from '@/components/states';
 import { asError } from '@/components/states';
 import { Button } from '@/components/ui/button';
@@ -14,8 +15,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { api, exportUrl } from '@/lib/api';
-import { formatDate, formatDateTime } from '@/lib/format';
+import { api, exportUrl, listAll } from '@/lib/api';
+import { foldText, formatDate, formatDateTime, shortId } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { useApp } from '@/lib/store';
 import type { RecordDto, RecordKind, RecordStatus } from '@/lib/types';
@@ -24,7 +25,7 @@ import { useAsync } from '@/lib/use-async';
 const STATUSES: RecordStatus[] = ['draft', 'validated', 'revision', 'to_review', 'closed'];
 
 function recordName(record: RecordDto): string {
-  return record.data.name ?? record.id;
+  return record.data.name ?? shortId(record.id);
 }
 
 export function RecordsPage() {
@@ -35,7 +36,7 @@ export function RecordsPage() {
   const orgId = currentOrg?.id;
 
   const { data, error, loading, reload } = useAsync(
-    () => (orgId ? api.listRecords(orgId, kind, { limit: 100 }) : Promise.resolve(null)),
+    () => (orgId ? listAll((query) => api.listRecords(orgId, kind, query)) : Promise.resolve(null)),
     [orgId, kind],
   );
 
@@ -48,11 +49,11 @@ export function RecordsPage() {
   const [notice, setNotice] = useState<string | null>(null);
 
   const records = useMemo(() => {
-    const items = data?.items ?? [];
-    const needle = search.trim().toLowerCase();
+    const items = data ?? [];
+    const needle = foldText(search.trim());
     return items.filter((record) => {
       if (statusFilter && record.status !== statusFilter) return false;
-      if (needle && !recordName(record).toLowerCase().includes(needle)) return false;
+      if (needle && !foldText(recordName(record)).includes(needle)) return false;
       return true;
     });
   }, [data, search, statusFilter]);
@@ -75,6 +76,8 @@ export function RecordsPage() {
       await api.createRecord(orgId, kind, { name: newName.trim() });
       setCreateOpen(false);
       setNewName('');
+      setSearch('');
+      setStatusFilter('');
       setNotice(t('records.created'));
       reload();
     } catch (cause) {
@@ -145,8 +148,19 @@ export function RecordsPage() {
         </span>
       </div>
 
+      {kind === 'controller' && (
+        <RegisterImportPanel
+          orgId={orgId}
+          onImported={() => {
+            setSearch('');
+            setStatusFilter('');
+            reload();
+          }}
+        />
+      )}
+
       {records.length === 0 ? (
-        <EmptyState title={t('records.empty')} />
+        <EmptyState title={(data?.length ?? 0) > 0 ? t('records.noMatch') : t('records.empty')} />
       ) : (
         <div className="panel table-scroll">
           <table className="w-full text-sm">
@@ -183,7 +197,9 @@ export function RecordsPage() {
                   <td className="tabular px-4 py-3">{formatDate(record.reviewDate, lang)}</td>
                   <td className="px-4 py-3">
                     {record.guidance.missing.length === 0 ? (
-                      <span className="text-emerald-800">✓</span>
+                      <span className="text-emerald-800">
+                        ✓ <span className="text-xs">{t('records.col.complete')}</span>
+                      </span>
                     ) : (
                       <span className="tabular text-amber-800">
                         {record.guidance.missing.length} {t('records.col.missing')}

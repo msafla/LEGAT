@@ -7,7 +7,9 @@ process.env.ASTREE_E2E_DIR = e2eDataDir;
 
 export default defineConfig({
   testDir: './tests/e2e',
-  timeout: 30_000,
+  timeout: 60_000,
+  // A loaded CI runner can pause disk writes for several seconds.
+  expect: { timeout: 15_000 },
   fullyParallel: false,
   workers: 1,
   reporter: [['list']],

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * ASTRÉE MS environment diagnostics (`npm run diagnose`).
+ * LEGAT environment diagnostics (`npm run diagnose`).
  *
  * Read-only by design: checks the local toolchain, repository layout, build
  * outputs, port 4318, data directory, ASTREE_* environment and Playwright
@@ -172,7 +172,7 @@ if (health?.body?.status === 'ok') {
     check('server', 'API meta', 'WARN', 'unreadable');
   }
 } else if (health) {
-  check('server', `port ${PORT} answers but not with an ASTRÉE MS health payload`, 'WARN', `HTTP ${health.status}`);
+  check('server', `port ${PORT} answers but not with a LEGAT health payload`, 'WARN', `HTTP ${health.status}`);
 } else {
   check('server', `no instance on ${ORIGIN} (port free or filtered)`, 'INFO', 'start one with `npm run dev` / `npm start`');
 }

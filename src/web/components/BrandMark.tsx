@@ -6,7 +6,7 @@ type BrandMarkProps = {
 // stars — Spica (alpha Virginis, the brightest star of Virgo) at the apex, two
 // mid-arc sparkles and two base dots — joined by constellation lines.
 // Astraea, goddess of justice, became the constellation Virgo; the arc is the
-// vault of heaven and the lines are the links ASTRÉE MS draws between records,
+// vault of heaven and the lines are the links LEGAT draws between records,
 // articles and obligations. Rendered in currentColor so the header controls
 // the ink (brand-primary on light surfaces, white on dark bands).
 //

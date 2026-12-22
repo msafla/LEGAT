@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { AiPastePanel, PrepareForAiButton, type AiTargetType } from '@/components/ai';
 import { EmptyState, ErrorState, Loading, Notice, PageHeader } from '@/components/states';
 import { Button } from '@/components/ui/button';
-import { api } from '@/lib/api';
+import { api, listAll } from '@/lib/api';
 import { shortId } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { useApp } from '@/lib/store';
@@ -31,15 +31,15 @@ export function AiDraftPage() {
   const targetsQuery = useAsync(async () => {
     if (!orgId) return [] as Target[];
     if (targetType === 'breach') {
-      const page = await api.listBreaches(orgId, { limit: 100 });
-      return page.items.map((breach) => ({
+      const breaches = await listAll((query) => api.listBreaches(orgId, query));
+      return breaches.map((breach) => ({
         id: breach.id,
         label: breach.data.description ?? shortId(breach.id),
         dto: breach,
       }));
     }
-    const page = await api.listRecords(orgId, kind, { limit: 100 });
-    return page.items.map((record) => ({
+    const records = await listAll((query) => api.listRecords(orgId, kind, query));
+    return records.map((record) => ({
       id: record.id,
       label: record.data.name ?? shortId(record.id),
       dto: record,
@@ -67,10 +67,10 @@ export function AiDraftPage() {
 
       <div className="panel flex flex-col gap-4 p-5">
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="flex flex-col gap-1.5">
+          <label className="flex min-w-0 flex-col gap-1.5">
             <span className="text-sm font-medium">{t('ai.targetType')}</span>
             <select
-              className="border-input bg-surface h-9 rounded-md border px-3 text-sm shadow-xs"
+              className="border-input bg-surface h-9 w-full rounded-md border px-3 text-sm shadow-xs"
               value={targetType}
               onChange={(event) => {
                 setTargetType(event.target.value as AiTargetType);
@@ -84,10 +84,10 @@ export function AiDraftPage() {
               ))}
             </select>
           </label>
-          <label className="flex flex-col gap-1.5">
+          <label className="flex min-w-0 flex-col gap-1.5">
             <span className="text-sm font-medium">{t('ai.target')}</span>
             <select
-              className="border-input bg-surface h-9 rounded-md border px-3 text-sm shadow-xs"
+              className="border-input bg-surface h-9 w-full rounded-md border px-3 text-sm shadow-xs"
               value={targetId}
               onChange={(event) => setTargetId(event.target.value)}
             >

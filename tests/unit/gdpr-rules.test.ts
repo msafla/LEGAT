@@ -400,7 +400,7 @@ describe('controllerGuidance — pedagogical warnings, non blocking (SPEC §6.2)
         'base_legale',
         'donnees_sensibles',
         'duree_conservation',
-        'transfert',
+        'transfert_hors_ue',
       ]),
     );
   });
@@ -788,7 +788,7 @@ describe('computeEnisa — adjustments and overrides (SPEC §8.2)', () => {
   });
 });
 
-describe('suggestedDecisions — ASTRÉE MS suggestion thresholds (SPEC §8.2 step 4)', () => {
+describe('suggestedDecisions — LEGAT suggestion thresholds (SPEC §8.2 step 4)', () => {
   it('no evaluation => no suggestion', () => {
     const suggestions = suggestedDecisions(null);
     expect(suggestions.notifyCnil).toBe(false);
@@ -811,8 +811,8 @@ describe('suggestedDecisions — ASTRÉE MS suggestion thresholds (SPEC §8.2 st
     expect(suggestedDecisions(veryHigh).communicateToPeople).toBe(true);
   });
 
-  it('the basis states the thresholds are an ASTRÉE MS choice, not ENISA (SPEC §8.2: « l’outil le dit »)', () => {
-    expect(suggestedDecisions(null).basis).toMatch(/ASTRÉE MS/);
+  it('the basis states the thresholds are a LEGAT choice, not ENISA (SPEC §8.2: « l’outil le dit »)', () => {
+    expect(suggestedDecisions(null).basis).toMatch(/LEGAT/);
     expect(suggestedDecisions(null).basis).toMatch(/not ENISA/);
   });
 });

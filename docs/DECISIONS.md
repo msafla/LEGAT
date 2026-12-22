@@ -11,6 +11,18 @@ This log records choices made while implementing `SPEC.md`. Minor choices follow
 - Product mentions in content JSON changed without altering legal meaning or verification statuses. Content version is **`2026.12.19-brand.1`**; offline legal sources and source-entry versions are unchanged. This is a brand revision, not legal counter-verification.
 - The LinkedIn carousel/post kit is generated locally from the separate forge YAML sources into gitignored/dockerignored `post/`; generated HTML is not hand-edited. It remains a **pre-release draft**, not stop-A/B approval or publication authorization. MCP copy says direct write **or** human approval per scope and retains the auto-acceptance/no-idempotency-channel limits.
 
+## Product display rename — owner decision 2026-12-20
+
+- The owner selected **LEGAT** alone, with the README acronym **L**ocal-first **E**ngagements, **G**DPR, **A**ccountability & **T**racking. Current UI, API, PDF, MCP, content-JSON, documentation and test display copy uses LEGAT in FR and EN; no `MS` or `MS CONSULTING` form remains in current product copy.
+- The only runtime identifier exception is the visible MCP server name **`legat`** in `src/mcp/server.ts`, pinned by the stdio handshake test and documented in `docs/MCP.md`. MCP tool names, the `astree.*` Code Mode namespace, proposal location `astree`, `AstreeError` and versioned `astree.*` schemas are unchanged. `ASTREE_*` variables, `X-Astree-*` headers, `astree.sqlite`, `astree_k` / `astree_k1_`, `astree_session`, `astree.orgId` / `astree.lang`, package/repository/image names, data paths, demo marker, migrations and port **4318** are preserved.
+- The constellation symbol is unchanged; the light/dark logo symbol groups were compared byte-for-byte with the pre-rename SVGs. Only the wordmark was regenerated from local Poppins Light glyphs as vector paths, on one line with a 300×128 viewBox, and accessible SVG labels now say LEGAT. Favicon geometry is unchanged. Technical `astree-*.svg` filenames and paths were not renamed.
+- Product mentions in content JSON changed without altering legal meaning or verification statuses. Content version is **`2026.12.20-brand.1`**, chosen as the date-based brand revision and mirrored in `src/shared/limits.ts` and `content/manifest.json` (with the existing runtime copies synchronized). Files under `content/sources/`, source-entry versions, legal citations and verification statuses were not changed. This is a brand revision, not legal counter-verification.
+- `SPEC.md` is intentionally unchanged pending separate owner confirmation. Historical sections in `CHANGELOG.md`, this log and `docs/VERIFICATION.md` are preserved. `Astrée` / `Astraea` remains only where it describes the retained constellation symbol's mythological history, not the product name; offline working-source annotations were not rewritten.
+- No package, bin or CLI alias was added. The decided scope is display-only and the existing package exposes no `bin` or `legat serve` / `legat mcp` command wiring; introducing that CLI would require a separate owner decision. npm scripts, package identity and paths remain unchanged.
+- Preliminary npm/PyPI/crates.io/Debian/GitHub checks are not legal clearance. INPI/EUIPO trademarks, domains, Docker Hub and the common-word risk around « légat » remain mandatory stop-A reviews.
+- The forge `brand.yaml` / `launch.yaml` sources and five `post/captures/` images were updated, then brand, carousel, social preview and post outputs were regenerated without hand-editing generated HTML. The reviewed 9-slide PDF/PNG kit, social preview and FR/EN post were copied byte-for-byte into gitignored/dockerignored `post/`; old-name PDFs were removed. This remains a draft, not stop-A/B approval or publication authorization.
+- Verification evidence is recorded in `docs/VERIFICATION.md` §19: 11 contrast controls, 17 PDF fixtures / 67 pages with 21/21 visual tests, 86/86 UI captures with 3/3 integrity tests, `npm run check` **252/252 tests in 29 files**, `npm run test:e2e` **10/10**, a green production build, and the reviewed launch-kit dimensions/hashes. No commit, push, remote, tag, release or publication was made.
+
 ## Major arbitrations recorded for owner review
 
 ### Role and scope matrix
@@ -109,3 +121,22 @@ Recorded from the auth integration notes (`src/server/auth/INTEGRATION.md` §7);
 - **Accepted limits of that MCP decision.** An Assistant IA key delegated `organisations:write` can now perform global instance writes in direct mode; the key-creation UI warns about this explicitly. Existing elicitation auto-acceptance can reach those writes too. MCP has no `Idempotency-Key` channel, so retries of `organisations.create` are not deduplicated by that HTTP mechanism. Use `astree_only` and/or approval mode for sensitive delegations.
 
 The remaining parity exceptions are account operations (`accounts.*`, MCP forbidden), members write (`members.create/update/delete`, MCP forbidden), key management (`keys.*`), proposal approve/reject (human only), retention purge and organisation deletion (UI-only internal routes), and backup restore (API/UI, forbidden through MCP). Public auth endpoints (`auth.config`, `auth.me`, `auth.login`, `auth.logout`) are marked `parity: false` and excluded from the parity test entirely. The parity test fails on any difference beyond this declared set.
+
+## Full review — decisions of 2026-12-22
+
+Minor choices recorded under SPEC §30.5. The two points marked **owner** need a decision.
+
+- **Erasure redacts the journal.** A purge keeps audit rows, versions and proposals (what, when, who) and empties their content. Migration `007` replaces the append-only trigger with one that allows only this redaction. Backups made before the purge still contain the data: delete them according to your retention policy.
+- **Owner: organisation deletion keeps the audit content.** SPEC does not say whether deleting an organisation must also empty its audit content. The behaviour is unchanged.
+- **Domain scopes on cross-cutting operations.** `exports:*`, `imports:write`, search and dashboard cover a format or channel. The right to read or write the data is always required too (`additionalScopes`, shared by HTTP and MCP).
+- **`null` clears a field** on `PATCH`; required fields refuse it. An absent field is unchanged.
+- **`obligations.clearOverride`** is audited and available on the three surfaces.
+- **Closed records** no longer feed the obligation calculation.
+- **Rehearsed MCP proposals.** A write under approval first runs in a transaction that is always rolled back. `backups.create` writes a file and is not rehearsed. Current values and warnings are left out when the key cannot read the target, because the proposal is returned to the assistant.
+- **OIDC callback ignores unknown parameters.** This is the only exception to strict input validation: RFC 6749 §4.1.2 requires it. Declared values stay bounded. The `astree_oidc_state` cookie (hash only) adds a guard; none was removed.
+- **Field help is bundled in the web client** from `content/field-help.json`, the file the server uses, so both show the same text.
+- **Times** are entered in the organisation timezone and stored in UTC. PDFs keep explicit UTC times.
+- **Article 28.3 clauses** use eight fixed codes (a–h) with FR/EN labels. DPIA traces stay stored in English and are translated for display.
+- **Exports** neutralise spreadsheet formulas; the register follows the CNIL template columns.
+- **Unexpected errors** are traced on stderr without personal data.
+- **Owner: breach PDF has no chronology.** SPEC lists the chronology for the breach screen; the PDF was left as is.

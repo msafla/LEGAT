@@ -1,3 +1,4 @@
+import { applyPatch, type Clearable } from '../../../shared/gdpr';
 import type { PartyInput } from '../../../shared/gdpr';
 import { withOrgMutation, type MutationDeps } from '../../db/database';
 import { newId } from '../../db/ids';
@@ -58,10 +59,10 @@ export function listParties(
   const search = query.search?.trim() ?? '';
   const rows = deps.db.db
     .prepare(
-      `SELECT * FROM parties WHERE org_id = ? AND (? = '' OR name LIKE ? OR data_json LIKE ?)
+      `SELECT * FROM parties WHERE org_id = ? AND (? = '' OR text_has(name, ?) OR json_has_text(data_json, ?))
        ORDER BY name COLLATE NOCASE, id LIMIT ? OFFSET ?`,
     )
-    .all(orgId, search, `%${search}%`, `%${search}%`, query.limit + 1, offset) as PartyRow[];
+    .all(orgId, search, search, search, query.limit + 1, offset) as PartyRow[];
   const page = pageSlice(rows, query.limit, offset);
   return { items: page.items.map(toPartyDto), nextCursor: page.nextCursor };
 }
@@ -87,7 +88,7 @@ export function updateParty(
   deps: MutationDeps,
   orgId: string,
   id: string,
-  input: Partial<PartyInput>,
+  input: Clearable<PartyInput>,
   expectedRevision: number,
 ): PartyDto {
   return withOrgMutation(deps, orgId, (tx) => {
@@ -96,7 +97,7 @@ export function updateParty(
       throw new AppError(412, 'precondition_failed', 'Party revision does not match If-Match');
     }
     const before = toPartyDto(row);
-    const value = { ...before, ...input, id: undefined, orgId: undefined, revision: undefined, createdAt: undefined, updatedAt: undefined };
+    const value = { ...applyPatch<PartyDto>(before, input), id: undefined, orgId: undefined, revision: undefined, createdAt: undefined, updatedAt: undefined };
     const data = { ...value } as PartyInput;
     tx.db
       .prepare(

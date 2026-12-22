@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * ASTRÉE MS screenshot capture (`npm run capture`).
+ * LEGAT screenshot capture (`npm run capture`).
  *
  * Captures the interface against a LOOPBACK server only — nothing is uploaded
  * and no external network is used. The default engine is Obscura, driven
@@ -385,7 +385,7 @@ async function run() {
     if (options.baseUrl) {
       const origin = options.baseUrl.replace(/\/$/, '');
       const health = await healthOrigin(origin);
-      if (!health) throw new Error(`no ASTRÉE MS instance answers on ${origin}/health`);
+      if (!health) throw new Error(`no LEGAT instance answers on ${origin}/health`);
       log(`Capturing against the running instance at ${origin} (single phase).`);
       await captureDemoPages(browser, origin, null);
       writeManifest();
@@ -395,7 +395,7 @@ async function run() {
     const occupied = await healthOrigin(DEFAULT_ORIGIN);
     if (occupied) {
       throw new Error(
-        `an ASTRÉE MS instance already answers on ${DEFAULT_ORIGIN} — stop it first, or pass --base-url ${DEFAULT_ORIGIN} to capture against it.`,
+        `a LEGAT instance already answers on ${DEFAULT_ORIGIN} — stop it first, or pass --base-url ${DEFAULT_ORIGIN} to capture against it.`,
       );
     }
 
@@ -415,7 +415,7 @@ async function run() {
           path: '',
           lang,
           scale,
-          waitForText: lang === 'fr' ? 'Bienvenue dans ASTRÉE MS' : 'Welcome to ASTRÉE MS',
+          waitForText: lang === 'fr' ? 'Bienvenue dans LEGAT' : 'Welcome to LEGAT',
         });
       }
     }
@@ -496,6 +496,14 @@ async function captureDemoPages(browser, origin, demoDir) {
       waitForText: 'Mon organisation',
       clickTab: 'Membres',
       clickTabEn: 'Members',
+    },
+    {
+      name: '03c-organisation-audit',
+      path: '#/organisation',
+      orgId: novarray.id,
+      waitForText: 'Mon organisation',
+      clickTab: 'Journal d’audit',
+      clickTabEn: 'Audit log',
     },
     { name: '04-records-controller', path: '#/records/controller', orgId: valclair.id, waitForText: 'cantine' },
     ...(canteen

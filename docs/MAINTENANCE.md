@@ -1,10 +1,10 @@
-# ASTRÉE MS CONSULTING — Maintenance guide
+# LEGAT — Maintenance guide
 
 Architecture, tests, Docker, CI, releases, backups and content updates. The
 definitive `ASTREE_*` variable list is shared with [AUTH.md](AUTH.md).
 
-> **State verified 2026-12-19 by the main agent** under Node **24.21.0**:
-> `npm run check` green (252 tests, 29 files), `npm run test:e2e` green (10
+> **State verified 2026-12-22 by the main agent** under Node **24.21.0**:
+> `npm run check` green (283 tests, 33 files), `npm run test:e2e` green (15
 > Playwright tests), `npm run build` green, clean `npm ci` succeeded (606 packages).
 > The separate **fresh-copy preflight** also passed install/check/build/E2E,
 > audits and gitleaks (§18; not a Git clone or remote CI). OpenAPI declares
@@ -31,7 +31,7 @@ Fastify 5 server (src/server/)  ── port 4318, loopback by default
    ├── core/      organisations, api-keys, authz, audit, activity/events,
    │              proposals, backups, retention, dashboard, content, accounts, members
    ├── modules/gdpr/  records, breaches, dpia, obligations, notifications, alerts, parties, rules
-   ├── db/        better-sqlite3, STRICT tables, migrations (schema v6), append-only audit
+   ├── db/        better-sqlite3, STRICT tables, migrations (schema v7), append-only audit
    ├── reports/   PDF exporters (takumi-pdf)
    └── openapi/   operation catalog (100 operations) + OpenAPI 3.1 generation
    ▲
@@ -55,7 +55,7 @@ MCP stdio adapter (src/mcp/)  ── search_api + execute (QuickJS/Wasm sandbox)
 
 SQLite `STRICT` tables; text IDs (UUIDv7, server-generated); ISO 8601 UTC
 timestamps; every business table carries `org_id`, `revision` (optimistic
-concurrency), `created_at`, `updated_at`. **Schema version 6**
+concurrency), `created_at`, `updated_at`. **Schema version 7**
 (`CURRENT_SCHEMA_VERSION` in `src/server/db/migrate.ts`), migrations in
 `src/server/db/migrations/`:
 
@@ -77,9 +77,11 @@ concurrency), `created_at`, `updated_at`. **Schema version 6**
 - `006_proposal_client_name.sql` — adds internal `proposals.client_name` and
   backfills it from the original `proposal.create` audit; public DTOs and approval
   guards are unchanged.
+- `007_erasure_redaction.sql` — lets a retention purge empty the content of audit
+  rows; every other change or deletion of an audit row stays refused.
 
 Account administration uses the existing `users` and `auth_sessions` tables and
-required **no migration**; the next free migration number remains **007**.
+required **no migration**; the next free migration number is **008**.
 
 **Obligations are computed, not stored**; only « Non applicable » overrides are
 persisted (`obligation_overrides`, with justification and author).
@@ -136,14 +138,15 @@ Implemented in `src/server/core/backups.ts`, exposed by `src/server/routes/backu
   administrator). No public API route, no MCP operation; before the deadline nothing
   can be erased through any channel. Covered by E2E (`07-approvals-retention.spec.ts`).
 - The audit keeps **what** (type and identifier), **when**, **who** — never the
-  erased content.
+  erased content: a purge also empties it in audit events, record versions and
+  proposals (migration `007`). Backups made before the purge still hold it.
 - Known review point: leap-day retention anniversaries follow the platform UTC
   anniversary behaviour (2028-02-29 + 1 year → 2029-03-01); flagged for stop-A
   review in [DECISIONS.md](DECISIONS.md), not presented as legal advice.
 
 ## 5. Tests
 
-State verified 2026-12-19 by the main agent — re-run `npm run check` for the live state.
+State verified 2026-12-22 by the main agent — re-run `npm run check` for the live state.
 
 | Suite | Command | State |
 | --- | --- | --- |
@@ -152,10 +155,10 @@ State verified 2026-12-19 by the main agent — re-run `npm run check` for the l
 | Security (guards, isolation, keys, org roles) | `npx vitest run tests/security` | green |
 | MCP (catalog, code-mode, sandbox, sanitize, stdio) | `npx vitest run tests/mcp` | green |
 | Content (schemas, citations, corpus, FR/EN parity) | `npx vitest run tests/content` | green |
-| **Full gate** | `npm run check` | **green — 252 tests in 29 files** |
+| **Full gate** | `npm run check` | **green — 283 tests in 33 files** |
 | Brand contrast | `npm run check:contrast` | **green — 11 published pairs**, thresholds + exact DESIGN.md ratios; negative control rejected |
 | Dependency smoke | `npm run smoke` | **green — 2 tests**: static route discovery + real XLSX export/readback |
-| E2E (Playwright, `tests/e2e/`) | `npm run test:e2e` | **green — 10 tests**: first launch/onboarding, organisation & records, DPIA & obligations, breaches/notifications/alerts, keys & FR/EN, multi-org + UI alert import, human MCP approval, UI-only retention purge, members CRUD + account search/disable/re-enable |
+| E2E (Playwright, `tests/e2e/`) | `npm run test:e2e` | **green — 15 tests**: first launch/onboarding, organisation & records, DPIA & obligations, breaches/notifications/alerts, keys & FR/EN, multi-org + UI alert import, human MCP approval, UI-only retention purge, members CRUD + account search/disable/re-enable |
 | Typecheck / Lint / Build | `npm run typecheck` / `lint` / `build` | green |
 
 Coverage highlights (SPEC §27): AIPD and obligation rules, ENISA scale, real 72 h
@@ -194,7 +197,7 @@ exceptions only (see [DECISIONS.md](DECISIONS.md)).
 
 ### UI screenshot references
 
-- The complete post-rename **86-PNG** stop-A reference set and its portable
+- The complete post-rename **88-PNG** stop-A reference set and its portable
   manifest are versioned in `docs/screenshots/reference/`; the four README
   selections are byte-identical copies. It covers 18 screens in FR/EN at 1x/2x
   with ordered long-page tiles. Diagnostic campaigns stay gitignored in
@@ -203,7 +206,7 @@ exceptions only (see [DECISIONS.md](DECISIONS.md)).
   dimensions. Promotion followed independent 86/86 integrity validation and
   sampled FR/EN visual review, not manual inspection of every tile.
 - `tests/integration/screenshot-references.test.ts` has **3 integrity tests** for
-  the manifest, all 86 PNGs and README selections. These are not automated
+  the manifest, all 88 PNGs and README selections. These are not automated
   current-UI pixel comparisons. Regeneration requires a reviewed capture into a
   new temporary directory followed by a deliberate reference replacement; see
   `docs/screenshots/README.md` and [VERIFICATION.md](VERIFICATION.md) §16.
@@ -258,7 +261,7 @@ exceptions only (see [DECISIONS.md](DECISIONS.md)).
   only; `read_only`, `cap_drop: [ALL]`, `no-new-privileges`, `pids_limit: 128`,
   `mem_limit: 512m`, tmpfs `/tmp`, named volume `astree-data` → `/data`.
 - **compose.build.yaml**: builds from sources.
-- **deploy/compose.public.yaml**: ASTRÉE MS + Caddy (automatic TLS) for team mode with
+- **deploy/compose.public.yaml**: LEGAT + Caddy (automatic TLS) for team mode with
   `deploy/astree.env` (see [AUTH.md](AUTH.md)).
 - **Local image `astree_ms_consulting:ci-local` built and verified; no image
   published.** linux/amd64 OCI ID
@@ -349,7 +352,7 @@ double check (agent + person) recorded at release.
    authorized local Git commit is local only and does not satisfy stop point A/B.
 4. Instance-account list/disable/enable/session revocation **is implemented**;
    password reset remains with LDAP/OIDC. Absolute session lifetime **is implemented**
-   (migration 005, default 12 h; current schema v6) and covered by `tests/integration/auth-absolute.test.ts`.
+   (migration 005, default 12 h; current schema v7) and covered by `tests/integration/auth-absolute.test.ts`.
 5. Directory group/email role mapping and the other legacy variables in
    [AUTH.md](AUTH.md) §4.2 are **not implemented**; they are explicitly marked
    unsupported in `deploy/astree.env.example`, not active configuration.

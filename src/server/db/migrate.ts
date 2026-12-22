@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type BetterSqlite3 from 'better-sqlite3';
 
-export const CURRENT_SCHEMA_VERSION = 6;
+export const CURRENT_SCHEMA_VERSION = 7;
 
 const MIGRATIONS = [
   { version: 1, file: '001_initial.sql' },
@@ -11,6 +11,7 @@ const MIGRATIONS = [
   { version: 4, file: '004_instance_proposals.sql' },
   { version: 5, file: '005_session_absolute_expiry.sql' },
   { version: 6, file: '006_proposal_client_name.sql' },
+  { version: 7, file: '007_erasure_redaction.sql' },
 ] as const;
 
 function migrationSql(file: string): string {

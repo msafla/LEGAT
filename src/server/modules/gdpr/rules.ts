@@ -11,7 +11,7 @@ import type {
 } from '../../../shared/gdpr';
 import type { Guidance, Lang } from '../../../shared/core';
 
-export const CONTENT_VERSION = '2026.12.19-brand.1';
+export const CONTENT_VERSION = '2026.12.20-brand.1';
 export const ENISA_SOURCE =
   'ENISA, Recommendations for a methodology of the assessment of severity of personal data breaches, v1.0, 2013';
 
@@ -178,11 +178,11 @@ export function controllerGuidance(
 
   if (data.minors || data.vulnerablePeople) {
     addWarning(guidance, 'vulnerable_people_dpia', 'vulnerablePeople',
-      text(lang, 'Personnes vulnérables ou mineurs : reverifiez le criblage AIPD.', 'Vulnerable people or minors: review the DPIA screening.'),
+      text(lang, 'Personnes vulnérables ou mineurs : revérifiez le criblage AIPD.', 'Vulnerable people or minors: review the DPIA screening.'),
       'Ce facteur est un critère du WP248 et peut imposer une AIPD.', '35', false);
     if (!guidance.terms.includes('aipd')) guidance.terms.push('aipd');
   }
-  for (const term of ['finalite', 'base_legale', 'donnees_sensibles', 'duree_conservation', 'transfert']) {
+  for (const term of ['finalite', 'base_legale', 'donnees_sensibles', 'duree_conservation', 'transfert_hors_ue']) {
     if (!guidance.terms.includes(term)) guidance.terms.push(term);
   }
   return guidance;
@@ -212,7 +212,7 @@ export function processorGuidance(input: ProcessorRecordData, lang: Lang = 'fr')
         'Un transfert hors UE doit être encadré.', '44–49', true);
     }
   }
-  guidance.terms.push('sous_traitant', 'contrat_sous_traitance');
+  guidance.terms.push('sous_traitant', 'sous_traitant_ulterieur');
   return guidance;
 }
 
@@ -320,17 +320,18 @@ export function computeEnisa(data: BreachData): BreachEvaluation | null {
   };
 }
 
-/** ASTRÉE MS's suggestion thresholds are deliberately not attributed to ENISA. */
+/** LEGAT's suggestion thresholds are deliberately not attributed to ENISA. */
 export function suggestedDecisions(evaluation: BreachEvaluation | null): {
   notifyCnil: boolean;
   communicateToPeople: boolean;
   basis: string;
 } {
-  const score = evaluation?.score ?? 0;
+  // The retained level drives the suggestion, so a justified human correction counts (SPEC §8.2).
+  const level = evaluation?.level ?? 'low';
   return {
-    notifyCnil: score >= 2,
-    communicateToPeople: score >= 3,
-    basis: 'ASTRÉE MS choice (not ENISA): notify from Medium (SE ≥ 2), communicate from High (SE ≥ 3)',
+    notifyCnil: level !== 'low',
+    communicateToPeople: level === 'high' || level === 'very_high',
+    basis: 'LEGAT choice (not ENISA): notify from Medium (SE ≥ 2), communicate from High (SE ≥ 3)',
   };
 }
 
@@ -356,7 +357,7 @@ export function computeObligations(
   org: OrganisationInput & { id?: string },
   controllerRecords: Array<ControllerRecordData & { id?: string }>,
   processorRecords: ProcessorRecordData[],
-  breaches: BreachData[],
+  breaches: Array<BreachData & { cnilNotifiedAt?: string | null }>,
   dpiaConclusions: Array<{
     recordId: string;
     conclusion: string;
@@ -366,6 +367,13 @@ export function computeObligations(
     criteria?: DpiaCriterion[];
   }>,
   lang: Lang = 'fr',
+  facts: {
+    /** Processors used by the organisation as a controller. */
+    processors?: Array<{ name: string; contractReference?: string }>;
+    recordsToReview?: number;
+    now?: string;
+    formatDateTime?: (value: string) => string;
+  } = {},
 ): ObligationDto[] {
   const t = (fr: string, en: string) => text(lang, fr, en);
   const result: ObligationDto[] = [];
@@ -414,21 +422,51 @@ export function computeObligations(
   const registerRequired = (org.roles ?? ['controller']).length > 0;
   add('records', t('Tenir les registres', 'Maintain records'), '30', registerRequired ? 'applicable' : 'not_applicable',
     t('L’exemption de l’article 30.5 est étroite ; en pratique le registre est presque toujours requis.', 'The Article 30.5 exemption is narrow; in practice records are almost always required.'),
-    controllerRecords.length === 0 && (org.roles ?? []).includes('controller') ? [t('Registre responsable vide', 'Controller register is empty')] : []);
+    [
+      ...(controllerRecords.length === 0 && (org.roles ?? []).includes('controller') ? [t('Registre responsable vide', 'Controller register is empty')] : []),
+      ...(processorRecords.length === 0 && (org.roles ?? []).includes('processor') ? [t('Registre sous-traitant vide', 'Processor register is empty')] : []),
+      ...(facts.recordsToReview ? [t(`${facts.recordsToReview} fiche(s) à réviser`, `${facts.recordsToReview} record(s) to review`)] : []),
+    ]);
 
-  const missingDpia = dpiaConclusions.filter((item) => item.conclusion === 'required' && !item.dpiaReference);
-  add('dpia', t('Réaliser une AIPD lorsque nécessaire', 'Carry out a DPIA when required'), '35', missingDpia.length > 0 ? 'applicable' : 'to_verify',
-    t('L’indicateur est calculé fiche par fiche selon les listes CNIL, l’article 35.3 puis WP248.', 'The indicator is calculated per record using CNIL lists, Article 35.3 then WP248.'),
-    missingDpia.map((item) => t(`AIPD nécessaire non référencée (${item.recordId})`, `Required DPIA not referenced (${item.recordId})`)));
-  const residual = dpiaConclusions.filter((item) => item.residualHighRisk);
+  const recordById = new Map(controllerRecords.map((record) => [record.id, record]));
+  const recordName = (id: string | undefined) => recordById.get(id)?.name?.trim() || id || t('fiche sans nom', 'unnamed record');
+  const requiredDpia = dpiaConclusions.filter((item) => item.conclusion === 'required');
+  const missingDpia = requiredDpia.filter(
+    (item) => !item.dpiaReference?.trim() && !recordById.get(item.recordId)?.dpiaReference?.trim(),
+  );
+  const unscreened = controllerRecords.filter(
+    (record) => !dpiaConclusions.some((item) => item.recordId === record.id && item.confirmed && item.conclusion !== 'to_assess'),
+  );
+  add('dpia', t('Réaliser une AIPD lorsque nécessaire', 'Carry out a DPIA when required'), '35',
+    requiredDpia.length > 0 ? 'applicable' : controllerRecords.length === 0 || unscreened.length > 0 ? 'to_verify' : 'not_applicable',
+    [
+      t('L’indicateur est calculé fiche par fiche selon les listes CNIL, l’article 35.3 puis WP248.', 'The indicator is calculated per record using CNIL lists, Article 35.3 then WP248.'),
+      ...(unscreened.length > 0 ? [t(`${unscreened.length} fiche(s) sans criblage confirmé et concluant.`, `${unscreened.length} record(s) without a confirmed, conclusive screening.`)] : []),
+    ].join(' '),
+    missingDpia.map((item) => t(`AIPD nécessaire non référencée (${recordName(item.recordId)})`, `Required DPIA not referenced (${recordName(item.recordId)})`)));
+  const residual = [...new Set([
+    ...dpiaConclusions.filter((item) => item.residualHighRisk).map((item) => item.recordId),
+    ...controllerRecords.filter((record) => record.residualHighRisk).map((record) => record.id),
+  ])];
   add('prior_consultation', t('Consultation préalable de la CNIL', 'Prior CNIL consultation'), '36', residual.length > 0 ? 'applicable' : 'not_applicable',
     residual.length > 0 ? t('Un risque résiduel élevé est déclaré.', 'A residual high risk is declared.') : t('Aucun risque résiduel élevé déclaré.', 'No residual high risk declared.'),
-    residual.map((item) => t(`Consultation préalable requise (${item.recordId})`, `Prior consultation required (${item.recordId})`)));
+    residual.map((id) => t(`Consultation préalable requise (${recordName(id)})`, `Prior consultation required (${recordName(id)})`)));
 
-  const missingContracts = processorRecords.filter((record) => !record.contractReference?.trim());
-  add('processor_contracts', t('Contrats de sous-traitance', 'Processor contracts'), '28.3', missingContracts.length > 0 ? 'applicable' : 'to_verify',
-    t('Chaque sous-traitant doit être lié par un contrat documenté.', 'Every processor must be bound by a documented contract.'),
-    missingContracts.map((record) => t(`Contrat absent (${record.name ?? 'fiche ST'})`, `Contract missing (${record.name ?? 'processor record'})`)));
+  const processors = facts.processors ?? [];
+  const missingContracts = [
+    ...processors.filter((party) => !party.contractReference?.trim()).map((party) => party.name),
+    ...processorRecords.filter((record) => !record.contractReference?.trim()).map((record) => record.name?.trim() || t('fiche ST', 'processor record')),
+  ];
+  const missingClauses = processorRecords
+    .filter((record) => record.contractReference?.trim() && (record.article283Clauses ?? []).length === 0)
+    .map((record) => record.name?.trim() || t('fiche ST', 'processor record'));
+  const hasProcessors = processors.length + processorRecords.length > 0;
+  add('processor_contracts', t('Contrats de sous-traitance', 'Processor contracts'), '28.3', hasProcessors ? 'applicable' : 'not_applicable',
+    hasProcessors ? t('Chaque sous-traitant doit être lié par un contrat documenté.', 'Every processor must be bound by a documented contract.') : t('Aucune relation de sous-traitance déclarée dans les fiches.', 'No processing relationship is declared in the records.'),
+    [
+      ...missingContracts.map((name) => t(`Contrat absent (${name})`, `Contract missing (${name})`)),
+      ...missingClauses.map((name) => t(`Clauses de l’article 28.3 non renseignées (${name})`, `Article 28.3 clauses not recorded (${name})`)),
+    ]);
   const hasJointControllers = controllerRecords.some((record) => (record.jointControllerIds ?? []).length > 0);
   add('joint_controllers', t('Accord de responsables conjoints', 'Joint controller agreement'), '26', hasJointControllers ? 'to_verify' : 'not_applicable',
     hasJointControllers ? t('Des responsables conjoints sont déclarés ; vérifiez l’accord écrit de l’article 26.', 'Joint controllers are declared; verify the written Article 26 agreement.') : t('Aucun responsable conjoint déclaré.', 'No joint controllers declared.'),
@@ -437,13 +475,26 @@ export function computeObligations(
     t('Chaque traitement doit faire l’objet des mentions d’information attendues.', 'Each processing operation requires the applicable information notices.'));
   add('rights', t('Procédure d’exercice des droits', 'Data subject rights procedure'), '12–22', 'applicable',
     t('Prévoir une procédure et suivre le délai d’un mois de l’article 12.3.', 'Maintain a procedure and track the one-month period in Article 12.3.'));
-  const missingTransfer = controllerRecords.some((record) => (record.transfers ?? []).some((transfer) => !transfer.guarantee || transfer.guarantee === 'none'));
-  add('transfers', t('Encadrer les transferts hors UE', 'Frame transfers outside the EU'), '44–49', missingTransfer ? 'applicable' : 'not_applicable',
-    missingTransfer ? t('Un transfert sans garantie est détecté.', 'A transfer without a safeguard is detected.') : t('Aucun transfert sans garantie détecté.', 'No transfer without a safeguard detected.'),
-    missingTransfer ? [t('Garantie absente', 'Safeguard missing')] : []);
+  const transferring = [...controllerRecords, ...processorRecords].filter((record) => (record.transfers ?? []).length > 0);
+  const unframed = transferring.filter((record) =>
+    (record.transfers ?? []).some((transfer) => !transfer.guarantee || transfer.guarantee === 'none'),
+  );
+  add('transfers', t('Encadrer les transferts hors UE', 'Frame transfers outside the EU'), '44–49', transferring.length > 0 ? 'applicable' : 'not_applicable',
+    transferring.length > 0 ? t(`${transferring.length} fiche(s) déclarent un transfert hors UE.`, `${transferring.length} record(s) declare a transfer outside the EU.`) : t('Aucun transfert hors UE déclaré.', 'No transfer outside the EU declared.'),
+    unframed.map((record) => t(`Garantie absente (${record.name?.trim() || 'fiche sans nom'})`, `Safeguard missing (${record.name?.trim() || 'unnamed record'})`)));
   const openBreaches = breaches.filter((breach) => breach.status !== 'closed');
-  add('breaches', t('Documenter et traiter les violations', 'Document and handle breaches'), '33, 34', openBreaches.length > 0 ? 'applicable' : 'to_verify',
+  const formatDateTime = facts.formatDateTime ?? ((value: string) => value);
+  const overdue = (breach: (typeof openBreaches)[number]) =>
+    Boolean(facts.now && breach.awarenessAt && !breach.cnilNotifiedAt && breach.notifyCnil !== false &&
+      ((breach.controllerRecordIds ?? []).length > 0 || breach.importedFromAlert || (breach.processorRecordIds ?? []).length === 0) &&
+      Date.parse(facts.now) > Date.parse(addRealHours(breach.awarenessAt, 72)));
+  add('breaches', t('Documenter et traiter les violations', 'Document and handle breaches'), '33, 34', 'applicable',
     t('Toutes les violations sont documentées, notifiées ou non.', 'All breaches are documented, whether notified or not.'),
-    openBreaches.map((breach) => t(`Violation ouverte (${breach.awarenessAt ?? 'date à renseigner'})`, `Open breach (${breach.awarenessAt ?? 'date missing'})`)));
+    openBreaches.map((breach) => {
+      const since = breach.awarenessAt ? formatDateTime(breach.awarenessAt) : t('date à renseigner', 'date missing');
+      return overdue(breach)
+        ? t(`Violation ouverte, délai de 72 h dépassé sans notification enregistrée (${since})`, `Open breach, 72-hour period exceeded with no notification recorded (${since})`)
+        : t(`Violation ouverte (${since})`, `Open breach (${since})`);
+    }));
   return result;
 }

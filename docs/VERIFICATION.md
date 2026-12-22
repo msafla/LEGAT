@@ -1,6 +1,9 @@
-# Local verification evidence — 2026-12-19
+# Local verification evidence — 2026-12-19 to 2026-12-22
 
-This record covers the local, pre-release verification of ASTRÉE MS `0.1.0`.
+This record covers the local, pre-release verification of LEGAT `0.1.0`.
+Sections 1–18 retain earlier dated history; section 19 records the LEGAT display
+rename and the regeneration of every launch visual.
+Section 20 is the current state: 283 tests, 15 E2E, 101 operations, schema v7.
 It is **not** a GitHub Actions result, a release approval, or a publication.
 No push, tag, release, public repository, GHCR image or `GH_TOKEN` was used.
 At the pre-commit documentation freeze in sections 17–18, the directory had not
@@ -516,3 +519,106 @@ post-preflight documents (`README.md`, `AGENTS.md`, `CHANGELOG.md`,
 `SECURITY.md`, `docs/MAINTENANCE.md`, `docs/VERIFICATION.md`), with no source or
 generated-client drift. The final post-cleanup gitleaks and committed-HEAD clone
 results are reported at handoff after they run.
+
+## 19. LEGAT display rename — 2026-12-20
+
+This section records the owner-requested display rename from ASTRÉE MS CONSULTING
+to **LEGAT**. Work started from HEAD `eb71298bcbaa31a813cd5a77e0ae587305a0e8d2`
+with only the untracked owner brief present. All rename changes remain uncommitted;
+no push, remote, tag, release or publication was made.
+
+### Scope and compatibility
+
+- Current FR/EN display copy uses **LEGAT** alone. The README acronym is
+  **L**ocal-first **E**ngagements, **G**DPR, **A**ccountability & **T**racking.
+- The visible MCP server name is **`legat`**, asserted through the real stdio
+  `initialize` handshake. Tool names, the `astree.*` Code Mode namespace,
+  proposal location `astree`, `AstreeError` and versioned `astree.*` schemas are
+  unchanged.
+- `SPEC.md` has an empty diff pending separate owner confirmation. Historical
+  sections above are preserved. `Astrée` / `Astraea` remains only in the retained
+  symbol's mythological explanation, not as the current product name.
+- Content version is **`2026.12.20-brand.1`** in `src/shared/limits.ts` and
+  `content/manifest.json`, with existing runtime copies synchronized. Files in
+  `content/sources/`, source-entry versions, legal citations and verification
+  statuses were not changed; this is not legal counter-verification.
+- The light/dark logo symbol groups are byte-identical to their pre-rename
+  versions. The LEGAT wordmark was regenerated from local Poppins Light glyphs
+  as vector paths on one line, with a 300×128 viewBox. Favicon geometry and all
+  technical `astree-*.svg` filenames are unchanged.
+- No package/bin/CLI alias was added under the display-only scope. The gitignored
+  LinkedIn kit in `post/` **was regenerated** from the forge `brand.yaml` /
+  `launch.yaml` sources after replacing its five captures from
+  `docs/screenshots/reference/`. Generated HTML was not hand-edited. The reviewed
+  outputs were promoted byte-for-byte and the old-name PDFs were removed; the kit
+  remains a non-publishable draft subject to stop points A/B.
+
+### Commands and observed results
+
+| Check | Observed result |
+| --- | --- |
+| Targeted typecheck and tests | `npm run typecheck` passed; **159/159 tests in 9 files** passed across content, MCP, GDPR rules and elicitation audit |
+| PDF regeneration | `npm run capture:pdf` exited 0: **17 fixtures / 67 reference PNGs**, manifest content `2026.12.20-brand.1` |
+| PDF/content verification | `tests/integration/pdf-visual.test.ts`: **21/21** passed; the post-review PDF + content rerun passed **33/33 tests in 3 files** |
+| Brand contrast | `npm run check:contrast` passed all **11** published ratios and forbidden-combination controls |
+| Production build | `npm run build` passed, including typecheck, Vite, API/MCP bundles and asset copy; the existing Vite >500 kB chunk warning remains non-fatal |
+| UI capture | `npm run capture -- --engine chromium --out tmp-captures/20261220-legat-chromium` exited 0: **86/86**, Chromium **153.0.8010.12**, manifest created at `2026-12-20T01:40:14.610Z` |
+| Independent UI validation | **86 unique manifest entries / 86 PNGs**, no capture errors, byte sizes, SHA-256 hashes, PNG signatures and dimensions all matched; maximum edge **4096 px** |
+| Visual review and promotion | Sampled onboarding FR/EN, dashboard FR, controller records FR, first DPIA tile FR, members EN, accounts FR, breach alerts FR, breach notification EN and keys EN; not every tile was manually reviewed. The validated set and four README selections were promoted deliberately |
+| Required source gate | `npm run check` passed: typecheck + Biome + **252/252 tests in 29/29 files**, including PDF **21/21** and UI-reference **3/3** tests |
+| Required E2E gate | `npm run test:e2e` passed after its pretest build: **10/10 Playwright tests** in **22.3 s** |
+| Forge launch regeneration | From `/mnt/c/Workspace/forge`, `bin/forge brand projects/astree && bin/forge carousel projects/astree && bin/forge preview projects/astree && bin/forge post projects/astree` exited 0. Contrast/token, font/image/overflow and FR/EN length controls passed. The aggregate `all` command was deliberately not used because this project has no deck configuration and unrelated deck/drift work was present |
+| Launch output validation | **9 PNG at 1080×1350**, social preview **1280×640**, PDF **9 pages / 1,651,800 bytes**, SHA-256 `4a99fca53dbe1737ccb4df494c21c7fad09583e4feec9aa81209c4bcc1730988`; `POST.md` FR **2,219** / EN **2,015** characters. Generated HTML/MD/CSS contained no previous display forms |
+| Launch visual review and promotion | A 3×3 contact sheet covered all 9 slides; cover (1), capture slide (3), evidence slide (8), last slide (9) and social preview were also read at full size. No clipping or overflow was observed. `POST.md`, 9 slides, PDF and preview were copied with `cmp` byte-identity checks; the two stale old-name PDFs were removed |
+
+### Preservation and limits
+
+- Migrations `001`–`006`, `src/server/config.ts`, `src/server/auth/cookies.ts`,
+  `src/server/core/api-keys.ts`, `src/server/db/migrate.ts`, `package-lock.json`
+  and `deploy/astree.env.example` were compared byte-for-byte with HEAD and are
+  unchanged. Port **4318**, package/repository/image identities and data paths
+  remain intact. No server was left listening on port 4318 after capture/E2E.
+- Docker/Trivy, npm audits, gitleaks and fresh-copy/clone preflights were **not
+  rerun** for this display-only rename. Sections 1–18 remain dated historical
+  evidence and must not be presented as fresh LEGAT results.
+- Preliminary name-availability checks are not legal clearance. INPI/EUIPO,
+  domains, Docker Hub and the common-word risk around « légat » remain open at
+  stop point A. Legal-content counter-verification also remains open.
+
+## 20. Full review before publication — 2026-12-22
+
+Scope: server, web client, MCP, authentication, imports, exports, launch kit.
+Local evidence only: no commit, push, remote CI, tag, release or publication.
+
+Fresh copy of the working tree (tracked and untracked files, no `node_modules`),
+Linux ext4, Node **24.21.0**:
+
+| Gate | Result |
+| --- | --- |
+| `npm ci`, `npm audit` | 0 vulnerabilities |
+| `npm run check` | **283 tests in 33 files**, typecheck and Biome green |
+| `npm run build`, `check:contrast`, `smoke`, `audit:deps` | green |
+| `npm run test:e2e` | **15/15** |
+| Docker image (linux/amd64) | `sha256:aad496acf7cdf0f6ad1526ed5e451900669d988ccbbd51da8903641e4b20d6c3` |
+| Hardening | UID 65532, read-only root, all capabilities dropped, code not writable, foreign Host 403, public URL without authentication refused, data kept after restart, MCP handshake, `healthy` |
+| Trivy 0.76.2 | 0 fixable HIGH/CRITICAL, 0 secret |
+| gitleaks | no leak, working tree and history |
+| actionlint | both workflows valid |
+| `docker compose -f compose.yaml -f compose.build.yaml up -d --build` | starts and answers `/health` |
+
+- The restart, code-write, public-URL and MCP checks ran on the image built earlier in
+  the same review; health, foreign Host and Trivy ran again on the image above.
+- **E2E timing.** On the Windows mount (`/mnt/c`), two of ten full runs had one
+  test exceed the 5 s wait, in two different tests, while other heavy work was running. Five
+  probed runs showed no server or disk pause over 1 s, and creating a breach takes
+  about 18 ms. A disk stall is likely but not proven. The wait is now 15 s; no
+  assertion changed.
+  Repeating `09-forms-import-audit.spec.ts` four times first gave 2 failures, before
+  the import test was made repeatable; after that change: 20/20, and 15/15 on the full suite.
+- **UI references.** 88 PNG, 19 screens, FR/EN, 1x/2x, Chromium 153.0.8010.12
+  (explicit fallback). The French 1x set was reviewed on contact sheets; not every
+  tile was inspected at full size, and the English
+  set was not reviewed by eye.
+- **PDF references** were not regenerated; the visual tests pass against them.
+- **Launch kit.** 8 slides (1080×1350), PDF, social preview, FR 1 818 and EN 1 692
+  characters, reviewed as rendered.

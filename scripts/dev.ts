@@ -1,5 +1,5 @@
 /**
- * ASTRÉE MS development launcher.
+ * LEGAT development launcher.
  *
  *   tsx scripts/dev.ts [--demo] [--vite] [--build | --no-build] [--data-dir <path>]
  *
@@ -70,7 +70,7 @@ function parseArgs(argv: string[]): Args {
 
 const USAGE = `Usage: tsx scripts/dev.ts [--demo] [--vite] [--build | --no-build] [--data-dir <path>]
 
-Builds the web/API bundles and copies runtime assets, then starts ASTRÉE MS on
+Builds the web/API bundles and copies runtime assets, then starts LEGAT on
 ${ORIGIN} (port ${PORT}).
 
 Options:
@@ -239,7 +239,7 @@ async function main(): Promise<void> {
   }
 
   const dataDir = args.dataDir ?? process.env.ASTREE_DATA_DIR ?? join(ROOT, 'data', args.demo ? 'demo' : 'dev');
-  console.log(`ASTRÉE MS dev launcher — mode ${args.demo ? 'DEMO (clock frozen at 2028-04-15T10:00:00Z)' : 'development'}`);
+  console.log(`LEGAT dev launcher — mode ${args.demo ? 'DEMO (clock frozen at 2028-04-15T10:00:00Z)' : 'development'}`);
   console.log(`Data directory: ${dataDir}`);
 
   ensureBuild(args);
@@ -264,7 +264,7 @@ async function main(): Promise<void> {
 
   const alreadyUp = await healthOnce(1000);
   if (alreadyUp.ok) {
-    throw new DevError(`an ASTRÉE MS instance already answers on ${HEALTH_URL} — stop it before starting another one.`);
+    throw new DevError(`a LEGAT instance already answers on ${HEALTH_URL} — stop it before starting another one.`);
   }
 
   const serverEnv: NodeJS.ProcessEnv = { ...process.env, ASTREE_DATA_DIR: dataDir };
@@ -311,7 +311,7 @@ async function main(): Promise<void> {
   }
 
   console.log('');
-  console.log(`✔ ASTRÉE MS is ready on ${ORIGIN}/`);
+  console.log(`✔ LEGAT is ready on ${ORIGIN}/`);
   if (args.vite) console.log(`✔ Vite dev server (HMR) on http://127.0.0.1:5173/ — /api is proxied to ${PORT}`);
   console.log(`  API:    ${ORIGIN}/api/v1/ (OpenAPI: ${ORIGIN}/api/openapi.json)`);
   console.log(`  Health: ${HEALTH_URL}`);

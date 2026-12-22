@@ -89,7 +89,7 @@ export type AuthService = {
     password: string,
     userAgent?: string,
   ): Promise<AuthResult>;
-  beginOidcLogin(): Promise<{ authorizationUrl: string }>;
+  beginOidcLogin(): Promise<{ authorizationUrl: string; stateHash: string }>;
   completeOidcLogin(callbackUrl: URL, userAgent?: string): Promise<AuthResult>;
   resolveSessionIdentity(token: string | undefined): IdentityContext | null;
   sessionIdentityFromRequest(request: FastifyRequest): IdentityContext | null;
@@ -318,7 +318,7 @@ export function createAuthService(runtime: Runtime, options: AuthServiceOptions 
       return establishSession(provider, providerIdentity, userAgent);
     },
 
-    async beginOidcLogin(): Promise<{ authorizationUrl: string }> {
+    async beginOidcLogin(): Promise<{ authorizationUrl: string; stateHash: string }> {
       if (config.auth.mode !== 'enabled') {
         throw new AppError(409, 'auth_disabled', 'Authentication is disabled in local mode');
       }
@@ -332,7 +332,7 @@ export function createAuthService(runtime: Runtime, options: AuthServiceOptions 
         codeVerifier: transaction.codeVerifier,
         redirectUri,
       });
-      return { authorizationUrl };
+      return { authorizationUrl, stateHash: hashSessionToken(transaction.state) };
     },
 
     async completeOidcLogin(callbackUrl: URL, userAgent = ''): Promise<AuthResult> {

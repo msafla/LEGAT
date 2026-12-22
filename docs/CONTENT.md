@@ -1,24 +1,24 @@
-# ASTRÉE MS CONSULTING — Legal and didactic content
+# LEGAT — Legal and didactic content
 
-ASTRÉE MS's pedagogy rests on **versioned, sourced legal content** (SPEC §22). This
+LEGAT's pedagogy rests on **versioned, sourced legal content** (SPEC §22). This
 document describes the format, the sources, the automatic checks and the
 counter-verification procedure — and states honestly **what is verified today and
 what is not**.
 
-> ASTRÉE MS **ne constitue pas un conseil juridique** / does not constitute legal
+> LEGAT **ne constitue pas un conseil juridique** / does not constitute legal
 > advice. This mention appears in the interface, the PDFs and the documentation.
 
 ## 1. Where content lives
 
 | File | Content |
 | --- | --- |
-| `content/manifest.json` | Content version (`2026.12.19-brand.1`), consultation date, the **source registry** (13 sources) with verification status, and the content file map |
+| `content/manifest.json` | Content version (`2026.12.20-brand.1`), consultation date, the **source registry** (13 sources) with verification status, and the content file map |
 | `content/definitions.fr.json` / `definitions.en.json` | Glossary entries (SPEC §13): legal definition quoted word for word, article, source, simple explanation, example, counter-example, related terms, fields using the term |
 | `content/field-help.json` | The **four layers** per field, in FR and EN: question, exact term + article, explanation, example/counter-example |
 | `content/aipd.json` | DPIA screening rules: CNIL mandatory list, art. 35.3 cases, CNIL exemption list, the nine WP248 criteria |
 | `content/enisa.json` | The ENISA severity scale: formula `SE = DPC × EI + CB`, DPC bases and adjustments, EI values, CB items, level thresholds |
 | `content/retention.json` | CNIL retention referentials used for duration **suggestions** (`unverified`, see §2) |
-| `content/cnil-notification-map.json` | Field-by-field correspondence between the ASTRÉE MS notification dossier and the **current CNIL form** (`pending_human_review`) |
+| `content/cnil-notification-map.json` | Field-by-field correspondence between the LEGAT notification dossier and the **current CNIL form** (`pending_human_review`) |
 | `content/register-model.json` | Column model for register import/export at the **CNIL spreadsheet model** format (`pending_human_review`) |
 | `content/verification-notes.json` | **Explicit register of counter-verification notes** for every `unverified` / `pending_human_review` element (SPEC §22.2) — see §4 |
 | `content/sources/` | **Offline copies** of source texts (13 files: RGPD articles 4, 9–10, 33–35 in FR/EN, ENISA, WP248 FR/EN, CNIL AIPD lists, retention referentials, notification form, register model) |
@@ -35,6 +35,10 @@ From `content/manifest.json` (consulted 2026-12-19). **No source is `verified` y
 statuses are preserved exactly as recorded. The `2026.12.19-brand.1` rename changed
 only the top-level content version and product mentions: source-entry versions,
 offline legal sources and verification statuses were not changed.
+
+The `2026.12.20-brand.1` LEGAT display rename likewise changed only the
+top-level content version and current product mentions: source-entry versions,
+legal citations in offline sources and verification statuses were not changed.
 
 | Source | Version | Offline copy | Status |
 | --- | --- | --- | --- |
@@ -68,14 +72,14 @@ not present it as confirmed. Each entry's exact concern is recorded in
   page now exists. The DPIA indicator therefore relies on the art. 35.3 cases and
   the WP248 criteria until the lists are counter-verified.
 - **CNIL retention referentials** (`content/retention.json`): `unverified`;
-  suggestions only — ASTRÉE MS imposes no duration, the person decides and documents
-  (art. 5.1.e, 30.1.f). English versions are ASTRÉE MS working translations awaiting
+  suggestions only — LEGAT imposes no duration, the person decides and documents
+  (art. 5.1.e, 30.1.f). English versions are LEGAT working translations awaiting
   review. A content test pins that they stay **explicitly unverified with notes**.
-- **ENISA method**: anterior to the GDPR (designed for ePrivacy); ASTRÉE MS says so in
+- **ENISA method**: anterior to the GDPR (designed for ePrivacy); LEGAT says so in
   the interface. The source's « sensitive data → 1 » line says « decreased by 1 »
-  while the obtained score is 1; ASTRÉE MS keeps the **obtained score** (1), the only
+  while the obtained score is 1; LEGAT keeps the **obtained score** (1), the only
   value consistent with base 4 (SPEC §8.2 counter-verification note). The suggestion
-  thresholds (notify from *Medium*, communicate from *High*) are **ASTRÉE MS's choice**,
+  thresholds (notify from *Medium*, communicate from *High*) are **LEGAT's choice**,
   not ENISA's, and are labelled as such.
 - **English renderings of CNIL materials** are modelled as **translations linked to
   the French source**, not as verbatim legal quotations (DECISIONS.md); included in
@@ -95,15 +99,15 @@ run by `npm run check`) verifies:
 - every field has its **FR and EN** help (four layers complete);
 - FR/EN parity of the glossary, covering the whole SPEC §13 core;
 - every CNIL notification input field maps to the form correspondence, and register
-  columns map to real ASTRÉE MS schema fields;
+  columns map to real LEGAT schema fields;
 - retention referentials stay **explicitly `unverified` with notes** (a test pins
   this — do not mark them verified without the §4 procedure).
 
 These checks catch drift and omissions; they do **not** replace human review of
 legal meaning.
 
-**State at doc time (2026-12-19)**: the suite is **green** within the full gate
-(`npm run check`: **252 tests in 29 files**; `npm run test:e2e`: **10 Playwright tests**,
+**State at doc time (2026-12-22)**: the suite is **green** within the full gate
+(`npm run check`: **283 tests in 33 files**; `npm run test:e2e`: **15 Playwright tests**,
 both green). Green tests mean the corpus is internally consistent and citations
 match the offline copies — **not** that the legal content is counter-verified:
 every `unverified` / `pending_human_review` status in §2 still stands.
@@ -155,7 +159,7 @@ CNIL's public documentation and mark each unconfirmed field `unverified` in
 7. Ship through a release; human counter-verification per §4 before stop point A
    and before each release (stop point B).
 
-## 6. What ASTRÉE MS deliberately does not do with content
+## 6. What LEGAT deliberately does not do with content
 
 - No automatic fetch of legal sources at runtime (local-first, no egress).
 - No « unofficial translation » disclaimer on CNIL materials: the FR original and

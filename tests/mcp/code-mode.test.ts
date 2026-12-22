@@ -327,7 +327,7 @@ describe('execute: dispatch and output projection', () => {
   });
 });
 
-describe('execute: elicitation and the ASTRÉE MS fallback (SPEC 18.4)', () => {
+describe('execute: elicitation and the LEGAT fallback (SPEC 18.4)', () => {
   const proposal = {
     id: 'prop_fictive_1',
     location: 'assistant',
@@ -337,7 +337,7 @@ describe('execute: elicitation and the ASTRÉE MS fallback (SPEC 18.4)', () => {
   };
   const writeCode = `const r = await astree.controllerRecords_create({ orgId: 'org_fictive', data: { name: 'Fictive' } }); return r;`;
 
-  it('falls back to ASTRÉE MS when the context offers no elicitation', async () => {
+  it('falls back to LEGAT when the context offers no elicitation', async () => {
     const { tools, dispatchCalls, resolveCalls } = rig({
       dispatch: async () => ({ kind: 'proposal', proposal }),
     });
@@ -397,7 +397,7 @@ describe('execute: elicitation and the ASTRÉE MS fallback (SPEC 18.4)', () => {
     }
   });
 
-  it('falls back to ASTRÉE MS when the elicitation call itself fails', async () => {
+  it('falls back to LEGAT when the elicitation call itself fails', async () => {
     const { tools, resolveCalls } = rig({
       capabilities: { elicitation: {} },
       dispatch: async () => ({ kind: 'proposal', proposal }),
@@ -414,7 +414,7 @@ describe('execute: elicitation and the ASTRÉE MS fallback (SPEC 18.4)', () => {
     expect(bodyOf(result).data).toMatchObject({ kind: 'proposal', proposal: { id: 'prop_fictive_1' } });
   });
 
-  it('does not elicit proposals already located in ASTRÉE MS', async () => {
+  it('does not elicit proposals already located in LEGAT', async () => {
     let elicited = 0;
     const { tools, resolveCalls } = rig({
       capabilities: { elicitation: {} },

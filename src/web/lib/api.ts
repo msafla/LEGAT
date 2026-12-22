@@ -1,5 +1,5 @@
 /**
- * ASTRÉE MS web API client — the single HTTP pipeline of the interface.
+ * LEGAT web API client — the single HTTP pipeline of the interface.
  *
  * Contract metadata in `openapi-catalog.generated.ts` is generated from the
  * same operation catalog as the OpenAPI 3.1 document served by
@@ -73,6 +73,9 @@ import type {
   Page,
   ProcessorAlertDto,
   RecordDto,
+  OrganisationImportReport,
+  RegisterImportPreview,
+  RegisterImportResult,
   RecordKind,
   RecordVersion,
   RetentionCandidate,
@@ -221,6 +224,12 @@ export const catalog = {
     create: true,
   },
 
+  clearObligationOverride: {
+    method: 'DELETE',
+    path: '/orgs/:orgId/obligations/:obligationId/override',
+    mutation: true,
+  },
+
   listBreaches: { method: 'GET', path: '/orgs/:orgId/breaches', list: true },
   createBreach: { method: 'POST', path: '/orgs/:orgId/breaches', mutation: true, create: true },
   getBreach: { method: 'GET', path: '/orgs/:orgId/breaches/:breachId' },
@@ -270,6 +279,9 @@ export const catalog = {
     mutation: true,
     create: true,
   },
+
+  importRegister: { method: 'POST', path: '/orgs/:orgId/imports/controller-records', mutation: true },
+  importOrganisation: { method: 'POST', path: '/orgs/:orgId/imports/organisation', mutation: true, create: true },
 
   prepareAiPrompt: { method: 'POST', path: '/orgs/:orgId/ai/prepare', mutation: true },
   pasteAiResponse: { method: 'POST', path: '/orgs/:orgId/ai/paste', mutation: true, create: true },
@@ -383,7 +395,7 @@ async function request<T>(entry: CatalogEntry, options: CallOptions = {}): Promi
     });
   } catch (cause) {
     if (cause instanceof DOMException && cause.name === 'AbortError') throw cause;
-    throw new ApiError(0, 'network_error', 'Network error — is the ASTRÉE MS server running?');
+    throw new ApiError(0, 'network_error', 'Network error — is the LEGAT server running?');
   }
 
   const serverTimeHeader = response.headers.get('x-astree-server-time');
@@ -442,6 +454,29 @@ function defineOperation<Args extends unknown[], Result>(
   adapt: (...args: Args) => CallOptions,
 ): (...args: Args) => Promise<Result> {
   return (...args: Args) => request<Result>(entry, adapt(...args));
+}
+
+/**
+ * PATCH payload of a form: JSON drops `undefined`, so an emptied field is sent
+ * as an explicit `null`, which the API reads as "clear this field".
+ */
+export function clearable(body: object): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(body).map(([key, value]) => [key, value ?? null]));
+}
+
+/**
+ * Follow every cursor of a list. Registers and party lists are filtered and
+ * counted on screen, so a silent stop at the first page would hide entries.
+ */
+export async function listAll<T>(load: (query: { limit: number; cursor?: string }) => Promise<Page<T>>): Promise<T[]> {
+  const items: T[] = [];
+  let cursor: string | undefined;
+  do {
+    const page = await load({ limit: 100, cursor });
+    items.push(...page.items);
+    cursor = page.nextCursor && page.nextCursor !== cursor ? page.nextCursor : undefined;
+  } while (cursor);
+  return items;
 }
 
 /** New idempotency key for a creation (crypto.randomUUID when available). */
@@ -547,7 +582,11 @@ export const api = {
     catalog.updateOrganisation,
     (orgId, body, options) => ({
       path: { orgId },
-      body,
+      body: {
+        ...clearable(body),
+        ...(body.dpo ? { dpo: clearable(body.dpo) } : {}),
+        ...(body.representative ? { representative: clearable(body.representative) } : {}),
+      },
       revision: options.revision,
       signal: options.signal,
     }),
@@ -605,7 +644,7 @@ export const api = {
     catalog.updateParty,
     (orgId, partyId, body, options) => ({
       path: { orgId, partyId },
-      body,
+      body: clearable(body),
       revision: options.revision,
       signal: options.signal,
     }),
@@ -636,7 +675,7 @@ export const api = {
     RecordDto
   >(catalog.updateRecord, (orgId, kind, recordId, body, options) => ({
     path: { orgId, kind: kindPath(kind), recordId },
-    body,
+    body: clearable(body),
     revision: options.revision,
     signal: options.signal,
   })),
@@ -694,6 +733,15 @@ export const api = {
     }),
   ),
 
+  clearObligationOverride: defineOperation<[string, string, MutationOptions], ObligationDto>(
+    catalog.clearObligationOverride,
+    (orgId, obligationId, options) => ({
+      path: { orgId, obligationId },
+      revision: options.revision,
+      signal: options.signal,
+    }),
+  ),
+
   /* Breaches ---------------------------------------------------------- */
   listBreaches: defineOperation<[string, PageQuery?], Page<BreachDto>>(catalog.listBreaches, (orgId, query) => ({
     path: { orgId },
@@ -715,7 +763,7 @@ export const api = {
     catalog.updateBreach,
     (orgId, breachId, body, options) => ({
       path: { orgId, breachId },
-      body,
+      body: clearable(body),
       revision: options.revision,
       signal: options.signal,
     }),
@@ -777,7 +825,7 @@ export const api = {
     CnilNotificationDto
   >(catalog.updateNotification, (orgId, notificationId, body, options) => ({
     path: { orgId, notificationId },
-    body,
+    body: clearable(body),
     revision: options.revision,
     signal: options.signal,
   })),
@@ -829,6 +877,29 @@ export const api = {
     idempotencyKey: options?.idempotencyKey ?? newIdempotencyKey(),
     signal: options?.signal,
   })),
+
+  /* Register and organisation imports (SPEC §19.2) ------------------------ */
+  previewRegisterImport: defineOperation<[string, { format: 'csv' | 'xlsx'; content: string }], RegisterImportPreview>(
+    catalog.importRegister,
+    (orgId, body) => ({ path: { orgId }, body: { ...body, mode: 'preview' } }),
+  ),
+  applyRegisterImport: defineOperation<[string, { format: 'csv' | 'xlsx'; content: string }], RegisterImportResult>(
+    catalog.importRegister,
+    (orgId, body) => ({ path: { orgId }, body: { ...body, mode: 'apply' } }),
+  ),
+  previewOrganisationImport: defineOperation<[string, string], OrganisationImportReport>(
+    catalog.importOrganisation,
+    (orgId, content) => ({ path: { orgId }, body: { content, mode: 'preview' } }),
+  ),
+  applyOrganisationImport: defineOperation<[string, string, MutationOptions], OrganisationImportReport>(
+    catalog.importOrganisation,
+    (orgId, content, options) => ({
+      path: { orgId },
+      body: { content, mode: 'apply' },
+      revision: options.revision,
+      idempotencyKey: newIdempotencyKey(),
+    }),
+  ),
 
   /* AI copy/paste (SPEC §18.6) ------------------------------------------- */
   prepareAiPrompt: defineOperation<

@@ -1,4 +1,21 @@
 import type { Lang } from '../../shared/core';
+import { DEFAULT_TIME_ZONE } from '../../shared/datetime';
+
+/** Timezone of the selected organisation: used to display and to enter times. */
+let displayTimeZone = DEFAULT_TIME_ZONE;
+
+export function setDisplayTimeZone(timeZone: string | null | undefined): void {
+  try {
+    new Intl.DateTimeFormat('en-GB', { timeZone: timeZone || DEFAULT_TIME_ZONE });
+    displayTimeZone = timeZone || DEFAULT_TIME_ZONE;
+  } catch {
+    displayTimeZone = DEFAULT_TIME_ZONE;
+  }
+}
+
+export function getDisplayTimeZone(): string {
+  return displayTimeZone;
+}
 
 /** Civil date (YYYY-MM-DD) -> localized short date. */
 export function formatDate(value: string | null | undefined, lang: Lang): string {
@@ -17,7 +34,7 @@ export function formatDate(value: string | null | undefined, lang: Lang): string
 export function formatDateTime(
   value: string | null | undefined,
   lang: Lang,
-  timeZone = 'Europe/Paris',
+  timeZone = displayTimeZone,
 ): string {
   if (!value) return '—';
   const date = new Date(value);
@@ -36,21 +53,46 @@ export function formatDateTime(
   }
 }
 
-/** ISO instant -> value for an <input type="datetime-local"> (UTC). */
-export function toDateTimeLocalValue(value: string | null | undefined): string {
-  if (!value) return '';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '';
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}T${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}`;
+/** Wall-clock offset of an IANA zone at a given instant, in milliseconds. */
+function zoneOffset(instant: number, timeZone: string): number {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone,
+      hourCycle: 'h23',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    })
+      .formatToParts(new Date(instant))
+      .map((part) => [part.type, Number(part.value)]),
+  ) as Record<string, number>;
+  const wall = Date.UTC(parts.year ?? 0, (parts.month ?? 1) - 1, parts.day, parts.hour, parts.minute, parts.second);
+  return wall - Math.floor(instant / 1000) * 1000;
 }
 
-/** <input type="datetime-local"> value (interpreted as UTC) -> ISO instant. */
-export function fromDateTimeLocalValue(value: string): string | undefined {
-  if (!value) return undefined;
-  const date = new Date(`${value}:00Z`);
-  if (Number.isNaN(date.getTime())) return undefined;
-  return date.toISOString();
+/**
+ * ISO instant -> value for an <input type="datetime-local">, in the same
+ * timezone as every displayed date: a person must never have to convert the
+ * awareness time to UTC by hand (72 h deadline, art. 33.1).
+ */
+export function toDateTimeLocalValue(value: string | null | undefined, timeZone = displayTimeZone): string {
+  if (!value) return '';
+  const instant = Date.parse(value);
+  if (Number.isNaN(instant)) return '';
+  return new Date(instant + zoneOffset(instant, timeZone)).toISOString().slice(0, 16);
+}
+
+/** <input type="datetime-local"> value in the display timezone -> ISO instant. */
+export function fromDateTimeLocalValue(value: string, timeZone = displayTimeZone): string | undefined {
+  // Browsers emit years such as 0002 while a year is being typed.
+  if (!/^[1-9]\d{3}-\d{2}-\d{2}T\d{2}:\d{2}/.test(value)) return undefined;
+  const wall = Date.parse(`${value.slice(0, 16)}:00Z`);
+  if (Number.isNaN(wall)) return undefined;
+  const guess = wall - zoneOffset(wall, timeZone);
+  return new Date(wall - zoneOffset(guess, timeZone)).toISOString();
 }
 
 export type Countdown = {
@@ -92,4 +134,9 @@ export function formatCountdown(countdown: Countdown, lang: Lang): string {
 /** Truncate a long identifier for display. */
 export function shortId(id: string, size = 8): string {
   return id.length <= size ? id : `${id.slice(0, size)}…`;
+}
+
+/** Case and accent insensitive form, as the server search uses. */
+export function foldText(value: string): string {
+  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 }

@@ -7,7 +7,7 @@
   "modelUrl": "https://www.cnil.fr/sites/cnil/files/atoms/files/registre-traitement-simplifie.ods",
   "offlineSource": "content/sources/cnil-register-model.txt",
   "verificationStatus": "pending_human_review",
-  "note": "Modèle de colonnes pour l’import/export des registres au format du modèle tableur de la CNIL. Les imports créent des fiches en brouillon, avec aperçu et rapport d’erreurs avant validation (SPEC § 19.2). Les exports registre sont proposés en CSV/XLSX au format du modèle CNIL (SPEC § 19.1). Correspondance à contre-vérifier avec le modèle CNIL en vigueur à chaque release. Les intitulés anglais (columnEn) sont des traductions de travail ASTRÉE MS. Ne constitue pas un conseil juridique.",
+  "note": "Modèle de colonnes pour l’import/export des registres au format du modèle tableur de la CNIL. Les imports créent des fiches en brouillon, avec aperçu et rapport d’erreurs avant validation (SPEC § 19.2). Les exports registre sont proposés en CSV/XLSX au format du modèle CNIL (SPEC § 19.1). Correspondance à contre-vérifier avec le modèle CNIL en vigueur à chaque release. Les intitulés anglais (columnEn) sont des traductions de travail LEGAT. Ne constitue pas un conseil juridique.",
   "registers": [
     {
       "id": "controller",

@@ -222,7 +222,7 @@ export function getProposal(deps: MutationDeps, id: string, identity: IdentityCo
   return toProposalDto(row, deps.clock.nowUtc());
 }
 
-/** Move a pending assistant proposal to the ASTRÉE MS approval queue after elicitation fails. */
+/** Move a pending assistant proposal to the LEGAT approval queue after elicitation fails. */
 export function fallbackProposalToAstree(
   deps: MutationDeps,
   id: string,

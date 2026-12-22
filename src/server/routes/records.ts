@@ -1,8 +1,10 @@
 import type { FastifyInstance } from 'fastify';
 import {
   ControllerRecordDataSchema,
+  ControllerRecordPatchSchema,
   DpiaScreeningInputSchema,
   ProcessorRecordDataSchema,
+  ProcessorRecordPatchSchema,
 } from '../../shared/gdpr';
 import { PageQuerySchema } from '../../shared/core';
 import type { Runtime } from '../runtime';
@@ -65,7 +67,9 @@ export function registerRecordRoutes(app: FastifyInstance, runtime: Runtime, kin
   app.patch(`${base}/:id`, async (request, reply) => {
     const { orgId, id } = params(OrgIdParamsSchema, request);
     assertScope(request, `${scope}:write`, orgId);
-    const input = body(inputSchema, request) as RecordData;
+    const input = kind === 'controller'
+      ? body(ControllerRecordPatchSchema, request)
+      : body(ProcessorRecordPatchSchema, request);
     const value = updateRecord(
       runtime,
       kind,

@@ -37,6 +37,29 @@ export function sessionCookieHeader(token: string, config: Config, maxAgeMs?: nu
   return [`${SESSION_COOKIE}=${token}`, ...cookieBase(config), `Max-Age=${maxAge}`].join('; ');
 }
 
+/**
+ * Binds an OIDC login to the browser that started it. Without it, a callback
+ * URL prepared by someone else would sign this browser in to their account
+ * (login CSRF). Lax is required: the IdP returns through a cross-site
+ * top-level navigation.
+ */
+export const OIDC_STATE_COOKIE = 'astree_oidc_state';
+
+function oidcCookie(config: Config, value: string, maxAgeSeconds: number): string {
+  const parts = [`${OIDC_STATE_COOKIE}=${value}`, 'Path=/auth/oidc', 'HttpOnly', 'SameSite=Lax'];
+  if (config.secureCookies) parts.push('Secure');
+  return [...parts, `Max-Age=${maxAgeSeconds}`].join('; ');
+}
+
+/** The cookie holds only the SHA-256 hash of the state. */
+export function oidcStateCookieHeader(stateHash: string, config: Config, ttlMs: number): string {
+  return oidcCookie(config, stateHash, Math.floor(ttlMs / 1000));
+}
+
+export function clearOidcStateCookieHeader(config: Config): string {
+  return oidcCookie(config, '', 0);
+}
+
 export function clearSessionCookieHeader(config: Config): string {
   return [`${SESSION_COOKIE}=`, ...cookieBase(config), 'Max-Age=0'].join('; ');
 }

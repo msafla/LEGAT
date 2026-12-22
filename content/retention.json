@@ -6,7 +6,7 @@
   "source": "https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees",
   "offlineSource": "content/sources/cnil-retention.fr.txt",
   "verificationStatus": "unverified",
-  "note": "Suggestions de durées issues des référentiels CNIL et d’obligations légales françaises, à contre-vérifier avant release. ASTRÉE MS n’impose aucune durée : la personne décide et documente (art. 5.1.e, 30.1.f). Les versions anglaises sont des traductions de travail ASTRÉE MS en attente de relecture. Ne constitue pas un conseil juridique.",
+  "note": "Suggestions de durées issues des référentiels CNIL et d’obligations légales françaises, à contre-vérifier avant release. LEGAT n’impose aucune durée : la personne décide et documente (art. 5.1.e, 30.1.f). Les versions anglaises sont des traductions de travail LEGAT en attente de relecture. Ne constitue pas un conseil juridique.",
   "entries": [
     {
       "id": "prospects-commerciaux",

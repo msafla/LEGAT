@@ -33,7 +33,10 @@ describe('MCP export and backup operations', () => {
     });
     expect(created.statusCode).toBe(201);
     const record = created.json();
-    const secret = await createKey(app, org.id, ['organisations:read', 'controller_records:read', 'exports:json', 'exports:csv', 'exports:pdf']);
+    const secret = await createKey(app, org.id, [
+      'organisations:read', 'parties:read', 'controller_records:read', 'processor_records:read', 'breaches:read', 'obligations:read',
+      'exports:json', 'exports:csv', 'exports:pdf',
+    ]);
 
     const organisation = await app.inject({
       method: 'POST', url: '/api/v1/mcp/dispatch', headers: bearer(secret),
@@ -156,7 +159,7 @@ describe('MCP export and backup operations', () => {
     });
     expect(approved.statusCode).toBe(200);
     expect(approved.json().result.id).toBeTruthy();
-    expect(approved.json().result.schemaVersion).toBe(6);
+    expect(approved.json().result.schemaVersion).toBe(7);
     expect(approved.json().proposal.state).toBe('applied');
     expect(approved.json().proposal.orgId).toBeNull();
 

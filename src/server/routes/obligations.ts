@@ -5,7 +5,7 @@ import type { Runtime } from '../runtime';
 import { assertScope } from '../core/authz';
 import { contentVersion } from '../core/content';
 import { getOrganisation } from '../core/organisations';
-import { getObligations, overrideObligation } from '../modules/gdpr/obligations';
+import { clearObligationOverride, getObligations, overrideObligation } from '../modules/gdpr/obligations';
 import { body, etag, lang, OrgParamsSchema, params, revision } from './helpers';
 
 const OverrideParams = z.object({ orgId: z.string(), id: z.string() }).strict();
@@ -29,7 +29,15 @@ export function registerObligationRoutes(app: FastifyInstance, runtime: Runtime)
       input.justification,
       request.authIdentity.actor,
       revision(request, false),
+      lang(request),
     );
+    etag(reply, getOrganisation(runtime, orgId).revision);
+    return value;
+  });
+  app.delete('/api/orgs/:orgId/obligations/:id/override', async (request, reply) => {
+    const { orgId, id } = params(OverrideParams, request);
+    assertScope(request, 'obligations:override', orgId);
+    const value = clearObligationOverride(runtime, orgId, id, revision(request) as number, lang(request));
     etag(reply, getOrganisation(runtime, orgId).revision);
     return value;
   });

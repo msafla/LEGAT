@@ -2,6 +2,8 @@ import { Building2, Pencil, Plus, Trash2, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { EmptyState, ErrorState, Loading, Notice, PageHeader } from '@/components/states';
+import { AuditPanel } from '@/components/audit-panel';
+import { OrganisationImportPanel } from '@/components/register-import';
 import { MembersPanel } from '@/components/members-panel';
 import { asError } from '@/components/states';
 import { Button } from '@/components/ui/button';
@@ -15,7 +17,7 @@ import {
 } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CheckboxField, DateField, Field, NumberField, SelectField, TextAreaField, TextField } from '@/components/fields';
-import { api, exportUrl, isApiError, RevisionConflictError } from '@/lib/api';
+import { api, listAll, exportUrl, isApiError, RevisionConflictError } from '@/lib/api';
 import { formatDate, formatDateTime } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { canManageMembers, canReadMembers, useApp } from '@/lib/store';
@@ -85,7 +87,8 @@ function ProfileForm({ org, onSaved }: { org: OrganisationDto; onSaved: () => vo
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<Error | null>(null);
 
-  useEffect(() => setForm(orgToForm(org)), [org]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a background refresh keeps the edits not saved yet
+  useEffect(() => setForm(orgToForm(org)), [org.id, org.revision]);
 
   const set = <K extends keyof OrganisationInput>(key: K, value: OrganisationInput[K]) =>
     setForm((previous) => ({ ...previous, [key]: value }));
@@ -128,7 +131,7 @@ function ProfileForm({ org, onSaved }: { org: OrganisationDto; onSaved: () => vo
       <section className="panel grid gap-4 p-5 sm:grid-cols-2">
         <h2 className="text-lg font-medium sm:col-span-2">{t('org.profile.tab')}</h2>
         <TextField id="org-name" label={t('org.field.name')} required value={form.name} onChange={(v) => set('name', v ?? '')} />
-        <TextField id="org-siren" label={t('org.field.siren')} value={form.siren} onChange={(v) => set('siren', v)} hint="9" />
+        <TextField id="org-siren" label={t('org.field.siren')} value={form.siren} onChange={(v) => set('siren', v)} hint={t('org.field.sirenHint')} />
         <TextAreaField id="org-address" label={t('org.field.address')} value={form.address} onChange={(v) => set('address', v)} rows={2} />
         <TextField id="org-country" label={t('org.field.country')} value={form.country} onChange={(v) => set('country', v)} />
         <TextField id="org-sector" label={t('org.field.sector')} value={form.sector} onChange={(v) => set('sector', v)} />
@@ -366,14 +369,14 @@ function PartyDialog({
 
 function PartiesPanel({ orgId }: { orgId: string }) {
   const { t, lang } = useI18n();
-  const { data, error, loading, reload } = useAsync(() => api.listParties(orgId, { limit: 100 }), [orgId]);
+  const { data, error, loading, reload } = useAsync(() => listAll((query) => api.listParties(orgId, query)), [orgId]);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<PartyDto | null>(null);
 
   if (loading) return <Loading />;
   if (error) return <ErrorState error={error} onRetry={reload} />;
 
-  const parties = data?.items ?? [];
+  const parties = data ?? [];
 
   return (
     <div className="flex flex-col gap-4">
@@ -572,7 +575,7 @@ export function OrganisationPage() {
         description={t('org.profile.subtitle')}
       />
       <Tabs defaultValue="profile">
-        <TabsList className="rounded-full">
+        <TabsList className="h-auto flex-wrap justify-start rounded-full">
           <TabsTrigger value="profile" className="rounded-full">
             {t('org.profile.tab')}
           </TabsTrigger>
@@ -584,6 +587,14 @@ export function OrganisationPage() {
               {t('org.members.tab')}
             </TabsTrigger>
           ) : null}
+          {membersManageable ? (
+            <TabsTrigger value="audit" className="rounded-full">
+              {t('audit.title')}
+            </TabsTrigger>
+          ) : null}
+          <TabsTrigger value="transfer" className="rounded-full">
+            {t('org.transfer.tab')}
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="profile" className="mt-4">
           <ProfileForm
@@ -602,11 +613,29 @@ export function OrganisationPage() {
             <MembersPanel orgId={org.id} canManage={membersManageable} />
           </TabsContent>
         ) : null}
+        {membersManageable ? (
+          <TabsContent value="audit" className="mt-4">
+            <AuditPanel orgId={org.id} />
+          </TabsContent>
+        ) : null}
+        <TabsContent value="transfer" className="mt-4 flex flex-col gap-6">
+          <section className="panel flex flex-col items-start gap-3 p-5">
+            <h2 className="text-lg font-medium">{t('org.transfer.export')}</h2>
+            <p className="max-w-prose text-sm text-text-secondary">{t('org.transfer.exportHint')}</p>
+            <a
+              href={exportUrl(`/orgs/${org.id}/exports/organisation`)}
+              className="rounded-full border border-border-brand bg-surface px-4 py-2 text-sm font-medium text-brand-primary hover:bg-surface-soft"
+            >
+              {t('org.danger.exportFirst')}
+            </a>
+          </section>
+          <OrganisationImportPanel orgId={org.id} onImported={reload} />
+          <DangerZone org={org} />
+        </TabsContent>
       </Tabs>
       <p className="text-xs text-text-secondary">
         {t('common.updatedAt')} {formatDateTime(org.updatedAt, lang)} · {t('common.revision')} {org.revision}
       </p>
-      <DangerZone org={org} />
     </div>
   );
 }

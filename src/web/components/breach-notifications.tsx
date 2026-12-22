@@ -61,7 +61,8 @@ function NotificationForm({
   const [sentAt, setSentAt] = useState<string | undefined>(undefined);
   const [cnilNumber, setCnilNumber] = useState<string | undefined>(undefined);
 
-  useEffect(() => setForm(notification.data), [notification]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a background refresh keeps the edits not saved yet
+  useEffect(() => setForm(notification.data), [notification.id, notification.revision]);
 
   const set = <K extends keyof CnilNotificationInput>(key: K, value: CnilNotificationInput[K]) =>
     setForm((previous) => ({ ...previous, [key]: value }));
@@ -86,11 +87,16 @@ function NotificationForm({
     setBusy(true);
     setError(null);
     try {
+      // What is recorded as sent is what is on screen.
+      const dirty = JSON.stringify(form) !== JSON.stringify(notification.data);
+      const revision = dirty
+        ? (await api.updateNotification(orgId, notification.id, form, { revision: notification.revision })).revision
+        : notification.revision;
       await api.sendNotification(
         orgId,
         notification.id,
         { sentAt, cnilNumber: text(cnilNumber), type: form.type },
-        { revision: notification.revision },
+        { revision },
       );
       setMessage(t('notifications.sent'));
       onSaved();

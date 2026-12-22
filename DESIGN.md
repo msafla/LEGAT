@@ -1,15 +1,16 @@
-# ASTRÉE MS CONSULTING — direction artistique
+# LEGAT — direction artistique
 
 État : charte proposée pour le lot 0. Le symbole et le logotype sont soumis à
 validation au point d'arrêt A (SPEC §30.4) avant toute publication ; rien n'est
 publié ni tagué sans cette validation.
 
-Renommage décidé le 2026-12-19 : ancien nom **ASTRÉE**, nouveau nom
-**ASTRÉE MS CONSULTING** (forme courte **ASTRÉE MS**, identifiant
-`astree_ms_consulting`). Le symbole constellation est conservé ; le logotype est
-vectorisé sur deux lignes. Les identifiants techniques `ASTREE_*` et les contrats
-existants restent inchangés pour compatibilité. Les conflits préliminaires et la
-validation du nom restent au point A, documentés dans `docs/DECISIONS.md`.
+Renommage d'affichage décidé le 2026-12-20 : **LEGAT** — **L**ocal-first
+**E**ngagements, **G**DPR, **A**ccountability & **T**racking — sans forme
+« MS CONSULTING ». L'identifiant technique `astree_ms_consulting`, les
+identifiants `ASTREE_*` et les contrats existants restent inchangés pour
+compatibilité. Le symbole constellation historique est conservé ; le logotype
+LEGAT est vectorisé sur une ligne. Les conflits préliminaires et la validation
+du nom restent au point A, documentés dans `docs/DECISIONS.md`.
 
 ## Référence
 
@@ -79,19 +80,20 @@ icône lucide et d'un libellé — jamais la couleur seule (SPEC §23).
 - Titres de page : graisse 300, 40–48 px desktop, 28–32 px mobile,
   interlettrage −0,04 à −0,05 em. Texte et données : 400, 14–16 px. Actions et
   emphase : 500/600. Chiffres en `tabular-nums`.
-- Le logotype « ASTRÉE MS CONSULTING » est vectorisé en Poppins Light (300), capitales,
+- Le logotype « LEGAT » est vectorisé en Poppins Light (300), capitales,
   interlettrage légèrement ouvert (+0,06 em) ; aucune police n'est embarquée
   dans les SVG (voir `docs/brand/README.md`).
 
 ## Le symbole
 
-« La constellation d'Astrée » : cinq étoiles disposées en arc — **Spica**
+Le symbole historique est conservé à l'identique ; « Astrée » ci-dessous
+désigne la figure mythologique, pas le nom du produit. « La constellation d'Astrée » : cinq étoiles disposées en arc — **Spica**
 (α Virginis, l'étoile la plus brillante de la Vierge) au sommet, deux
 étincelles à quatre branches à mi-arc, deux points à la base — reliées par des
 lignes de constellation. Astrée, déesse de la justice, est devenue la
 constellation de la Vierge : l'arc figure la voûte céleste et l'équilibre, les
 lignes les liens que l'outil trace entre fiches, articles et obligations, et
-Spica l'étoile guide de la pédagogie ASTRÉE MS (SPEC §1). Déclinaisons : claire
+Spica l'étoile guide de la pédagogie LEGAT (SPEC §1). Déclinaisons : claire
 (tout en `brand-primary`), sombre (étoiles et lignes blanches, Spica en
 `brand-accent`) ; favicon redessiné sur grille 16×16, pas une réduction du
 grand symbole. Géométrie exacte, zone de protection et tailles minimales :
@@ -105,7 +107,7 @@ de Spica n'existe que dans les fichiers SVG de la déclinaison sombre ;
 
 ## Écrans
 
-- Navigation supérieure : **ASTRÉE MS · Tableau de bord · Registres (Responsable,
+- Navigation supérieure : **LEGAT · Tableau de bord · Registres (Responsable,
   Sous-traitant) · Violations · Obligations · Définitions** · sélecteur
   d'organisation · FR/EN · profil (SPEC §23) ; liens gris, sélection en pilule
   pleine `brand-primary`.

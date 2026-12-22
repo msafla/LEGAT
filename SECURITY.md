@@ -1,8 +1,8 @@
-# ASTRÉE MS CONSULTING — Security policy
+# LEGAT — Security policy
 
 ## Supported versions
 
-ASTRÉE MS is **pre-release** (`0.1.0`, no tag, no published image). There is no
+LEGAT is **pre-release** (`0.1.0`, no tag, no published image). There is no
 supported version yet; the first supported release will be `1.0.0`. Team sign-in
 (LDAP/OIDC) is implemented and tested, but the project has not been through the
 publication stop points — evaluate carefully before any real deployment.
@@ -18,7 +18,7 @@ pushed from this environment, contact the maintainer directly.)
 
 ## Threat model
 
-ASTRÉE MS processes **highly sensitive personal data** (GDPR records, breach
+LEGAT processes **highly sensitive personal data** (GDPR records, breach
 documentation). The design assumes:
 
 | Asset / surface | Threat | Mitigation |
@@ -31,11 +31,11 @@ documentation). The design assumes:
 | **API keys** | Theft, over-privilege, persistence | Shown once; only SHA-256 fingerprint stored; ≥ 256-bit random secret; expiry ≤ 1 year (default 1 year); immediate revocation; per-scope + per-organisation restriction; **no escalation**; rate limiting (120 req/min, configurable); last-use display; expiry alerts D-30/D-7 |
 | **Organisation isolation** | Cross-tenant access in multi-organisation mode | Strict `org_id` partitioning enforced server-side on every route; covered by security tests |
 | **MCP / AI assistant** | Prompt injection through stored data; excessive agency | Tool results are marked `trust: "untrusted_data"`; Code Mode sandbox has **no network, filesystem, process or real clock**, with quotas (15 s, 32 MiB, 50 host calls); writes are direct **or** held for human approval per scope; forbidden operations (keys, members write, instance accounts, backup restore, proposal approval, purge, organisation deletion) are refused server-side even in direct mode; `backups.create` via MCP requires direct scope or human approval with instance revision checks; `instance.get`/`instance.update`/`organisations.create` use existing organisation scopes and key modes, with global-effect warning; proposal lists isolated per key |
-| **MCP elicitation** | A client configured to auto-accept approvals silently turns « with approval » into direct mode | **Accepted risk** (SPEC §18.4), documented in [docs/MCP.md](docs/MCP.md); schema v6 preserves the self-declared client label and approval location through proposal, fallback and mutation audits, and keeps the human UI actor on ASTRÉE MS approvals. The server does **not** detect auto-acceptance or verify the client label; use `astree_only` for sensitive writes |
+| **MCP elicitation** | A client configured to auto-accept approvals silently turns « with approval » into direct mode | **Accepted risk** (SPEC §18.4), documented in [docs/MCP.md](docs/MCP.md); schema v6 preserves the self-declared client label and approval location through proposal, fallback and mutation audits, and keeps the human UI actor on LEGAT approvals. The server does **not** detect auto-acceptance or verify the client label; use `astree_only` for sensitive writes |
 | **Hosted AI providers** | Data read by a hosted assistant is transmitted to the provider (a processing, possibly a transfer) | Documented warning at key creation and in docs; `breaches:read` unticked by default on Assistant IA keys; local models recommended for breaches |
 | **Backups** | Theft of unencrypted backup files | **No application-level encryption** (SPEC §25/§31): encrypt the whole disk/volume and off-machine copies per [docs/BACKUPS.md](docs/BACKUPS.md); creation via synchronous SQLite `serialize()` with SHA-256 manifest; restore verifies SHA-256 + SQLite `integrity_check` + schema version + foreign keys, preserves current API keys, creates a `pre_restore` backup and runs in maintenance mode. Local drill passed; encrypted off-site restore remains an infrastructure acceptance test |
 | **Uploads / imports** | Malicious spreadsheets, oversized files, parser exploits | 10 MiB limit, 1 file, type checks, safe spreadsheet parsing; imports land as **drafts** with an error report; organisation import supports preview before apply |
-| **Dependencies / supply chain** | Vulnerable or malicious packages, leaked secrets | Exact dependency versions and lockfile; exact `glob@14.0.9` / `uuid@11.1.1` overrides with static + XLSX smoke tests; clean `npm ci` (2026-12-19); `npm audit` blocking on high (**0 vulnerabilities** in full and production audits at doc time — point-in-time, not a permanent guarantee); Dependabot, local `gitleaks detect --no-git` **clean** (2026-12-19), and CI-configured Trivy image scans, gitleaks on full history, actions pinned to commit SHAs, cosign/SBOM/SLSA at release. **Post-rename local Docker build and hardening checks passed; Trivy 0.76.2 reports 0 fixable HIGH/CRITICAL and 0 secrets under the dated policy. The post-rename fresh-copy preflight passed (§18); committed-clone evidence is labelled separately: [docs/VERIFICATION.md](docs/VERIFICATION.md)** |
+| **Dependencies / supply chain** | Vulnerable or malicious packages, leaked secrets | Exact dependency versions and lockfile; exact `glob@14.0.9` / `uuid@11.1.1` overrides with static + XLSX smoke tests; clean `npm ci` (2026-12-19); `npm audit` blocking on high (**0 vulnerabilities** in full and production audits at doc time — point-in-time, not a permanent guarantee); Dependabot, local `gitleaks detect --no-git` **clean** (2026-12-22), and CI-configured Trivy image scans, gitleaks on full history, actions pinned to commit SHAs, cosign/SBOM/SLSA at release. **Post-rename local Docker build and hardening checks passed; Trivy 0.76.2 reports 0 fixable HIGH/CRITICAL and 0 secrets under the dated policy. The post-rename fresh-copy preflight passed (§18); committed-clone evidence is labelled separately: [docs/VERIFICATION.md](docs/VERIFICATION.md)** |
 | **Container** | Container escape, privilege abuse | Distroless non-root image (UID 65532), read-only root filesystem, `cap_drop: [ALL]`, `no-new-privileges`, `pids_limit`, memory limit, tmpfs `/tmp` — hardening assertions configured in CI; **local `astree_ms_consulting:ci-local` linux/amd64 image built and hardened-container checks passed; no image published** (evidence: [docs/VERIFICATION.md](docs/VERIFICATION.md) §17) |
 
 ## Security measures in place
@@ -59,17 +59,17 @@ documentation). The design assumes:
 - **Rate limiting**: 120 requests / 60 s per key or IP (configurable via
   `ASTREE_RATE_LIMIT_*`); login 10/min/IP; MCP adapter applies its own limit on top.
 - **Secrets hygiene**: no secret in the repository; local `gitleaks detect --no-git`
-  **clean** (2026-12-19) after removing generated E2E databases and marking one
+  **clean** (2026-12-22) after removing generated E2E databases and marking one
   deliberately fictive test fixture with `gitleaks:allow`
   (`tests/mcp/code-mode.test.ts`); gitleaks also configured in CI on full history;
   test and demo data are fictional; demo clock frozen at `2028-04-15T10:00:00Z`;
   `demo-seed.json` marker prevents resetting a non-demo database.
-- **Verified gate (2026-12-19, main agent)**: `npm run check` green (252 tests,
-  29 files, including security, org-roles, accounts, MCP-instance,
+- **Verified gate (2026-12-22)**: `npm run check` green (283 tests,
+  33 files, including security, org-roles, accounts, MCP-instance,
   absolute-session, PDF, dependency-smoke, elicitation-audit and
-  screenshot-integrity suites), `npm run test:e2e` green (10 tests), build green.
+  screenshot-integrity suites), `npm run test:e2e` green (15 tests), build green.
 
-## Known limitations (honest status — 2026-12-19)
+## Known limitations (honest status — 2026-12-22)
 
 - **Pre-release**: no tag, release, remote CI or published image is claimed. Any
   explicitly authorized local Git commit is local only and does not authorize a
@@ -83,7 +83,7 @@ documentation). The design assumes:
 - Instance-account list/disable/enable/session revocation **is implemented** with
   self/last-admin guards and integration coverage. Password reset remains with
   the LDAP/OIDC directory. Absolute session lifetime **is implemented**
-  (migration 005, default 12 h; current schema v6) and covered by
+  (migration 005, default 12 h; current schema v7) and covered by
   `tests/integration/auth-absolute.test.ts`.
 - Directory group/email role mapping and the other legacy variables listed in
   [docs/AUTH.md](docs/AUTH.md) §4.2 are **not implemented**. They are explicitly

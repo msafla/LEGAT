@@ -71,6 +71,6 @@ describe('dependency smoke', () => {
     expect(sheet?.rowCount).toBe(2);
     expect(sheet?.getCell('A2').value).toBe(record.id);
     expect(sheet?.getCell('B2').value).toBe(VALID_CONTROLLER_DATA.name);
-    expect(sheet?.getCell('C2').value).toBe(record.status);
+    expect(sheet?.getCell('C2').value).toBe('Brouillon');
   });
 });

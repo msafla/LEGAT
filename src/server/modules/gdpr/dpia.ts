@@ -48,6 +48,8 @@ function toDto(row: DpiaRow): DpiaDto {
     revision: row.revision,
     conclusion: row.conclusion,
     criteria: input.criteria ?? [],
+    // The column is authoritative: updating the record invalidates the confirmation.
+    confirmed: Boolean(row.confirmed),
     trace: JSON.parse(row.trace_json) as string[],
     contentVersion: row.content_version,
     createdAt: row.created_at,

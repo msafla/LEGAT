@@ -57,8 +57,8 @@ describe('UI screenshot references', () => {
     }
     expect(manifest.demoClock).toBe('2028-04-15T10:00:00.000Z');
     expect(manifest.outDir).toBe('docs/screenshots/reference');
-    expect(manifest.captures).toHaveLength(86);
-    expect(new Set(manifest.captures.map((capture) => capture.file)).size).toBe(86);
+    expect(manifest.captures).toHaveLength(88);
+    expect(new Set(manifest.captures.map((capture) => capture.file)).size).toBe(88);
     for (const capture of manifest.captures) {
       referencePath(capture.file);
       expect(Number.isInteger(capture.width) && capture.width > 0).toBe(true);
@@ -73,7 +73,7 @@ describe('UI screenshot references', () => {
     expect(activePatterns).not.toContain('docs/screenshots/');
   });
 
-  it('all 86 PNGs match their recorded bytes, SHA-256 and dimensions', () => {
+  it('all 88 PNGs match their recorded bytes, SHA-256 and dimensions', () => {
     for (const capture of loadManifest().captures) {
       const bytes = readFileSync(referencePath(capture.file));
       expect(bytes.length, capture.file).toBe(capture.bytes);

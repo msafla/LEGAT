@@ -241,6 +241,10 @@ function cookiePair(response: { headers: Record<string, unknown> }): string {
   return match[1];
 }
 
+function oidcStateCookie(response: { headers: Record<string, unknown> }): string {
+  return String(response.headers['set-cookie']).split(';')[0] ?? '';
+}
+
 function cookieToken(pair: string): string {
   return pair.slice(`${SESSION_COOKIE}=`.length);
 }
@@ -701,11 +705,25 @@ describe('OIDC login flow', () => {
 
     // The IdP redirect is a cross-site top-level navigation: the existing
     // guards must allow exactly this shape without being weakened.
-    const callback = await app.inject({
+    // A callback URL opened in a browser that did not start the login is
+    // refused, and it does not consume the transaction (login CSRF).
+    const stateCookie = oidcStateCookie(start);
+    expect(String(start.headers['set-cookie'])).toMatch(/HttpOnly; SameSite=Lax/);
+    expect(stateCookie).not.toContain('fictive-state-1');
+    const foreign = await app.inject({
       method: 'GET',
       url: '/auth/oidc/callback?code=fictive-code&state=fictive-state-1',
+      headers: { host: HEADERS.host },
+    });
+    expect(foreign.headers.location).toBe('/login?error=oidc_failed');
+
+    // Providers add their own parameters (Keycloak, Google): they are ignored.
+    const callback = await app.inject({
+      method: 'GET',
+      url: '/auth/oidc/callback?code=fictive-code&state=fictive-state-1&session_state=abc&authuser=0&scope=openid',
       headers: {
         host: HEADERS.host,
+        cookie: stateCookie,
         'sec-fetch-site': 'cross-site',
         'sec-fetch-mode': 'navigate',
         'sec-fetch-dest': 'document',
@@ -727,7 +745,7 @@ describe('OIDC login flow', () => {
     const replay = await app.inject({
       method: 'GET',
       url: '/auth/oidc/callback?code=fictive-code&state=fictive-state-1',
-      headers: { host: HEADERS.host },
+      headers: { host: HEADERS.host, cookie: stateCookie },
     });
     expect(replay.statusCode).toBe(303);
     expect(replay.headers.location).toBe('/login?error=oidc_failed');
@@ -760,10 +778,39 @@ describe('OIDC login flow', () => {
     const expired = await app.inject({
       method: 'GET',
       url: '/auth/oidc/callback?code=fictive-code&state=fictive-state-2',
-      headers: { host: HEADERS.host },
+      headers: { host: HEADERS.host, cookie: oidcStateCookie(secondStart) },
     });
     expect(expired.statusCode).toBe(303);
     expect(expired.headers.location).toBe('/login?error=oidc_failed');
+  });
+
+  it('shows the login page when the provider is down, then recovers without a restart', async () => {
+    const context = track(await createWiredContext(OIDC_ENV));
+    const original = globalThis.fetch;
+    let attempts = 0;
+    globalThis.fetch = (async () => {
+      attempts += 1;
+      if (attempts === 1) throw new TypeError('fetch failed');
+      const issuer = 'https://idp.example.test';
+      return Response.json({
+        issuer,
+        authorization_endpoint: `${issuer}/authorize`,
+        token_endpoint: `${issuer}/token`,
+        jwks_uri: `${issuer}/jwks`,
+      });
+    }) as typeof fetch;
+    try {
+      const start = () =>
+        context.app.inject({ method: 'GET', url: '/auth/oidc/start', headers: HEADERS });
+      const down = await start();
+      expect(down.statusCode).toBe(303);
+      expect(down.headers.location).toBe('/login?error=oidc_failed');
+      const up = await start();
+      expect(up.statusCode).toBe(302);
+      expect(String(up.headers.location)).toContain('https://idp.example.test/authorize');
+    } finally {
+      globalThis.fetch = original;
+    }
   });
 
   it('requires a state parameter', async () => {

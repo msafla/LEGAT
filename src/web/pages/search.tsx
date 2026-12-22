@@ -5,7 +5,7 @@ import { EmptyState, ErrorState, Loading, PageHeader } from '@/components/states
 import { asError } from '@/components/states';
 import { Button } from '@/components/ui/button';
 import { api } from '@/lib/api';
-import { useI18n } from '@/lib/i18n';
+import { useI18n, type MessageKey } from '@/lib/i18n';
 import { useApp } from '@/lib/store';
 import type { SearchResultItem } from '@/lib/types';
 
@@ -29,14 +29,15 @@ function resultLink(item: SearchResultItem): string {
 
 export function SearchPage() {
   const { t } = useI18n();
-  const { currentOrg, instance } = useApp();
+  const { currentOrg, instance, orgs } = useApp();
   const [query, setQuery] = useState('');
   const [submitted, setSubmitted] = useState('');
   const [results, setResults] = useState<SearchResultItem[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
-  const orgId = instance?.mode === 'multiple' ? currentOrg?.id : currentOrg?.id;
+  const orgId = currentOrg?.id;
+  const orgName = (id: string | undefined) => orgs.find((org) => org.id === id)?.name;
 
   const submit = async () => {
     const q = query.trim();
@@ -99,10 +100,12 @@ export function SearchPage() {
                     className="flex flex-wrap items-center gap-3 px-4 py-3 hover:bg-surface-soft"
                   >
                     <span className="rounded-full border border-border-brand bg-surface-soft px-2.5 py-0.5 text-xs font-medium text-brand-primary">
-                      {String(item.type ?? '?')}
+                      {t(`search.type.${item.type}` as MessageKey)}
                     </span>
                     <span className="font-medium">{String(item.title ?? item.label ?? item.name ?? item.id)}</span>
-                    {item.orgId && <code className="text-xs text-text-secondary">{String(item.orgId)}</code>}
+                    {instance?.mode === 'multiple' && orgName(item.orgId) && (
+                      <span className="text-xs text-text-secondary">{orgName(item.orgId)}</span>
+                    )}
                   </Link>
                 </li>
               ))}

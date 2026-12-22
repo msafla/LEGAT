@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useI18n } from './i18n';
 
 export type AsyncState<T> = {
   data: T | null;
@@ -19,18 +20,21 @@ function sameDeps(a: readonly unknown[] | null, b: readonly unknown[]): boolean 
  * A manual reload keeps the current data visible (background refresh), so a
  * save confirmation and the form being edited are not unmounted. Changing the
  * explicit deps still shows the loading state and clears the previous value.
+ * Switching language is a background refresh too: guidance, obligations and
+ * alerts are written by the server in the requested language.
  */
 export function useAsync<T>(fn: () => Promise<T>, deps: readonly unknown[]): AsyncState<T> {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<Error | null>(null);
   const [loading, setLoading] = useState(true);
   const [nonce, setNonce] = useState(0);
+  const { lang } = useI18n();
   const fnRef = useRef(fn);
   const dataRef = useRef<T | null>(null);
   const depsRef = useRef<readonly unknown[] | null>(null);
   fnRef.current = fn;
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: deps are the caller's explicit invalidation list, plus the reload nonce
+  // biome-ignore lint/correctness/useExhaustiveDependencies: deps are the caller's explicit invalidation list, plus the reload nonce and the language
   useEffect(() => {
     let cancelled = false;
     const depsChanged = !sameDeps(depsRef.current, deps);
@@ -58,7 +62,7 @@ export function useAsync<T>(fn: () => Promise<T>, deps: readonly unknown[]): Asy
     return () => {
       cancelled = true;
     };
-  }, [...deps, nonce]);
+  }, [...deps, nonce, lang]);
 
   const reload = useCallback(() => setNonce((value) => value + 1), []);
   const updateData = useCallback((value: T | null) => {
@@ -77,4 +81,14 @@ export function useNow(intervalMs = 30000): number {
     return () => clearInterval(id);
   }, [intervalMs]);
   return now;
+}
+
+/** Browser confirmation before closing or reloading a page with pending edits. */
+export function useLeaveWarning(active: boolean): void {
+  useEffect(() => {
+    if (!active) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [active]);
 }

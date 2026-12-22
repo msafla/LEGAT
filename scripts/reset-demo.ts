@@ -94,7 +94,7 @@ export async function resetDemo(options: ResetOptions): Promise<ResetResult> {
 
   if (lockHeld && !force) {
     throw new ResetError(
-      `instance lock present at ${lockPath}: an ASTRÉE MS server may be running on this data directory.\n` +
+      `instance lock present at ${lockPath}: a LEGAT server may be running on this data directory.\n` +
         'Stop the server first, or pass --force to override.',
     );
   }

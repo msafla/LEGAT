@@ -167,7 +167,7 @@ describe('MCP elicitation audit trace', () => {
     expect(JSON.parse(approvedEvent.payload_json).location).toBe('astree');
   });
 
-  it('preserves the declared client and MCP source when elicitation falls back to ASTRÉE MS', async () => {
+  it('preserves the declared client and MCP source when elicitation falls back to LEGAT', async () => {
     context = await createTestContext();
     const { app, runtime } = context;
     const org = await createOrganisation(app, 'Fictive fallback audit');

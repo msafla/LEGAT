@@ -11,6 +11,28 @@ import {
   requiredText,
 } from './core';
 
+/** PATCH payload: an omitted field is kept, `null` clears it. */
+export type Clearable<T> = { [K in keyof T]?: T[K] | null };
+function clearable<S extends z.ZodRawShape>(
+  schema: z.ZodObject<S>,
+  mandatory: ReadonlyArray<keyof S & string> = [],
+): z.ZodType<Clearable<z.infer<z.ZodObject<S>>>> {
+  const shape = Object.fromEntries(
+    Object.entries(schema.shape).map(([key, value]) => [
+      key,
+      mandatory.includes(key) ? (value as z.ZodType).optional() : (value as z.ZodType).nullable().optional(),
+    ]),
+  );
+  return z.object(shape).strict() as unknown as z.ZodType<Clearable<z.infer<z.ZodObject<S>>>>;
+}
+
+/** Applies a clearable patch: `null` removes the stored value. */
+export function applyPatch<T extends object>(stored: T, patch: Clearable<T>): T {
+  return Object.fromEntries(
+    Object.entries({ ...stored, ...patch }).filter(([, value]) => value !== null && value !== undefined),
+  ) as T;
+}
+
 export const OrganisationRoleSchema = z.enum(['controller', 'processor']);
 export const WorkforceBandSchema = z.enum(['lt10', '10_49', '50_249', '250_plus', 'unknown']);
 export const VolumeBandSchema = z.enum(['lt100', '100_1000', '1000_10000', 'gt10000', 'unknown']);
@@ -68,8 +90,15 @@ export const OrganisationCreateSchema = z
     timezone: z.string().trim().min(1).max(64).optional(),
   })
   .strict();
-export const OrganisationUpdateSchema = OrganisationCreateSchema.partial().strict();
+export const OrganisationUpdateSchema = clearable(
+  OrganisationCreateSchema.extend({ dpo: clearable(DpoInputSchema), representative: clearable(RepresentativeInputSchema) }),
+  ['name'],
+);
 export type OrganisationInput = z.infer<typeof OrganisationCreateSchema>;
+export type OrganisationPatch = Omit<Clearable<OrganisationInput>, 'dpo' | 'representative'> & {
+  dpo?: Clearable<NonNullable<OrganisationInput['dpo']>> | null;
+  representative?: Clearable<NonNullable<OrganisationInput['representative']>> | null;
+};
 
 export const OrganisationDtoSchema = OrganisationCreateSchema.extend({
   id: IdSchema,
@@ -101,7 +130,7 @@ export const PartyCreateSchema = z
     language: LangSchema.optional(),
   })
   .strict();
-export const PartyUpdateSchema = PartyCreateSchema.partial().strict();
+export const PartyUpdateSchema = clearable(PartyCreateSchema, ['name', 'types']);
 export type PartyInput = z.infer<typeof PartyCreateSchema>;
 export const PartyDtoSchema = PartyCreateSchema.extend({
   id: IdSchema,
@@ -178,6 +207,8 @@ export const ControllerRecordDataSchema = z
   .strict();
 export type ControllerRecordData = z.infer<typeof ControllerRecordDataSchema>;
 
+export const ControllerRecordPatchSchema = clearable(ControllerRecordDataSchema);
+
 export const ControllerRecordDtoSchema = z
   .object({
     id: IdSchema,
@@ -218,6 +249,7 @@ export const ProcessorRecordDataSchema = z
   })
   .strict();
 export type ProcessorRecordData = z.infer<typeof ProcessorRecordDataSchema>;
+export const ProcessorRecordPatchSchema = clearable(ProcessorRecordDataSchema);
 
 export const ProcessorRecordDtoSchema = z
   .object({
@@ -354,6 +386,7 @@ export const BreachDataSchema = z
   })
   .strict();
 export type BreachData = z.infer<typeof BreachDataSchema>;
+export const BreachPatchSchema = clearable(BreachDataSchema);
 
 export const BreachEvaluationSchema = z
   .object({
@@ -378,8 +411,19 @@ export const BreachDtoSchema = z
     evaluation: BreachEvaluationSchema.nullable(),
     controllerDeadline: IsoDateTimeSchema.nullable(),
     processorDeadlines: z.array(
-      z.object({ clientId: IdSchema, deadline: IsoDateTimeSchema.nullable(), hours: z.number().nullable() }).strict(),
+      z
+        .object({
+          clientId: IdSchema,
+          deadline: IsoDateTimeSchema.nullable(),
+          hours: z.number().nullable(),
+          // Optional so documents exported before these fields remain valid.
+          clientName: z.string().optional(),
+          alertedAt: IsoDateTimeSchema.nullable().optional(),
+        })
+        .strict(),
     ),
+    /** Earliest recorded CNIL notification: once set, the 72 h countdown is met. */
+    cnilNotifiedAt: IsoDateTimeSchema.nullable().optional(),
     createdAt: IsoDateTimeSchema,
     updatedAt: IsoDateTimeSchema,
     guidance: GuidanceSchema,
@@ -425,6 +469,7 @@ export const CnilNotificationInputSchema = z
   })
   .strict();
 export type CnilNotificationInput = z.infer<typeof CnilNotificationInputSchema>;
+export const CnilNotificationPatchSchema = clearable(CnilNotificationInputSchema);
 
 export const ProcessorAlertInputSchema = z
   .object({
@@ -469,6 +514,15 @@ export const ObligationDtoSchema = z
     reasoning: z.string(),
     alerts: z.array(z.string()),
     overridden: z.boolean(),
+    override: z
+      .object({
+        justification: z.string(),
+        author: z.string(),
+        at: IsoDateTimeSchema,
+        revision: z.number().int(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 export type ObligationDto = z.infer<typeof ObligationDtoSchema>;

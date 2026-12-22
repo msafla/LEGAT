@@ -96,7 +96,7 @@ const VALID_RECORD = {
 };
 
 test.describe('human approval and retention', () => {
-  test('an MCP write stays pending until a human approves it in ASTRÉE MS', async ({ page, request }) => {
+  test('an MCP write stays pending until a human approves it in LEGAT', async ({ page, request }) => {
     await ensureOnboarded(request);
     const org = await ensureOrg(request, 'E2E Approval Org (fictif)');
     const orgId = org.id as string;
@@ -199,11 +199,11 @@ test.describe('human approval and retention', () => {
     await expect(candidate).toBeVisible();
     await candidate.check();
     await page.locator('#purge-confirmation').fill('EFFACER');
-    await page.getByRole('checkbox', { name: 'CONFIRMED', exact: true }).check();
+    await page.getByRole('checkbox', { name: 'Je confirme l’effacement définitif de ces éléments', exact: true }).check();
     const purgeResponsePromise = page.waitForResponse(
       (response) => response.request().method() === 'POST' && response.url().includes(`/internal/ui/orgs/${orgId}/retention/purge`),
     );
-    await page.getByRole('button', { name: 'Confirmer', exact: true }).click();
+    await page.getByRole('button', { name: 'Effacer définitivement', exact: true }).click();
     expect((await purgeResponsePromise).status()).toBe(200);
     await expect(page.getByText(/SHA-256/)).toBeVisible();
     await expect(page.getByText('Aucun élément effaçable.')).toBeVisible();

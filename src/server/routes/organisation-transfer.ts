@@ -20,7 +20,7 @@ import {
 /**
  * INTEGRATION NOTES — organisation transfer (schema `astree.organisation/v1`)
  *
- * Purpose (SPEC §19.1/§19.2): migrate a complete organisation between ASTRÉE MS
+ * Purpose (SPEC §19.1/§19.2): migrate a complete organisation between LEGAT
  * instances. The export side already exists: `GET /api/v1/orgs/:orgId/exports/organisation`
  * (registerExportRoutes, src/server/routes/exports.ts) produces the versioned
  * document whose shape is validated by src/shared/organisation-transfer.ts.

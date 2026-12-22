@@ -256,7 +256,7 @@
     "term": "Analyse d’impact relative à la protection des données (AIPD)",
     "legalDefinition": "une analyse d’impact relative à la protection des données est requise lorsqu’un traitement est susceptible d’engendrer un risque élevé pour les droits et libertés des personnes physiques",
     "article": "35",
-    "simpleExplanation": "Une évaluation préalable des risques pour les droits et libertés, distincte du simple criblage ASTRÉE MS.",
+    "simpleExplanation": "Une évaluation préalable des risques pour les droits et libertés, distincte du simple criblage LEGAT.",
     "example": "Documenter une AIPD avant un déploiement à risque élevé.",
     "counterexample": "Cocher uniquement l’indicateur sans réaliser l’analyse requise.",
     "relatedTerms": [
@@ -278,7 +278,7 @@
     "term": "Grande échelle",
     "legalDefinition": "notion appréciée selon le nombre de personnes, le volume de données, la durée et la portée géographique du traitement",
     "article": "WP248",
-    "simpleExplanation": "Un critère à apprécier et confirmer, sans seuil automatique inventé par ASTRÉE MS.",
+    "simpleExplanation": "Un critère à apprécier et confirmer, sans seuil automatique inventé par LEGAT.",
     "example": "Une surveillance documentée comme systématique et à grande échelle dans le criblage confirmé.",
     "counterexample": "Déduire automatiquement la grande échelle d’une seule tranche de volume.",
     "relatedTerms": [
@@ -303,7 +303,7 @@
     "article": "33",
     "simpleExplanation": "La déclaration préparée puis effectuée par la personne auprès de l’autorité compétente.",
     "example": "Recopier le dossier préparé dans le téléservice de la CNIL.",
-    "counterexample": "Laisser ASTRÉE MS envoyer automatiquement la notification.",
+    "counterexample": "Laisser LEGAT envoyer automatiquement la notification.",
     "relatedTerms": [
       "violation_donnees"
     ],
@@ -708,7 +708,7 @@
     "term": "Risque élevé",
     "legalDefinition": "Niveau de risque pour les droits et libertés des personnes qui déclenche l’AIPD (art. 35) et, s’il demeure après les mesures, la consultation préalable de l’autorité de contrôle (art. 36).",
     "article": "35, 36",
-    "simpleExplanation": "Un risque sérieux pour les personnes, à évaluer et documenter, sans seuil automatique inventé par ASTRÉE MS.",
+    "simpleExplanation": "Un risque sérieux pour les personnes, à évaluer et documenter, sans seuil automatique inventé par LEGAT.",
     "example": "Une surveillance systématique à grande échelle documentée comme à risque élevé.",
     "counterexample": "Déduire un risque élevé d’un seul critère coché sans analyse.",
     "relatedTerms": [

@@ -596,6 +596,15 @@ export const contractOperations = [
     "mcp": true
   },
   {
+    "id": "obligations.clearOverride",
+    "method": "DELETE",
+    "path": "/api/v1/orgs/{orgId}/obligations/{id}/override",
+    "scope": "obligations:override",
+    "ui": true,
+    "api": true,
+    "mcp": true
+  },
+  {
     "id": "obligations.export",
     "method": "GET",
     "path": "/api/v1/orgs/{orgId}/obligations/export",

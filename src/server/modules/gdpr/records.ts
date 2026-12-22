@@ -1,3 +1,4 @@
+import { applyPatch, type Clearable } from '../../../shared/gdpr';
 import type {
   ControllerRecordData,
   ProcessorRecordData,
@@ -124,7 +125,8 @@ function assertRevision(row: RecordRow, expected: number): void {
   }
 }
 
-function addPartyWarnings(deps: MutationDeps, kind: RecordKind, orgId: string, dto: RecordDto): RecordDto {
+function addPartyWarnings(deps: MutationDeps, kind: RecordKind, orgId: string, dto: RecordDto, lang: Lang): RecordDto {
+  const t = (fr: string, en: string) => (lang === 'fr' ? fr : en);
   if (kind !== 'controller') return dto;
   const data = dto.data as ControllerRecordData;
   const warnings = [...dto.guidance.warnings];
@@ -138,8 +140,8 @@ function addPartyWarnings(deps: MutationDeps, kind: RecordKind, orgId: string, d
         warnings.push({
           code: 'processor_contract_missing',
           field: 'processorIds',
-          message: 'Sous-traitant sans contrat référencé.',
-          rule: 'Le contrat de l’article 28.3 doit être documenté.',
+          message: t('Sous-traitant sans contrat référencé.', 'Processor without a referenced contract.'),
+          rule: t('Le contrat de l’article 28.3 doit être documenté.', 'The Article 28.3 contract must be documented.'),
           article: '28.3',
           blocking: false,
         });
@@ -156,8 +158,8 @@ function addPartyWarnings(deps: MutationDeps, kind: RecordKind, orgId: string, d
         warnings.push({
           code: 'joint_controller_agreement_missing',
           field: 'jointControllerIds',
-          message: 'Responsables conjoints sans accord référencé.',
-          rule: 'L’accord de l’article 26 doit être documenté.',
+          message: t('Responsables conjoints sans accord référencé.', 'Joint controllers without a referenced agreement.'),
+          rule: t('L’accord de l’article 26 doit être documenté.', 'The Article 26 agreement must be documented.'),
           article: '26',
           blocking: false,
         });
@@ -165,6 +167,14 @@ function addPartyWarnings(deps: MutationDeps, kind: RecordKind, orgId: string, d
     }
   }
   return { ...dto, guidance: { ...dto.guidance, warnings } };
+}
+
+/** Every record of a register, for surfaces that must never truncate. */
+export function listAllRecords(deps: MutationDeps, kind: RecordKind, orgId: string, lang: Lang = 'fr'): RecordDto[] {
+  const rows = deps.db.db
+    .prepare(`SELECT * FROM ${table(kind).main} WHERE org_id = ? ORDER BY updated_at DESC, id DESC`)
+    .all(orgId) as RecordRow[];
+  return rows.map((row) => addPartyWarnings(deps, kind, orgId, toRecordDto(kind, row, deps.clock, lang), lang));
 }
 
 export function listRecords(
@@ -179,13 +189,13 @@ export function listRecords(
   const rows = deps.db.db
     .prepare(
       `SELECT * FROM ${table(kind).main}
-       WHERE org_id = ? AND (? = '' OR data_json LIKE ?)
+       WHERE org_id = ? AND (? = '' OR json_has_text(data_json, ?))
        ORDER BY updated_at DESC, id DESC LIMIT ? OFFSET ?`,
     )
-    .all(orgId, search, `%${search}%`, query.limit + 1, offset) as RecordRow[];
+    .all(orgId, search, search, query.limit + 1, offset) as RecordRow[];
   const page = pageSlice(rows, query.limit, offset);
   return {
-    items: page.items.map((row) => addPartyWarnings(deps, kind, orgId, toRecordDto(kind, row, deps.clock, lang))),
+    items: page.items.map((row) => addPartyWarnings(deps, kind, orgId, toRecordDto(kind, row, deps.clock, lang), lang)),
     nextCursor: page.nextCursor,
   };
 }
@@ -197,7 +207,7 @@ export function getRecord(
   id: string,
   lang: Lang = 'fr',
 ): RecordDto {
-  return addPartyWarnings(deps, kind, orgId, toRecordDto(kind, getRow(deps, kind, orgId, id), deps.clock, lang));
+  return addPartyWarnings(deps, kind, orgId, toRecordDto(kind, getRow(deps, kind, orgId, id), deps.clock, lang), lang);
 }
 
 export function createRecord(
@@ -223,7 +233,7 @@ export function createRecord(
     tx.audit({ entityType: table(kind).entity, entityId: id, action: 'create', after: dto });
     tx.event(`${table(kind).entity}.created`, id, { name: (data as { name?: string }).name ?? '' });
     tx.markChanged();
-    return addPartyWarnings(deps, kind, orgId, dto);
+    return addPartyWarnings(deps, kind, orgId, dto, lang);
   });
 }
 
@@ -232,7 +242,7 @@ export function updateRecord(
   kind: RecordKind,
   orgId: string,
   id: string,
-  input: RecordData,
+  input: Clearable<ControllerRecordData> | Clearable<ProcessorRecordData>,
   expectedRevision: number,
   identity: IdentityContext,
   lang: Lang = 'fr',
@@ -243,7 +253,7 @@ export function updateRecord(
     assertRevision(row, expectedRevision);
     if (row.status === 'closed') throw new AppError(422, 'record_closed', 'A closed record is archived');
     const before = toRecordDto(kind, row, deps.clock, lang);
-    const data = normalize(kind, { ...parseData<RecordData>(row.data_json), ...input });
+    const data = normalize(kind, applyPatch(parseData<RecordData>(row.data_json), input as Clearable<RecordData>));
     const nextStatus = row.status === 'validated' ? 'revision' : row.status;
     const nextVersion = row.status === 'validated' ? row.version + 1 : row.version;
     tx.db
@@ -262,7 +272,7 @@ export function updateRecord(
     tx.audit({ entityType: table(kind).entity, entityId: id, action: 'update', before, after });
     tx.event(`${table(kind).entity}.updated`, id, {});
     tx.markChanged();
-    return addPartyWarnings(deps, kind, orgId, after);
+    return addPartyWarnings(deps, kind, orgId, after, lang);
   });
 }
 
@@ -339,7 +349,7 @@ export function validateRecord(
     tx.audit({ entityType: table(kind).entity, entityId: id, action: 'validate', before, after });
     tx.event(`${table(kind).entity}.validated`, id, { version: row.version, aiDirect });
     tx.markChanged();
-    return addPartyWarnings(deps, kind, orgId, after);
+    return addPartyWarnings(deps, kind, orgId, after, lang);
   });
 }
 
@@ -379,6 +389,7 @@ export function closeRecord(
   return withOrgMutation(deps, orgId, (tx) => {
     const row = getRow(deps, kind, orgId, id);
     assertRevision(row, expectedRevision);
+    if (row.status === 'closed') throw new AppError(409, 'record_already_closed', 'The record is already closed');
     if (!row.current_validated_version) {
       throw new AppError(422, 'validation_required', 'Only a validated record can be closed');
     }

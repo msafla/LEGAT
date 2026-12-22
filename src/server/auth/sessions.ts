@@ -89,6 +89,10 @@ export function createSession(
   const token = generateSessionToken();
   const nowIso = deps.clock.nowUtc();
   const now = Date.parse(nowIso);
+  // Sessions abandoned without a logout are never presented again: drop them here.
+  deps.db.db
+    .prepare('DELETE FROM auth_sessions WHERE idle_expires_at <= ? OR absolute_expires_at <= ?')
+    .run(nowIso, nowIso);
   const row: SessionRow = {
     id_hash: hashSessionToken(token),
     user_id: userId,

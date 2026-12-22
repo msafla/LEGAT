@@ -1,16 +1,15 @@
-# Marque ASTRÉE MS CONSULTING — Brand
+# Marque LEGAT — Brand
 
-Signe retenu : **piste A — la constellation d'Astrée**. Cinq étoiles disposées
+Signe retenu : **piste A — la constellation d'Astrée**, symbole historique conservé à l'identique. Cinq étoiles disposées
 en arc sur la grille 64×64 : **Spica** (α Virginis, l'étoile la plus brillante
 de la Vierge) au sommet, deux étincelles à quatre branches à mi-arc, deux
 points à la base, le tout relié par des lignes de constellation. Astrée,
 déesse de la justice, est devenue la constellation de la Vierge : l'arc figure
 la voûte céleste et l'équilibre de la justice, les lignes les liens que
 l'outil trace entre fiches, articles et obligations, et Spica l'étoile guide de
-sa pédagogie. Le logotype « ASTRÉE MS CONSULTING » est vectorisé en Poppins Light (300),
+sa pédagogie. Le logotype « LEGAT » est vectorisé en Poppins Light (300),
 capitales, interlettrage légèrement ouvert (+0,06 em) ; aucune police externe
-n'est embarquée dans les SVG. Il tient sur deux lignes (« ASTRÉE MS » puis
-« CONSULTING ») ; l’en-tête de l’application utilise la forme courte « ASTRÉE MS ».
+n'est embarquée dans les SVG. Il tient sur une ligne ; l’en-tête de l’application utilise également « LEGAT ».
 
 Trois pistes ont été explorées (claires et sombres) ; les pistes B
 « l'étoile guide » et C « l'orbite » sont conservées dans `explorations/`
@@ -22,7 +21,7 @@ jusqu'à la release, puis supprimées (méthode de la charte).
 | --- | --- |
 | `astree-mark.svg` | Symbole seul, carré (viewBox 64×64), fond clair |
 | `astree-mark-dark.svg` | Symbole seul, fond sombre (étoiles et lignes blanches, Spica verte) |
-| `astree-logo.svg` | Symbole + logotype (viewBox 481×128), fond clair |
+| `astree-logo.svg` | Symbole + logotype (viewBox 300×128), fond clair |
 | `astree-logo-dark.svg` | Symbole + logotype, fond sombre (Spica en accent vert) |
 | `favicon.svg` | Version redessinée sur grille 16×16 (Spica et ses deux étoiles de base), lisible à 16 px ; variante `prefers-color-scheme: dark` intégrée (Spica verte, points blancs) — pas une réduction du grand symbole |
 | `../public/favicon.svg` | Copie identique servie par l'application |
@@ -64,7 +63,7 @@ déclinaisons — mesures (`npm run check:contrast`) : `#451DC7`/`#FFFFFF` 9,32:
   `prefers-color-scheme` quand le rendu le permet).
 - Application web : `public/favicon.svg` en favicon, composant `BrandMark`
   (`src/web/components/BrandMark.tsx`, SVG inline `currentColor`, géométrie
-  identique à `astree-mark.svg`) dans l'en-tête à côté du nom court « ASTRÉE MS ».
+  identique à `astree-mark.svg`) dans l'en-tête à côté du nom « LEGAT ».
   `BrandMark` est monochrome : l'accent vert de Spica n'existe que dans les
   fichiers SVG de la déclinaison sombre.
 - Couvertures PDF : déclinaison sombre sur fond `#360058` (SPEC §19.3).
@@ -74,16 +73,15 @@ déclinaisons — mesures (`npm run check:contrast`) : `#451DC7`/`#FFFFFF` 9,32:
 
 ## English version
 
-Retained sign: **track A — the Astraea constellation**. Five stars arranged in
+Retained sign: **track A — the Astraea constellation**, with the historical symbol unchanged. Five stars arranged in
 an arc on the 64×64 grid: **Spica** (α Virginis, the brightest star of Virgo)
 at the apex, two four-point sparkles mid-arc, two dots at the base, all joined
 by constellation lines. Astraea, goddess of justice, became the constellation
 Virgo: the arc stands for the celestial vault and the balance of justice, the
 lines for the links the tool draws between records, articles and obligations,
-and Spica for the guiding star of its didactics. The “ASTRÉE MS CONSULTING” wordmark is
-vectorized in Poppins Light (300), capitals, slightly open tracking (+0.06 em);
-no external font is embedded in the SVGs. It uses two lines (“ASTRÉE MS” then
-“CONSULTING”); the application header uses the short “ASTRÉE MS” form.
+and Spica for the guiding star of its didactics. The “LEGAT” wordmark is vectorized in Poppins Light (300), capitals,
+slightly open tracking (+0.06 em); no external font is embedded in the SVGs.
+It uses one line; the application header also uses “LEGAT”.
 
 Three tracks were explored (light and dark); tracks B “the guiding star” and
 C “the orbit” are kept in `explorations/` until release, then removed (charter
@@ -95,7 +93,7 @@ method).
 | --- | --- |
 | `astree-mark.svg` | Symbol alone, square (viewBox 64×64), light background |
 | `astree-mark-dark.svg` | Symbol alone, dark background (white stars and lines, green Spica) |
-| `astree-logo.svg` | Symbol + wordmark (viewBox 481×128), light background |
+| `astree-logo.svg` | Symbol + wordmark (viewBox 300×128), light background |
 | `astree-logo-dark.svg` | Symbol + wordmark, dark background (Spica in accent green) |
 | `favicon.svg` | Redrawn on a 16×16 grid (Spica and its two base stars), legible at 16 px; integrated `prefers-color-scheme: dark` variant (green Spica, white dots) — not a shrink of the large symbol |
 | `../public/favicon.svg` | Identical copy served by the app |
@@ -136,7 +134,7 @@ measured (`npm run check:contrast`): `#451DC7`/`#FFFFFF` 9.32:1,
   renderer allows it).
 - Web app: `public/favicon.svg` as favicon, `BrandMark` component
   (`src/web/components/BrandMark.tsx`, inline `currentColor` SVG, geometry
-  identical to `astree-mark.svg`) in the header next to the short “ASTRÉE MS” name.
+  identical to `astree-mark.svg`) in the header next to the “LEGAT” name.
   `BrandMark` is monochrome: Spica's green accent exists only in the dark
   SVG files.
 - PDF covers: dark variant on a `#360058` background (SPEC §19.3).

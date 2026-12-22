@@ -8,7 +8,7 @@
   "formUrl": "https://declarations.cnil.fr/notification/notification/initiale/notification.action",
   "offlineSource": "content/sources/cnil-notification-form.txt",
   "verificationStatus": "pending_human_review",
-  "note": "Correspondance champ par champ entre le dossier de notification ASTRÉE MS (CnilNotificationInputSchema) et le formulaire de la CNIL. À contre-vérifier à chaque release avec le formulaire en vigueur (SPEC § 9, § 22.2). ASTRÉE MS n’envoie rien : il prépare, la personne notifie. Ne constitue pas un conseil juridique.",
+  "note": "Correspondance champ par champ entre le dossier de notification LEGAT (CnilNotificationInputSchema) et le formulaire de la CNIL. À contre-vérifier à chaque release avec le formulaire en vigueur (SPEC § 9, § 22.2). LEGAT n’envoie rien : il prépare, la personne notifie. Ne constitue pas un conseil juridique.",
   "art33_3Core": [
     {
       "id": "nature-and-counts",
@@ -370,7 +370,7 @@
       "consultedAt": "2026-12-19",
       "version": "2026.12.19",
       "verificationStatus": "pending_human_review",
-      "verificationNote": "Champ de suivi interne ASTRÉE MS, sans correspondant dans le formulaire CNIL."
+      "verificationNote": "Champ de suivi interne LEGAT, sans correspondant dans le formulaire CNIL."
     },
     {
       "astreeField": "cnilNumber",
@@ -383,7 +383,7 @@
       "consultedAt": "2026-12-19",
       "version": "2026.12.19",
       "verificationStatus": "pending_human_review",
-      "verificationNote": "Champ de suivi interne ASTRÉE MS, sans correspondant dans le formulaire CNIL."
+      "verificationNote": "Champ de suivi interne LEGAT, sans correspondant dans le formulaire CNIL."
     },
     {
       "astreeField": "parentId",
@@ -396,7 +396,7 @@
       "consultedAt": "2026-12-19",
       "version": "2026.12.19",
       "verificationStatus": "pending_human_review",
-      "verificationNote": "Champ de suivi interne ASTRÉE MS, sans correspondant dans le formulaire CNIL."
+      "verificationNote": "Champ de suivi interne LEGAT, sans correspondant dans le formulaire CNIL."
     }
   ]
 }

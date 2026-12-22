@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * ASTRÉE MS design tokens (DESIGN.md / SPEC §23). These eight hues are the only
+ * LEGAT design tokens (DESIGN.md / SPEC §23). These eight hues are the only
  * colours of the interface; semantic shadcn variables below map onto them.
  */
 @theme {
@@ -19,7 +19,7 @@
   --radius-panel: 8px;
 }
 
-/* shadcn/ui semantic tokens, mapped on the ASTRÉE MS palette. */
+/* shadcn/ui semantic tokens, mapped on the LEGAT palette. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -127,6 +127,11 @@
     outline-offset: 2px;
     border-radius: 2px;
   }
+  /* Browsers size a fieldset or a grid cell to its content, which pushes phones sideways. */
+  fieldset,
+  .grid > * {
+    min-width: 0;
+  }
   input[type="checkbox"] {
     accent-color: var(--color-brand-primary);
   }
@@ -195,6 +200,7 @@
 
   /* Wide tables scroll in their own zone with a visible indication. */
   .table-scroll {
+    position: relative;
     overflow-x: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--color-border-brand) transparent;
@@ -204,6 +210,12 @@
     font-size: 0.75rem;
     color: var(--color-text-secondary);
     margin-top: 0.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .table-scroll-hint {
+      display: none;
+    }
   }
 
   .skip-link {
@@ -222,7 +234,7 @@
 
   .nav-pill {
     border-radius: 9999px;
-    padding: 0.375rem 0.875rem;
+    padding: 0.375rem 0.7rem;
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--color-text-secondary);

@@ -5,8 +5,8 @@ import type { BreachDto } from '../../shared/gdpr';
 import type { MutationDeps } from '../db/database';
 import { AppError } from '../http/errors';
 import { listParties } from '../modules/gdpr/parties';
-import { listRecords, type RecordDto, type RecordKind } from '../modules/gdpr/records';
-import { listBreaches, listBreachEvents } from '../modules/gdpr/breaches';
+import { listAllRecords, type RecordDto, type RecordKind } from '../modules/gdpr/records';
+import { listAllBreaches, listBreachEvents } from '../modules/gdpr/breaches';
 import { listNotifications } from '../modules/gdpr/notifications';
 import { listProcessorAlerts } from '../modules/gdpr/alerts';
 import { getObligations } from '../modules/gdpr/obligations';
@@ -14,7 +14,8 @@ import { getOrganisation } from '../core/organisations';
 import { retentionCandidates } from '../core/retention';
 import { contentVersion } from '../core/content';
 import { buildDocumentPdf } from './pdf-document';
-import type { ReportTemplate } from './templates';
+import { registerTable } from './register-table';
+import type { ReportContext, ReportTemplate } from './templates';
 
 export { buildDocumentPdf } from './pdf-document';
 export type { BuildDocumentPdfOptions } from './pdf-document';
@@ -45,28 +46,26 @@ export async function buildTemplatePdf(
   });
 }
 
-function allRecords(deps: MutationDeps, kind: RecordKind, orgId: string, lang: Lang): RecordDto[] {
-  const items: RecordDto[] = [];
-  let cursor: string | undefined;
-  do {
-    const page = listRecords(deps, kind, orgId, { cursor, limit: 100 }, lang);
-    items.push(...page.items);
-    cursor = page.nextCursor ?? undefined;
-    if (items.length > MAX_EXPORT_ROWS) throw new AppError(422, 'export_too_large', 'Export row limit exceeded');
-  } while (cursor);
+function withinExportLimit<T>(items: T[]): T[] {
+  if (items.length > MAX_EXPORT_ROWS) throw new AppError(422, 'export_too_large', 'Export row limit exceeded');
   return items;
 }
 
+/** Complete register: an export is never silently truncated to one page. */
+export function allRecords(deps: MutationDeps, kind: RecordKind, orgId: string, lang: Lang): RecordDto[] {
+  return withinExportLimit(listAllRecords(deps, kind, orgId, lang));
+}
+
 function allBreaches(deps: MutationDeps, orgId: string, lang: Lang): BreachDto[] {
-  const items: BreachDto[] = [];
-  let cursor: string | undefined;
-  do {
-    const page = listBreaches(deps, orgId, { cursor, limit: 100 }, lang);
-    items.push(...page.items);
-    cursor = page.nextCursor ?? undefined;
-    if (items.length > MAX_EXPORT_ROWS) throw new AppError(422, 'export_too_large', 'Export row limit exceeded');
-  } while (cursor);
-  return items;
+  return withinExportLimit(listAllBreaches(deps, orgId, lang));
+}
+
+/** Organisation identity and party names shown in register documents. */
+export function reportContext(deps: MutationDeps, orgId: string): ReportContext {
+  return {
+    organisation: getOrganisation(deps, orgId),
+    partyNames: new Map(allParties(deps, orgId).map((party) => [party.id, party.name])),
+  };
 }
 
 function allParties(deps: MutationDeps, orgId: string) {
@@ -104,67 +103,33 @@ export function organisationExport(deps: MutationDeps, orgId: string, lang: Lang
   return { ...payload, sha256 };
 }
 
-function csvCell(value: unknown): string {
-  const text = typeof value === 'string' ? value : JSON.stringify(value ?? '');
-  return `"${text.replace(/"/g, '""')}"`;
+/** A leading formula character would be executed by a spreadsheet application. */
+function spreadsheetText(value: string): string {
+  return /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+}
+
+function csvCell(value: string): string {
+  return `"${spreadsheetText(value).replace(/"/g, '""')}"`;
 }
 
 export function recordsCsv(deps: MutationDeps, orgId: string, kind: RecordKind, lang: Lang = 'fr'): string {
-  const records = allRecords(deps, kind, orgId, lang);
-  const headers = ['id', 'name', 'status', 'version', 'purposes', 'data_subjects', 'data_categories', 'retention', 'security_measures', 'review_date', 'updated_at'];
-  const lines = [headers.map(csvCell).join(',')];
-  for (const record of records) {
-    const data = record.data as Record<string, unknown>;
-    lines.push([
-      record.id,
-      data.name,
-      record.status,
-      record.version,
-      data.purposes ?? data.processingCategories,
-      data.dataSubjectCategories,
-      data.dataCategories,
-      data.retentions,
-      data.securityMeasures,
-      record.reviewDate,
-      record.updatedAt,
-    ].map(csvCell).join(','));
-  }
-  return `\uFEFF${lines.join('\r\n')}\r\n`;
+  const { headers, rows } = registerTable(kind, allRecords(deps, kind, orgId, lang), reportContext(deps, orgId), lang);
+  return `\uFEFF${[headers, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n')}\r\n`;
 }
 
 export async function recordsXlsx(deps: MutationDeps, orgId: string, kind: RecordKind, lang: Lang = 'fr'): Promise<Buffer> {
-  const records = await allRecords(deps, kind, orgId, lang);
+  const { headers, rows } = registerTable(kind, allRecords(deps, kind, orgId, lang), reportContext(deps, orgId), lang);
   const { Workbook } = await import('exceljs');
   const workbook = new Workbook();
-  const sheet = workbook.addWorksheet(kind === 'controller' ? 'Registre RT' : 'Registre ST');
-  sheet.columns = [
-    { header: 'ID', key: 'id', width: 38 },
-    { header: 'Nom / Name', key: 'name', width: 32 },
-    { header: 'Statut / Status', key: 'status', width: 16 },
-    { header: 'Version', key: 'version', width: 10 },
-    { header: 'Finalités / Purposes', key: 'purposes', width: 48 },
-    { header: 'Personnes / Data subjects', key: 'subjects', width: 38 },
-    { header: 'Données / Data', key: 'categories', width: 38 },
-    { header: 'Conservation / Retention', key: 'retention', width: 38 },
-    { header: 'Sécurité / Security', key: 'security', width: 48 },
-    { header: 'Revue / Review', key: 'review', width: 16 },
-  ];
-  for (const record of records) {
-    const data = record.data as Record<string, unknown>;
-    sheet.addRow({
-      id: record.id,
-      name: data.name,
-      status: record.status,
-      version: record.version,
-      purposes: JSON.stringify(data.purposes ?? data.processingCategories ?? []),
-      subjects: JSON.stringify(data.dataSubjectCategories ?? []),
-      categories: JSON.stringify(data.dataCategories ?? []),
-      retention: JSON.stringify(data.retentions ?? []),
-      security: JSON.stringify(data.securityMeasures ?? []),
-      review: record.reviewDate,
-    });
-  }
-  const buffer = await workbook.xlsx.writeBuffer();
-  return Buffer.from(buffer);
+  const sheet = workbook.addWorksheet(kind === 'controller' ? 'Registre RT' : 'Registre ST', {
+    views: [{ state: 'frozen', xSplit: 2, ySplit: 1 }],
+  });
+  sheet.addRow(headers);
+  for (const row of rows) sheet.addRow(row.map(spreadsheetText));
+  sheet.getRow(1).font = { bold: true };
+  sheet.columns.forEach((column, index) => {
+    column.width = index === 0 ? 38 : 32;
+    column.alignment = { vertical: 'top', wrapText: true };
+  });
+  return Buffer.from(await workbook.xlsx.writeBuffer());
 }
-

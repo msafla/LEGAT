@@ -1,4 +1,4 @@
-import { Scale, ShieldAlert } from 'lucide-react';
+import { Scale, ShieldAlert, Undo2 } from 'lucide-react';
 import { useState } from 'react';
 import { ObligationStatusBadge } from '@/components/badges';
 import { TextAreaField } from '@/components/fields';
@@ -14,13 +14,14 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { api, exportUrl } from '@/lib/api';
+import { formatDateTime } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { useApp } from '@/lib/store';
 import type { ObligationDto } from '@/lib/types';
 import { useAsync } from '@/lib/use-async';
 
 export function ObligationsPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { currentOrg } = useApp();
   const orgId = currentOrg?.id;
   const { data, error, loading, reload } = useAsync(
@@ -45,7 +46,24 @@ export function ObligationsPage() {
   if (loading) return <Loading />;
   if (error) return <ErrorState error={error} onRetry={reload} />;
 
-  const obligations = data ?? [];
+  // What needs an action first, then what applies, then the rest.
+  const rank = (item: ObligationDto) => (item.alerts.length > 0 && !item.overridden ? 0 : item.status === 'to_verify' ? 1 : item.status === 'applicable' ? 2 : 3);
+  const obligations = [...(data ?? [])].sort((a, b) => rank(a) - rank(b));
+
+  const withdrawOverride = async (obligation: ObligationDto) => {
+    if (!obligation.override) return;
+    setBusy(true);
+    setActionError(null);
+    try {
+      await api.clearObligationOverride(orgId, obligation.id, { revision: obligation.override.revision });
+      setNotice(t('obligations.overrideWithdrawn'));
+      reload();
+    } catch (cause) {
+      setActionError(asError(cause));
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const submitOverride = async () => {
     if (!overrideTarget) return;
@@ -74,7 +92,7 @@ export function ObligationsPage() {
         description={t('obligations.subtitle')}
         actions={
           <a
-            href={exportUrl(`/orgs/${orgId}/obligations/export`, { format: 'pdf' })}
+            href={exportUrl(`/orgs/${orgId}/obligations/export`, { format: 'pdf', language: lang })}
             className="inline-flex items-center rounded-full border border-border-brand bg-surface px-4 py-2 text-sm font-medium text-brand-primary hover:bg-surface-soft"
           >
             {t('obligations.export')}
@@ -82,6 +100,7 @@ export function ObligationsPage() {
         }
       />
       {notice && <Notice tone="success">{notice}</Notice>}
+      {actionError && !overrideTarget && <ErrorState error={actionError} />}
 
       {obligations.length === 0 ? (
         <EmptyState title={t('obligations.empty')} icon={<Scale className="size-8" />} />
@@ -91,7 +110,7 @@ export function ObligationsPage() {
             <article key={obligation.id} className="panel flex flex-col gap-3 p-5">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <h2 className="text-base font-medium">{obligation.label}</h2>
-                <ObligationStatusBadge status={obligation.status} />
+                <ObligationStatusBadge status={obligation.status} alerts={obligation.alerts.length} />
               </div>
               <p className="text-xs text-text-secondary">
                 {t('obligations.article')} {obligation.article}
@@ -118,6 +137,18 @@ export function ObligationsPage() {
                       </li>
                     ))}
                   </ul>
+                </div>
+              )}
+              {obligation.override && (
+                <div className="rounded-md border border-brand-primary/30 bg-surface-soft p-3 text-sm">
+                  <p>« {obligation.override.justification} »</p>
+                  <p className="mt-1 text-xs text-text-secondary">
+                    {obligation.override.author} · {formatDateTime(obligation.override.at, lang)}
+                  </p>
+                  <Button type="button" variant="ghost" size="sm" className="mt-2 rounded-full" disabled={busy} onClick={() => void withdrawOverride(obligation)}>
+                    <Undo2 className="size-4" aria-hidden="true" />
+                    {t('obligations.withdrawOverride')}
+                  </Button>
                 </div>
               )}
               {obligation.status !== 'not_applicable' && !obligation.overridden && (

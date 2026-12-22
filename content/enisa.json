@@ -4,7 +4,7 @@
   "source": "https://www.enisa.europa.eu/sites/default/files/publications/Data%20breach%20severity%20methodology_1.0.pdf",
   "consultedAt": "2026-12-19",
   "formula": "SE = DPC × EI + CB",
-  "note": "Méthode ENISA de 2013, antérieure au RGPD et conçue pour ePrivacy. Les scores sont une aide à la décision sans portée juridique. Les seuils de suggestion ASTRÉE MS sont un choix d’ASTRÉE MS, pas de l’ENISA.",
+  "note": "Méthode ENISA de 2013, antérieure au RGPD et conçue pour ePrivacy. Les scores sont une aide à la décision sans portée juridique. Les seuils de suggestion LEGAT sont un choix de LEGAT, pas de l’ENISA.",
   "dpcBase": { "simple": 1, "behavioral": 2, "financial": 3, "sensitive": 4 },
   "eiValues": { "negligible": 0.25, "limited": 0.5, "significant": 0.75, "maximum": 1 },
   "cbMaximum": 2,

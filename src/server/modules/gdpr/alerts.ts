@@ -3,9 +3,10 @@ import type {
   ProcessorAlertPackage,
   ProcessorRecordData,
 } from '../../../shared/gdpr';
-import { ProcessorAlertPackageSchema } from '../../../shared/gdpr';
+import { BreachCircumstanceSchema, BreachNatureSchema, ProcessorAlertPackageSchema } from '../../../shared/gdpr';
 import type { Lang } from '../../../shared/core';
-import { withOrgMutation, type MutationDeps } from '../../db/database';
+import { breachCodes, breachLabels } from '../../../shared/breach-labels';
+import { withOrgMutation, type MutationDeps, type MutationTx } from '../../db/database';
 import { newId } from '../../db/ids';
 import { AppError } from '../../http/errors';
 import { getOrganisation } from '../../core/organisations';
@@ -44,6 +45,12 @@ type AlertRow = {
   created_at: string;
   updated_at: string;
 };
+
+/** Client name for the chronology: an identifier means nothing to the person reading it. */
+function clientName(tx: MutationTx, clientId: string): string {
+  const row = tx.db.prepare('SELECT name FROM parties WHERE id = ? AND org_id = ?').get(clientId, tx.orgId) as { name: string } | undefined;
+  return row?.name ?? clientId;
+}
 
 function toDto(row: AlertRow): ProcessorAlertDto {
   return {
@@ -112,16 +119,17 @@ export function createProcessorAlert(
       | undefined;
     return row?.name;
   }).filter(Boolean);
+  const alertLanguage = input.language ?? party.language ?? org.exportLanguage ?? 'fr';
   const defaults: ProcessorAlertInput = {
     clientId: input.clientId,
-    language: input.language ?? party.language ?? org.exportLanguage ?? 'fr',
+    language: alertLanguage,
     processorIdentity: org.name,
     followUpContact: org.dpo?.contact || org.breachContact,
     processingAndContract: [...categories, ...contracts].join('\n'),
     awarenessAt: breach.data.awarenessAt,
     description: breach.data.description,
-    nature: (breach.data.nature ?? []).join(', '),
-    circumstances: (breach.data.circumstances ?? []).join(', '),
+    nature: breachLabels('nature', breach.data.nature, alertLanguage),
+    circumstances: breachLabels('circumstance', breach.data.circumstances, alertLanguage),
     dataCategories: categories.join('\n'),
     peopleCategories: '',
     peopleCount: clientCount?.people ?? safeGlobalCount.affectedPeopleCount,
@@ -159,7 +167,7 @@ export function createProcessorAlert(
       );
     const dto = toDto(getRow(deps, orgId, id));
     tx.audit({ entityType: 'processor_alert', entityId: id, action: 'create', after: dto });
-    addChronology(tx, breachId, 'automatic', 'processor_alert.prepared', `Paquet client ${input.clientId}, version ${versionRow.version}`);
+    addChronology(tx, breachId, 'automatic', 'processor_alert.prepared', `${clientName(tx, input.clientId)} · v${versionRow.version}`);
     tx.event('processor_alert.prepared', id, { breachId, clientId: input.clientId, version: versionRow.version });
     tx.markChanged();
     return dto;
@@ -209,7 +217,7 @@ export function recordProcessorAlertSent(
       .run(input.sentAt, input.sendMethod ?? null, input.acknowledgementAt ?? null, tx.nowUtc, id, orgId);
     const after = toDto(getRow(deps, orgId, id));
     tx.audit({ entityType: 'processor_alert', entityId: id, action: 'record_sent', before, after });
-    addChronology(tx, row.breach_id, 'automatic', 'processor_alert.sent', `Client ${row.client_id}`);
+    addChronology(tx, row.breach_id, 'automatic', 'processor_alert.sent', clientName(tx, row.client_id));
     tx.event('processor_alert.sent', id, { clientId: row.client_id, sentAt: input.sentAt });
     tx.markChanged();
     return after;
@@ -233,8 +241,8 @@ export function importProcessorAlert(
     sourceAlertId: pkg.id,
     detectionMode: 'processor_alert',
     description: content.description,
-    nature: [],
-    circumstances: [],
+    nature: breachCodes('nature', content.nature, BreachNatureSchema.options),
+    circumstances: breachCodes('circumstance', content.circumstances, BreachCircumstanceSchema.options),
     affectedPeopleCount: content.peopleCount,
     affectedRecordCount: content.recordCount,
     consequences: content.likelyConsequences,

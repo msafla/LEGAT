@@ -59,27 +59,44 @@ export type AccountPage = Page<AccountDto> & { total: number };
 export type RecordKind = 'controller' | 'processor';
 export type RecordDto = ControllerRecordDto | ProcessorRecordDto;
 
+/** Record reference carrying what a person needs to recognise and open it. */
+export type DashboardRecordRef = { id: string; kind: RecordKind; name: string | null };
+
+export type DashboardSection =
+  | 'breaches'
+  | 'controllerRecords'
+  | 'processorRecords'
+  | 'obligations'
+  | 'proposals'
+  | 'keys'
+  | 'retention';
+
 /** Mirrors src/server/core/dashboard.ts getDashboard() result. */
 export type DashboardOrgRow = {
   orgId: string;
   organisationName: string;
+  /** Sections the current identity may not read: hidden, not shown as zero. */
+  hiddenSections: DashboardSection[];
   openBreaches: Array<{
     id: string;
+    description: string | null;
     awarenessAt: string | null;
     controllerDeadline: string | null;
+    cnilNotifiedAt: string | null;
     processorDeadlines: BreachDto['processorDeadlines'];
     severity: string | null;
     score: number | null;
   }>;
-  obligationAlerts: Array<{ obligation: string; alert: string }>;
-  recordsToReview: string[];
-  aiValidatedUnreviewed: string[];
+  obligationAlerts: Array<{ obligation: string; label: string; article: string; alert: string }>;
+  recordsToReview: DashboardRecordRef[];
+  aiValidatedUnreviewed: DashboardRecordRef[];
   dpiaRequiredUnreferenced: string[];
   pendingProposals: number;
   expiringKeys: Array<{ id: string; label: string; expiresAt: string }>;
   retentionCandidates: RetentionCandidate[];
-  completeness: Array<{ id: string; missing: number; score: number }>;
-  registerCompleteness: number;
+  completeness: Array<DashboardRecordRef & { missing: number; score: number }>;
+  /** null when the register is empty. */
+  registerCompleteness: number | null;
 };
 
 export type DashboardDto = {
@@ -176,6 +193,7 @@ export type RetentionCandidate = {
   entityId: string;
   closedAt: string;
   eraseAfter: string;
+  label?: string;
 };
 
 /**
@@ -237,4 +255,23 @@ export type BackupDto = {
   sha256: string;
   sizeBytes: number;
   schemaVersion: number;
+};
+
+/** Mirrors ImportPreview in src/server/imports/cnil.ts. */
+export type RegisterImportIssue = { row: number; field?: string; message: string };
+export type RegisterImportPreview = {
+  status: 'preview';
+  rows: Array<{ row: number; data: { name?: string }; errors: RegisterImportIssue[] }>;
+  errors: RegisterImportIssue[];
+  ignoredColumns: string[];
+};
+export type RegisterImportResult = { created: RecordDto[]; errors: RegisterImportIssue[] };
+
+/** Mirrors previewOrganisationImport() in src/server/imports/organisation.ts. */
+export type OrganisationImportReport = {
+  status: 'preview' | 'draft' | 'rejected';
+  source?: { organisationName: string; exportedAt: string };
+  counts: Record<string, number>;
+  issues: Array<{ section: string; field?: string; severity: 'info' | 'warning' | 'error'; code: string; message: string }>;
+  ok?: boolean;
 };

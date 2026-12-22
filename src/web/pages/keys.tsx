@@ -1,6 +1,8 @@
 import { Check, Copy, KeyRound, Plus, ShieldCheck, ShieldX } from 'lucide-react';
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { GenericStatusBadge } from '@/components/badges';
+import { ProposalChanges } from '@/components/proposal-changes';
 import { CheckboxField, DateTimeField, TextField } from '@/components/fields';
 import { EmptyState, ErrorState, Loading, Notice, PageHeader } from '@/components/states';
 import { asError } from '@/components/states';
@@ -17,6 +19,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { api, getServerNow } from '@/lib/api';
 import { formatDateTime } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
+import type { MessageKey } from '@/lib/i18n';
 import { useApp } from '@/lib/store';
 import type { ApiKeyCreated, ApiKeyDto, ApiScope, ProposalDto } from '@/lib/types';
 import { ApiScopeSchema, type ApiKeyCreate } from '../../shared/gdpr';
@@ -379,7 +382,7 @@ function KeysPanel() {
                   {t('keys.scopes')} : {key.scopes.length} · {t('keys.orgs')} : {key.orgIds.length}
                 </p>
                 <p className={cn('text-xs', expiringSoon ? 'font-medium text-amber-800' : 'text-text-secondary')}>
-                  {t('keys.expiresAt')} : {formatDateTime(key.expiresAt, lang)}
+                  {t('keys.expiry')} {formatDateTime(key.expiresAt, lang)}
                   {expiringSoon && ` ⚠ ${t('keys.expiringSoon')}`}
                 </p>
                 <p className="text-xs text-text-secondary">
@@ -425,8 +428,8 @@ function KeysPanel() {
 
 function ProposalsPanel() {
   const { t, lang } = useI18n();
-  const { currentOrg, instance } = useApp();
-  const orgId = instance?.mode === 'multiple' ? currentOrg?.id : currentOrg?.id;
+  const { currentOrg } = useApp();
+  const orgId = currentOrg?.id;
   const { data, error, loading, reload } = useAsync(() => api.listProposals(orgId), [orgId]);
   const [busy, setBusy] = useState<string | null>(null);
   const [actionError, setActionError] = useState<Error | null>(null);
@@ -436,6 +439,16 @@ function ProposalsPanel() {
   if (error) return <ErrorState error={error} onRetry={reload} />;
 
   const proposals = data ?? [];
+
+  const proposalTitle = (proposal: ProposalDto) => {
+    const key = `operation.${proposal.operation}`;
+    const text = t(key as MessageKey);
+    return !text || text === key ? proposal.summary : text;
+  };
+  const proposalTarget = (proposal: ProposalDto) => {
+    const target = (proposal.diff as { target?: unknown } | null)?.target;
+    return typeof target === 'string' ? target : null;
+  };
 
   const decide = async (proposal: ProposalDto, decision: 'approve' | 'reject') => {
     setBusy(proposal.id);
@@ -464,12 +477,16 @@ function ProposalsPanel() {
           {proposals.map((proposal) => (
             <article key={proposal.id} className="panel flex flex-col gap-3 p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-medium">{proposal.summary}</h3>
+                <h3 className="font-medium">
+                  {proposalTitle(proposal)}
+                  {proposalTarget(proposal) && <span className="block text-sm font-normal text-text-secondary">{proposalTarget(proposal)}</span>}
+                </h3>
                 <GenericStatusBadge status={proposal.state} />
               </div>
               <p className="text-xs text-text-secondary">
-                <code>{proposal.scope}</code> · {proposal.operation} · {t('proposals.baseRevision')} {proposal.baseRevision} · {t('proposals.location')} : {t(`proposals.location.${proposal.location}`)} · {t('proposals.expiresAt')} {formatDateTime(proposal.expiresAt, lang)}
+                {t('proposals.expiresAt')} {formatDateTime(proposal.expiresAt, lang)}
               </p>
+              <ProposalChanges diff={proposal.diff} />
               {proposal.warnings.length > 0 && (
                 <ul className="flex flex-col gap-1">
                   {proposal.warnings.map((warning) => (
@@ -480,7 +497,10 @@ function ProposalsPanel() {
                 </ul>
               )}
               <details>
-                <summary className="cursor-pointer text-sm font-medium">{t('proposals.diff')}</summary>
+                <summary className="cursor-pointer text-xs text-brand-primary">{t('proposals.technical')}</summary>
+                <p className="mt-2 text-xs text-text-secondary">
+                  <code>{proposal.scope}</code> · <code>{proposal.operation}</code> · {t('proposals.baseRevision')} {proposal.baseRevision} · {t('proposals.location')} : {t(`proposals.location.${proposal.location}`)}
+                </p>
                 <pre className="mt-2 max-h-64 overflow-auto rounded-md bg-surface-soft p-3 text-xs">
                   {JSON.stringify(proposal.diff, null, 2)}
                 </pre>
@@ -507,11 +527,13 @@ function ProposalsPanel() {
 
 export function KeysPage() {
   const { t } = useI18n();
+  const [params, setParams] = useSearchParams();
+  const tab = params.get('tab') === 'proposals' ? 'proposals' : 'keys';
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title={t('keys.title')} description={t('keys.subtitle')} />
-      <Tabs defaultValue="keys">
-        <TabsList className="rounded-full">
+      <Tabs value={tab} onValueChange={(value) => setParams(value === 'keys' ? {} : { tab: value }, { replace: true })}>
+        <TabsList className="h-auto flex-wrap justify-start rounded-full">
           <TabsTrigger value="keys" className="rounded-full">
             {t('keys.title')}
           </TabsTrigger>

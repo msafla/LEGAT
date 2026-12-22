@@ -9,25 +9,26 @@ import { Countdown } from '@/components/countdown';
 import {
   CheckboxField,
   DateTimeField,
-  JsonField,
   NumberField,
   SelectField,
   StringListField,
   TextAreaField,
   TextField,
 } from '@/components/fields';
-import { GuidancePanel } from '@/components/guidance';
+import { GuidancePanel, HelpField } from '@/components/guidance';
+import { ClientCountsEditor } from '@/components/record-editors';
 import { ErrorState, Loading, Notice } from '@/components/states';
-import { asError } from '@/components/states';
+import { asError, useDocumentTitle } from '@/components/states';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { api, exportUrl, RevisionConflictError } from '@/lib/api';
+import { api, exportUrl, listAll, RevisionConflictError } from '@/lib/api';
 import { formatDateTime, shortId } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { useApp } from '@/lib/store';
 import type { RecordDto } from '@/lib/types';
+import { chronologyLabel } from '../../shared/breach-labels';
 import type { BreachData } from '../../shared/gdpr';
-import { useAsync } from '@/lib/use-async';
+import { useAsync, useLeaveWarning } from '@/lib/use-async';
 import { cn } from '@/lib/utils';
 
 const text = (value: string | undefined): string | undefined => {
@@ -49,9 +50,9 @@ const CIRCUMSTANCES = [
 const DPC_CATEGORIES = ['simple', 'behavioral', 'financial', 'sensitive'] as const;
 const EI_LEVELS = ['negligible', 'limited', 'significant', 'maximum'] as const;
 const CB_VALUES = [
-  { value: '0', label: '0' },
-  { value: '0.25', label: '+0,25' },
-  { value: '0.5', label: '+0,5' },
+  { value: '0', key: 'enisa.cb.none' },
+  { value: '0.25', key: 'enisa.cb.low' },
+  { value: '0.5', key: 'enisa.cb.high' },
 ] as const;
 const EXCEPTIONS = ['unintelligible', 'risk_removed', 'disproportionate_effort'] as const;
 
@@ -137,6 +138,25 @@ function CheckboxGroup({
   );
 }
 
+function breachPayload(data: BreachData): BreachData {
+  return {
+      ...data,
+      description: text(data.description),
+      detectionMode: text(data.detectionMode),
+      detectedBy: text(data.detectedBy),
+      notificationJustification: text(data.notificationJustification),
+      communicationJustification: text(data.communicationJustification),
+      consequences: text(data.consequences),
+      measuresTaken: text(data.measuresTaken),
+      measuresPlanned: text(data.measuresPlanned),
+      controllerRecordIds: arr(data.controllerRecordIds),
+      processorRecordIds: arr(data.processorRecordIds),
+      nature: arr(data.nature),
+      circumstances: arr(data.circumstances),
+      otherMemberStates: arr(data.otherMemberStates),
+    };
+}
+
 export function BreachEditPage() {
   const { id } = useParams();
   const { t, lang } = useI18n();
@@ -148,11 +168,15 @@ export function BreachEditPage() {
     [orgId, id],
   );
   const controllerRecordsQuery = useAsync(
-    () => (orgId ? api.listRecords(orgId, 'controller', { limit: 100 }) : Promise.resolve(null)),
+    () => (orgId ? listAll((query) => api.listRecords(orgId, 'controller', query)) : Promise.resolve(null)),
     [orgId],
   );
   const processorRecordsQuery = useAsync(
-    () => (orgId ? api.listRecords(orgId, 'processor', { limit: 100 }) : Promise.resolve(null)),
+    () => (orgId ? listAll((query) => api.listRecords(orgId, 'processor', query)) : Promise.resolve(null)),
+    [orgId],
+  );
+  const partiesQuery = useAsync(
+    () => (orgId ? listAll((query) => api.listParties(orgId, query)) : Promise.resolve(null)),
     [orgId],
   );
   const breach = breachQuery.data;
@@ -169,9 +193,13 @@ export function BreachEditPage() {
   const [eventDetails, setEventDetails] = useState<string | undefined>(undefined);
   const [closeReason, setCloseReason] = useState('');
 
+  // Keyed on the revision: a background refresh keeps the edits not saved yet.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: see above
   useEffect(() => {
     if (breach) setForm(breach.data);
-  }, [breach]);
+  }, [breach?.id, breach?.revision]);
+  useDocumentTitle(breach?.data.description ?? t('nav.breaches'));
+  useLeaveWarning(Boolean(breach && form && form !== breach.data));
 
   if (!orgId || !id) return <ErrorState error={new Error(t('org.none'))} />;
   if (breachQuery.loading) return <Loading />;
@@ -191,44 +219,30 @@ export function BreachEditPage() {
       breachQuery.reload();
     } catch (cause) {
       setActionError(asError(cause));
+      // The edits may be saved although the action was refused: read the breach again.
+      if (action !== 'save' && !(cause instanceof RevisionConflictError)) breachQuery.reload();
     } finally {
       setBusy(null);
     }
   };
 
-  const save = () =>
-    run(
-      'save',
-      () =>
-        api.updateBreach(
-          orgId,
-          breach.id,
-          {
-            ...form,
-            description: text(form.description),
-            detectionMode: text(form.detectionMode),
-            detectedBy: text(form.detectedBy),
-            notificationJustification: text(form.notificationJustification),
-            communicationJustification: text(form.communicationJustification),
-            consequences: text(form.consequences),
-            measuresTaken: text(form.measuresTaken),
-            measuresPlanned: text(form.measuresPlanned),
-            controllerRecordIds: arr(form.controllerRecordIds),
-            processorRecordIds: arr(form.processorRecordIds),
-            nature: arr(form.nature),
-            circumstances: arr(form.circumstances),
-            otherMemberStates: arr(form.otherMemberStates),
-          },
-          { revision: breach.revision },
-        ),
-      'breach.saved',
-    );
+  const dirty = JSON.stringify(breachPayload(form)) !== JSON.stringify(breachPayload(breach.data));
+
+  /** Saves the pending edits, if any, and returns the revision to act on. */
+  const saveEdits = async (): Promise<number> => {
+    if (!dirty) return breach.revision;
+    const saved = await api.updateBreach(orgId, breach.id, breachPayload(form), { revision: breach.revision });
+    return saved.revision;
+  };
+
+  const save = () => run('save', saveEdits, 'breach.saved');
 
   const addEvent = () =>
     run(
       'event',
       async () => {
-        await api.addBreachEvent(orgId, breach.id, { label: eventLabel.trim(), details: text(eventDetails) }, { revision: breach.revision });
+        const revision = await saveEdits();
+        await api.addBreachEvent(orgId, breach.id, { label: eventLabel.trim(), details: text(eventDetails) }, { revision });
         setEventLabel('');
         setEventDetails(undefined);
       },
@@ -238,10 +252,12 @@ export function BreachEditPage() {
   const closeOrReopen = (mode: 'close' | 'reopen') =>
     run(
       mode,
-      () =>
-        mode === 'close'
-          ? api.closeBreach(orgId, breach.id, { reason: closeReason.trim() }, { revision: breach.revision })
-          : api.reopenBreach(orgId, breach.id, { reason: closeReason.trim() }, { revision: breach.revision }),
+      async () => {
+        const revision = mode === 'close' ? await saveEdits() : breach.revision;
+        const body = { reason: closeReason.trim() };
+        await (mode === 'close' ? api.closeBreach : api.reopenBreach)(orgId, breach.id, body, { revision });
+        setCloseReason('');
+      },
       mode === 'close' ? 'breach.closed' : 'breach.reopened',
     );
 
@@ -257,7 +273,7 @@ export function BreachEditPage() {
           {t('breach.back')}
         </Link>
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          <h1 className="page-title max-w-3xl">{title}</h1>
+          <h1 className="max-w-3xl text-3xl leading-tight font-light">{title}</h1>
           <BreachStatusBadge status={breach.data.status ?? 'open'} />
           <SeverityBadge level={evaluation?.level} />
         </div>
@@ -279,7 +295,7 @@ export function BreachEditPage() {
           {t('breach.deadlines.title')}
         </span>
         {!isClosed && breach.controllerDeadline && (
-          <Countdown deadline={breach.controllerDeadline} label={t('breach.deadlines.controller')} className="border-white/30 bg-white/10 text-white" />
+          <Countdown deadline={breach.controllerDeadline} doneAt={breach.cnilNotifiedAt} label={t('breach.deadlines.controller')} className="border-white/30 bg-white/10 text-white" />
         )}
         {!isClosed &&
           breach.processorDeadlines.map((deadline) =>
@@ -287,11 +303,13 @@ export function BreachEditPage() {
               <Countdown
                 key={deadline.clientId}
                 deadline={deadline.deadline}
-                label={`${t('breach.deadlines.processor')} · ${shortId(deadline.clientId, 6)} (${deadline.hours ?? '?'}h)`}
+                doneAt={deadline.alertedAt}
+                label={`${t('breach.deadlines.processor')} · ${deadline.clientName ?? shortId(deadline.clientId, 6)} (${deadline.hours ?? '?'} h)`}
                 className="border-white/30 bg-white/10 text-white"
               />
             ) : (
               <span key={deadline.clientId} className="rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs text-white">
+                {deadline.clientName ? `${deadline.clientName} · ` : ''}
                 {t('breach.deadlines.bestEfforts')}
               </span>
             ),
@@ -311,7 +329,8 @@ export function BreachEditPage() {
         <PrepareForAiButton orgId={orgId} targetType="breach" targetId={breach.id} currentData={form} />
       </fieldset>
 
-      {notice && <Notice tone="success">{notice}</Notice>}
+      {dirty && !isClosed && <Notice tone="warning">{t('common.unsaved')}</Notice>}
+      {notice && !dirty && <Notice tone="success">{notice}</Notice>}
       {actionError && <ErrorState error={actionError} onRetry={conflict ? breachQuery.reload : undefined} />}
       {conflict && <Notice tone="warning">{t('record.conflict')}</Notice>}
 
@@ -328,32 +347,40 @@ export function BreachEditPage() {
         {/* ------------------------------------------------ Qualification */}
         <TabsContent value="qualification" className="mt-4">
           <div className="panel grid gap-4 p-5 sm:grid-cols-2">
-            <DateTimeField id="br-awareness" label={t('breach.field.awarenessAt')} value={form.awarenessAt} onChange={(v) => set('awarenessAt', v)} />
+            <HelpField field="awarenessAt">
+              <DateTimeField id="br-awareness" label={t('breach.field.awarenessAt')} value={form.awarenessAt} onChange={(v) => set('awarenessAt', v)} />
+            </HelpField>
             <TextField id="br-detection" label={t('breach.field.detectionMode')} value={form.detectionMode} onChange={(v) => set('detectionMode', v)} />
             <TextField id="br-detectedby" label={t('breach.field.detectedBy')} value={form.detectedBy} onChange={(v) => set('detectedBy', v)} />
             <DateTimeField id="br-started" label={t('breach.field.startedAt')} value={form.startedAt} onChange={(v) => set('startedAt', v)} />
             <DateTimeField id="br-ended" label={t('breach.field.endedAt')} value={form.endedAt} onChange={(v) => set('endedAt', v)} />
             <CheckboxField id="br-ongoing" label={t('breach.field.ongoing')} checked={form.ongoing} onChange={(v) => set('ongoing', v)} />
             <div className="sm:col-span-2">
-              <TextAreaField id="br-description" label={t('breach.field.description')} value={form.description} onChange={(v) => set('description', v)} rows={3} />
+              <HelpField field="description">
+                <TextAreaField id="br-description" label={t('breach.field.description')} value={form.description} onChange={(v) => set('description', v)} rows={3} />
+              </HelpField>
             </div>
             <div className="sm:col-span-2">
-              <CheckboxGroup
+              <HelpField field="nature">
+                <CheckboxGroup
                 legend={t('breach.field.nature')}
                 options={NATURES}
                 selected={form.nature}
                 onChange={(v) => set('nature', v as BreachData['nature'])}
                 labelPrefix="breach.nature"
               />
+              </HelpField>
             </div>
             <div className="sm:col-span-2">
-              <CheckboxGroup
+              <HelpField field="circumstances">
+                <CheckboxGroup
                 legend={t('breach.field.circumstances')}
                 options={CIRCUMSTANCES}
                 selected={form.circumstances}
                 onChange={(v) => set('circumstances', v as BreachData['circumstances'])}
                 labelPrefix="breach.circumstance"
               />
+              </HelpField>
             </div>
             <SelectField
               id="br-origin"
@@ -372,7 +399,7 @@ export function BreachEditPage() {
             <div className="sm:col-span-2">
               <RecordMultiSelect
                 label={t('breach.field.controllerRecords')}
-                records={controllerRecordsQuery.data?.items ?? []}
+                records={controllerRecordsQuery.data ?? []}
                 selected={form.controllerRecordIds}
                 onChange={(v) => set('controllerRecordIds', v)}
               />
@@ -380,7 +407,7 @@ export function BreachEditPage() {
             <div className="sm:col-span-2">
               <RecordMultiSelect
                 label={t('breach.field.processorRecords')}
-                records={processorRecordsQuery.data?.items ?? []}
+                records={processorRecordsQuery.data ?? []}
                 selected={form.processorRecordIds}
                 onChange={(v) => set('processorRecordIds', v)}
               />
@@ -388,13 +415,10 @@ export function BreachEditPage() {
             <NumberField id="br-people" label={t('breach.field.affectedPeopleCount')} value={form.affectedPeopleCount} onChange={(v) => set('affectedPeopleCount', v)} min={0} />
             <NumberField id="br-records" label={t('breach.field.affectedRecordCount')} value={form.affectedRecordCount} onChange={(v) => set('affectedRecordCount', v)} min={0} />
             <div className="sm:col-span-2">
-              <JsonField
-                id="br-client-counts"
-                label={t('breach.field.clientCounts')}
-                value={form.clientCounts ?? []}
-                onChange={(v) => set('clientCounts', v as BreachData['clientCounts'])}
-                hint={t('breach.field.clientCountsHint')}
-                rows={3}
+              <ClientCountsEditor
+                value={form.clientCounts}
+                clients={(partiesQuery.data ?? []).filter((party) => party.types.includes('client'))}
+                onChange={(v) => set('clientCounts', v)}
               />
             </div>
             <div className="sm:col-span-2">
@@ -420,42 +444,46 @@ export function BreachEditPage() {
                 <h2 className="text-lg font-medium">{t('enisa.title')}</h2>
                 <p className="mt-1 text-sm text-text-secondary">{t('enisa.subtitle')}</p>
               </div>
-              <CheckboxGroup
+              <HelpField field="dpcCategory">
+                <CheckboxGroup
                 legend={t('enisa.dpc')}
                 options={DPC_CATEGORIES}
                 selected={form.dpcCategories ?? (form.dpcCategory ? [form.dpcCategory] : undefined)}
                 onChange={(v) => set('dpcCategories', v as BreachData['dpcCategories'])}
                 labelPrefix="enisa.dpcCategory"
               />
+              </HelpField>
               <div className="grid gap-4 sm:grid-cols-2">
                 <NumberField id="br-dpc-score" label={t('enisa.dpcScore')} value={form.dpcScore} onChange={(v) => set('dpcScore', v)} min={1} max={4} />
-                <SelectField
+                <HelpField field="eiLevel">
+                  <SelectField
                   id="br-ei"
                   label={t('enisa.ei')}
                   value={form.eiLevel}
                   onChange={(v) => set('eiLevel', v as BreachData['eiLevel'])}
                   options={EI_LEVELS.map((value) => ({ value, label: t(`enisa.eiLevel.${value}`) }))}
                 />
+                </HelpField>
                 <SelectField
                   id="br-cb-conf"
                   label={t('enisa.cb.confidentiality')}
                   value={form.cbConfidentiality !== undefined ? String(form.cbConfidentiality) : undefined}
                   onChange={(v) => set('cbConfidentiality', v === undefined ? undefined : (Number(v) as 0 | 0.25 | 0.5))}
-                  options={[...CB_VALUES].map((option) => ({ value: option.value, label: `${option.label} — ${t('enisa.cb.confidentiality')}` }))}
+                  options={CB_VALUES.map((option) => ({ value: option.value, label: t(option.key) }))}
                 />
                 <SelectField
                   id="br-cb-int"
                   label={t('enisa.cb.integrity')}
                   value={form.cbIntegrity !== undefined ? String(form.cbIntegrity) : undefined}
                   onChange={(v) => set('cbIntegrity', v === undefined ? undefined : (Number(v) as 0 | 0.25 | 0.5))}
-                  options={[...CB_VALUES].map((option) => ({ value: option.value, label: option.label }))}
+                  options={CB_VALUES.map((option) => ({ value: option.value, label: t(option.key) }))}
                 />
                 <SelectField
                   id="br-cb-avail"
                   label={t('enisa.cb.availability')}
                   value={form.cbAvailability !== undefined ? String(form.cbAvailability) : undefined}
                   onChange={(v) => set('cbAvailability', v === undefined ? undefined : (Number(v) as 0 | 0.25 | 0.5))}
-                  options={[...CB_VALUES].map((option) => ({ value: option.value, label: option.label }))}
+                  options={CB_VALUES.map((option) => ({ value: option.value, label: t(option.key) }))}
                 />
               </div>
               <TextAreaField
@@ -534,7 +562,9 @@ export function BreachEditPage() {
               <h2 className="text-lg font-medium">{t('decisions.title')}</h2>
               <p className="mt-1 text-sm text-text-secondary">{t('decisions.subtitle')}</p>
             </div>
-            <CheckboxField id="br-notify" label={t('decisions.notifyCnil')} checked={form.notifyCnil} onChange={(v) => set('notifyCnil', v)} />
+            <HelpField field="notifyCnil">
+              <CheckboxField id="br-notify" label={t('decisions.notifyCnil')} checked={form.notifyCnil} onChange={(v) => set('notifyCnil', v)} />
+            </HelpField>
             <TextAreaField
               id="br-notif-justification"
               label={t('decisions.notificationJustification')}
@@ -549,7 +579,9 @@ export function BreachEditPage() {
               onChange={(v) => set('lateNotificationReason', v)}
               rows={2}
             />
-            <CheckboxField id="br-communicate" label={t('decisions.communicateToPeople')} checked={form.communicateToPeople} onChange={(v) => set('communicateToPeople', v)} />
+            <HelpField field="communicateToPeople">
+              <CheckboxField id="br-communicate" label={t('decisions.communicateToPeople')} checked={form.communicateToPeople} onChange={(v) => set('communicateToPeople', v)} />
+            </HelpField>
             <TextAreaField
               id="br-comm-justification"
               label={t('decisions.communicationJustification')}
@@ -564,8 +596,12 @@ export function BreachEditPage() {
               onChange={(v) => set('communicationExceptions', v as BreachData['communicationExceptions'])}
               labelPrefix="decisions.exception"
             />
-            <TextAreaField id="br-consequences" label={t('decisions.consequences')} value={form.consequences} onChange={(v) => set('consequences', v)} rows={3} />
-            <TextAreaField id="br-measures-taken" label={t('decisions.measuresTaken')} value={form.measuresTaken} onChange={(v) => set('measuresTaken', v)} rows={3} />
+            <HelpField field="consequences">
+              <TextAreaField id="br-consequences" label={t('decisions.consequences')} value={form.consequences} onChange={(v) => set('consequences', v)} rows={3} />
+            </HelpField>
+            <HelpField field="measuresTaken">
+              <TextAreaField id="br-measures-taken" label={t('decisions.measuresTaken')} value={form.measuresTaken} onChange={(v) => set('measuresTaken', v)} rows={3} />
+            </HelpField>
             <TextAreaField id="br-measures-planned" label={t('decisions.measuresPlanned')} value={form.measuresPlanned} onChange={(v) => set('measuresPlanned', v)} rows={3} />
           </div>
         </TabsContent>
@@ -587,8 +623,7 @@ export function BreachEditPage() {
                     <li key={event.id} className="rounded-md border border-border-brand p-3 text-sm">
                       <p className="flex flex-wrap items-center gap-2">
                         <span className="tabular text-xs text-text-secondary">{formatDateTime(event.at, lang)}</span>
-                        <span className="rounded-full bg-surface-soft px-2 py-0.5 text-xs">{event.kind}</span>
-                        <span className="font-medium">{event.label}</span>
+                                                <span className="font-medium">{chronologyLabel(event.label, lang)}</span>
                       </p>
                       {event.details && <p className="mt-1 text-xs text-text-secondary">{event.details}</p>}
                     </li>

@@ -58,7 +58,7 @@ function startBackend(): Promise<{ server: Server; url: string }> {
         }
         if (body.operation === 'controllerRecords.create') {
           // Emulates the backend rule: without elicitation support the proposal
-          // is located in ASTRÉE MS (SPEC 18.4 fallback).
+          // is located in LEGAT (SPEC 18.4 fallback).
           send(200, {
             kind: 'proposal',
             proposal: {
@@ -132,6 +132,7 @@ function toolText(result: { content: unknown }): string {
 
 describe('MCP stdio wiring (real server process, fictive loopback backend)', () => {
   it('lists the code-mode tools and the guided prompts', async () => {
+    expect(mcp().getServerVersion()).toMatchObject({ name: 'legat', version: '0.1.0' });
     const tools = await mcp().listTools();
     const names = tools.tools.map((tool) => tool.name);
     expect(names).toContain('search_api');
@@ -181,7 +182,7 @@ describe('MCP stdio wiring (real server process, fictive loopback backend)', () 
     for (const header of seen.auth) expect(header).toBe(`Bearer ${API_KEY}`);
   });
 
-  it('falls back to an ASTRÉE MS-located proposal when the client has no elicitation capability', async () => {
+  it('falls back to a LEGAT-located proposal when the client has no elicitation capability', async () => {
     const result = await mcp().callTool({
       name: 'execute',
       arguments: { code: `const r = await astree.controllerRecords_create({ orgId: 'org_fictive', data: { name: 'Fictive' } }); return r;` },

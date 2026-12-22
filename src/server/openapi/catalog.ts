@@ -4,9 +4,12 @@ import {
   AccountUpdateSchema,
   ApiKeyCreateSchema,
   BreachDataSchema,
+  BreachPatchSchema,
   BreachEventInputSchema,
   CnilNotificationInputSchema,
+  CnilNotificationPatchSchema,
   ControllerRecordDataSchema,
+  ControllerRecordPatchSchema,
   DpiaScreeningInputSchema,
   ObligationOverrideInputSchema,
   OrganisationCreateSchema,
@@ -16,6 +19,7 @@ import {
   ProcessorAlertInputSchema,
   ProcessorAlertPackageSchema,
   ProcessorRecordDataSchema,
+  ProcessorRecordPatchSchema,
 } from '../../shared/gdpr';
 import { InstanceSettingsInputSchema } from '../../shared/schemas';
 
@@ -73,6 +77,7 @@ const operations: OperationDefinition[] = [
   operation('parties.update', 'patch', '/api/v1/orgs/{orgId}/parties/{id}', 'Update a party', 'parties:write', PartyUpdateSchema),
   operation('obligations.list', 'get', '/api/v1/orgs/{orgId}/obligations', 'Calculate obligations', 'obligations:read'),
   operation('obligations.override', 'post', '/api/v1/orgs/{orgId}/obligations/{id}/override', 'Override an obligation with justification', 'obligations:override', ObligationOverrideInputSchema),
+  operation('obligations.clearOverride', 'delete', '/api/v1/orgs/{orgId}/obligations/{id}/override', 'Withdraw an obligation override', 'obligations:override'),
   operation('dashboard.get', 'get', '/api/v1/dashboard', 'Read the dashboard', 'organisations:read'),
   operation('search.get', 'get', '/api/v1/search', 'Search organisation data', 'organisations:read'),
   operation('definitions.list', 'get', '/api/v1/definitions', 'List definitions', 'definitions:read'),
@@ -100,9 +105,9 @@ const operations: OperationDefinition[] = [
   operation('ai.paste', 'post', '/api/v1/orgs/{orgId}/ai/paste', 'Paste a strict AI JSON response as a draft', 'imports:write', AiPasteInputSchema),
 ];
 
-for (const [kind, prefix, schema] of [
-  ['controller', 'controller-records', ControllerRecordDataSchema],
-  ['processor', 'processor-records', ProcessorRecordDataSchema],
+for (const [kind, prefix, schema, patchSchema] of [
+  ['controller', 'controller-records', ControllerRecordDataSchema, ControllerRecordPatchSchema],
+  ['processor', 'processor-records', ProcessorRecordDataSchema, ProcessorRecordPatchSchema],
 ] as const) {
   const scope = kind === 'controller' ? 'controller_records' : 'processor_records';
   const base = `/api/v1/orgs/{orgId}/${prefix}`;
@@ -110,7 +115,7 @@ for (const [kind, prefix, schema] of [
     operation(`${kind}Records.list`, 'get', base, `List ${kind} records`, `${scope}:read`),
     operation(`${kind}Records.create`, 'post', base, `Create a ${kind} record`, `${scope}:write`, schema),
     operation(`${kind}Records.get`, 'get', `${base}/{id}`, `Read a ${kind} record`, `${scope}:read`),
-    operation(`${kind}Records.update`, 'patch', `${base}/{id}`, `Update a ${kind} record`, `${scope}:write`, schema),
+    operation(`${kind}Records.update`, 'patch', `${base}/{id}`, `Update a ${kind} record (null clears a field)`, `${scope}:write`, patchSchema),
     operation(`${kind}Records.deleteDraft`, 'delete', `${base}/{id}`, 'Delete a never-validated draft', `${scope}:write`),
     operation(`${kind}Records.validate`, 'post', `${base}/{id}/validate`, `Validate a ${kind} record`, `${scope}:validate`),
     operation(`${kind}Records.close`, 'post', `${base}/{id}/close`, `Close a ${kind} record`, `${scope}:close`),
@@ -125,7 +130,7 @@ operations.push(
   operation('breaches.list', 'get', '/api/v1/orgs/{orgId}/breaches', 'List breaches', 'breaches:read'),
   operation('breaches.create', 'post', '/api/v1/orgs/{orgId}/breaches', 'Create a breach', 'breaches:write', BreachDataSchema),
   operation('breaches.get', 'get', '/api/v1/orgs/{orgId}/breaches/{id}', 'Read a breach', 'breaches:read'),
-  operation('breaches.update', 'patch', '/api/v1/orgs/{orgId}/breaches/{id}', 'Correct a breach with history', 'breaches:write', BreachDataSchema),
+  operation('breaches.update', 'patch', '/api/v1/orgs/{orgId}/breaches/{id}', 'Correct a breach with history (null clears a field)', 'breaches:write', BreachPatchSchema),
   operation('breaches.guidance', 'get', '/api/v1/orgs/{orgId}/breaches/{id}/guidance', 'Read breach guidance', 'breaches:read'),
   operation('breaches.events', 'get', '/api/v1/orgs/{orgId}/breaches/{id}/events', 'List breach chronology', 'breaches:read'),
   operation('breaches.addEvent', 'post', '/api/v1/orgs/{orgId}/breaches/{id}/events', 'Add a breach event', 'breaches:write', BreachEventInputSchema),
@@ -134,7 +139,7 @@ operations.push(
   operation('notifications.list', 'get', '/api/v1/orgs/{orgId}/breaches/{id}/notifications', 'List CNIL notifications', 'cnil_notifications:prepare'),
   operation('notifications.create', 'post', '/api/v1/orgs/{orgId}/breaches/{id}/notifications', 'Prepare a CNIL notification', 'cnil_notifications:prepare', CnilNotificationInputSchema),
   operation('notifications.get', 'get', '/api/v1/orgs/{orgId}/notifications/{notificationId}', 'Read a CNIL notification', 'cnil_notifications:prepare'),
-  operation('notifications.update', 'patch', '/api/v1/orgs/{orgId}/notifications/{notificationId}', 'Update a CNIL dossier', 'cnil_notifications:prepare', CnilNotificationInputSchema),
+  operation('notifications.update', 'patch', '/api/v1/orgs/{orgId}/notifications/{notificationId}', 'Update a CNIL dossier', 'cnil_notifications:prepare', CnilNotificationPatchSchema),
   operation('notifications.send', 'post', '/api/v1/orgs/{orgId}/notifications/{notificationId}/send', 'Record a CNIL notification as sent', 'cnil_notifications:record'),
   operation('alerts.list', 'get', '/api/v1/orgs/{orgId}/breaches/{id}/alerts', 'List client alert packages', 'processor_alerts:prepare'),
   operation('alerts.create', 'post', '/api/v1/orgs/{orgId}/breaches/{id}/alerts', 'Prepare a client alert package', 'processor_alerts:prepare', ProcessorAlertInputSchema),
@@ -176,6 +181,53 @@ export function operationScope(definition: OperationDefinition, args: unknown): 
   if (!dynamicExport) return definition.scope;
   const format = (args as { format?: string } | null)?.format ?? 'pdf';
   return format === 'json' ? 'exports:json' : format === 'pdf' ? 'exports:pdf' : 'exports:csv';
+}
+
+/** Every domain read right needed to receive a complete organisation. */
+export const ORGANISATION_EXPORT_SCOPES = [
+  'organisations:read',
+  'parties:read',
+  'controller_records:read',
+  'processor_records:read',
+  'breaches:read',
+  'obligations:read',
+] as const;
+
+/**
+ * Rights required in addition to the operation scope. An export or AI scope
+ * covers a format or a channel; it never replaces the right to read or write
+ * the exported data. HTTP routes and the MCP dispatcher share this rule.
+ */
+export function additionalScopes(operationId: string, args: unknown): readonly string[] {
+  const value = (args ?? {}) as { kind?: string; targetType?: string };
+  const recordDomain = (kind: string | undefined) =>
+    kind === 'processor-records' || kind === 'processor_record' ? 'processor_records' : 'controller_records';
+  switch (operationId) {
+    case 'organisations.export':
+      return ORGANISATION_EXPORT_SCOPES;
+    case 'records.export':
+      return [`${recordDomain(value.kind)}:read`];
+    case 'controllerRecords.export':
+      return ['controller_records:read'];
+    case 'processorRecords.export':
+      return ['processor_records:read'];
+    case 'obligations.export':
+      return ['obligations:read'];
+    case 'breaches.export':
+      return ['breaches:read'];
+    case 'notifications.export':
+      return ['cnil_notifications:prepare'];
+    case 'alerts.export':
+      return ['processor_alerts:prepare'];
+    case 'retention.erasureExport':
+      return ['retention:read'];
+    case 'ai.prepare':
+      return [value.targetType === 'breach' ? 'breaches:read' : `${recordDomain(value.targetType)}:read`];
+    case 'ai.paste':
+      return [value.targetType === 'breach' ? 'breaches:write' : `${recordDomain(value.targetType)}:write`];
+    default:
+      return [];
+  }
 }
 
 export const PARITY_EXCEPTIONS = OPERATIONS.filter((item) => item.parity && (!item.ui || !item.api || !item.mcp)).map((item) => ({

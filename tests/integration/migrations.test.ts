@@ -51,7 +51,7 @@ describe('schema migrations', () => {
     );
 
     expect(migrate(database)).toBe(CURRENT_SCHEMA_VERSION);
-    expect(CURRENT_SCHEMA_VERSION).toBe(6);
+    expect(CURRENT_SCHEMA_VERSION).toBe(7);
     const columns = database.pragma('table_info(proposals)') as Array<{ name: string; notnull: number }>;
     expect(columns.find((column) => column.name === 'org_id')?.notnull).toBe(0);
     expect(columns.find((column) => column.name === 'client_name')?.notnull).toBe(0);

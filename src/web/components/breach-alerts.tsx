@@ -5,7 +5,7 @@ import { DateTimeField, NumberField, SelectField, TextAreaField, TextField } fro
 import { EmptyState, ErrorState, Loading, Notice } from '@/components/states';
 import { asError } from '@/components/states';
 import { Button } from '@/components/ui/button';
-import { api, exportUrl, isApiError } from '@/lib/api';
+import { api, listAll, exportUrl, isApiError } from '@/lib/api';
 import { formatDateTime } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { useApp } from '@/lib/store';
@@ -44,13 +44,18 @@ function AlertForm({
   const [sendMethod, setSendMethod] = useState<string | undefined>(undefined);
   const [pkg, setPkg] = useState<ProcessorAlertPackage | null>(null);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a background refresh keeps the edits not saved yet
   useEffect(() => {
     setForm({ clientId: existing?.clientId ?? clients[0]?.id ?? '', language: existing?.language, ...existing?.content });
     setPkg(null);
-  }, [existing, clients]);
+  }, [existing?.id, existing?.revision, clients.length]);
 
   const set = <K extends keyof ProcessorAlertInput>(key: K, value: ProcessorAlertInput[K]) =>
     setForm((previous) => ({ ...previous, [key]: value }));
+
+  const stored = { clientId: existing?.clientId ?? clients[0]?.id ?? '', language: existing?.language, ...existing?.content };
+  // Only the stored version can be recorded as sent: never a text that exists on screen only.
+  const dirty = existing !== null && JSON.stringify(form) !== JSON.stringify(stored);
 
   const save = async () => {
     setBusy(true);
@@ -178,6 +183,7 @@ function AlertForm({
         ))}
       </div>
 
+      {dirty && <Notice tone="warning">{t('alerts.unsaved')}</Notice>}
       {error && <ErrorState error={error} />}
       {message && <Notice tone="success">{message}</Notice>}
 
@@ -230,7 +236,7 @@ function AlertForm({
         <div className="flex flex-wrap items-end gap-2 border-t border-border-brand pt-4">
           <DateTimeField id="alert-sent-at" label={t('alerts.field.sentAt')} value={sentAt} onChange={setSentAt} />
           <TextField id="alert-send-method" label={t('alerts.field.sendMethod')} value={sendMethod} onChange={setSendMethod} />
-          <Button type="button" variant="outline" className="rounded-full" onClick={recordSent} disabled={busy || !sentAt}>
+          <Button type="button" variant="outline" className="rounded-full" onClick={recordSent} disabled={busy || !sentAt || dirty}>
             <Send className="size-4" aria-hidden="true" />
             {t('alerts.recordSent')}
           </Button>
@@ -250,7 +256,7 @@ export function AlertsPanel({ orgId, breachId }: { orgId: string; breachId: stri
   const { t } = useI18n();
   const { currentOrg } = useApp();
   const { data, error, loading, reload } = useAsync(() => api.listAlerts(orgId, breachId), [orgId, breachId]);
-  const partiesQuery = useAsync(() => api.listParties(orgId, { limit: 100 }), [orgId]);
+  const partiesQuery = useAsync(() => listAll((query) => api.listParties(orgId, query)), [orgId]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
 
@@ -258,7 +264,7 @@ export function AlertsPanel({ orgId, breachId }: { orgId: string; breachId: stri
   if (error) return <ErrorState error={error} onRetry={reload} />;
 
   const alerts = data ?? [];
-  const clients = (partiesQuery.data?.items ?? []).filter((party) => party.types.includes('client'));
+  const clients = (partiesQuery.data ?? []).filter((party) => party.types.includes('client'));
   const selected = alerts.find((item) => item.id === selectedId) ?? null;
 
   return (

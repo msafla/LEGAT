@@ -403,8 +403,8 @@ describe('absolute session lifetime', () => {
         handle.close();
       },
     });
-    expect(handle.schemaVersion).toBe(6);
-    expect(CURRENT_SCHEMA_VERSION).toBe(6);
+    expect(handle.schemaVersion).toBe(7);
+    expect(CURRENT_SCHEMA_VERSION).toBe(7);
 
     const rows = handle.db
       .prepare('SELECT id_hash, absolute_expires_at FROM auth_sessions ORDER BY created_at')

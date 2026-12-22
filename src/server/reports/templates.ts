@@ -11,6 +11,7 @@
  * (ids, enum keys) are rendered as-is. Legal meaning and source content are
  * never altered: builders only relabel and lay out the DTO they receive.
  */
+import { clauseLabel } from '../../shared/article283';
 import type { Guidance, Lang } from '../../shared/core';
 import type {
   BreachDto,
@@ -257,6 +258,14 @@ const FR = {
     article283Clauses: 'Clauses de l’article 28.3',
     alertHours: 'Délai d’alerte (heures)',
     subprocessors: 'Sous-traitants ultérieurs',
+    jointControllers: 'Responsables conjoints',
+    processors: 'Sous-traitants',
+    organisation: { controller: 'Responsable de traitement', processor: 'Sous-traitant' },
+    organisationName: 'Nom',
+    siren: 'SIREN',
+    address: 'Adresse',
+    dpo: 'Délégué à la protection des données',
+    representative: 'Représentant dans l’UE',
   },
   register: {
     summary: 'Synthèse du registre',
@@ -551,6 +560,14 @@ const EN: TemplateLabels = {
     article283Clauses: 'Article 28.3 clauses',
     alertHours: 'Alert delay (hours)',
     subprocessors: 'Subprocessors',
+    jointControllers: 'Joint controllers',
+    processors: 'Processors',
+    organisation: { controller: 'Controller', processor: 'Processor' },
+    organisationName: 'Name',
+    siren: 'SIREN',
+    address: 'Address',
+    dpo: 'Data protection officer',
+    representative: 'EU representative',
   },
   register: {
     summary: 'Register summary',
@@ -803,6 +820,45 @@ function recordName(record: RecordDto): string {
   return name && name.trim() !== '' ? name : record.id;
 }
 
+/**
+ * Facts resolved outside this pure module: the identity required by Article
+ * 30.1.a / 30.2.a and the names behind party identifiers.
+ */
+export type ReportContext = {
+  organisation?: {
+    name: string;
+    siren?: string;
+    address?: string;
+    country?: string;
+    dpo?: { designated?: boolean; name?: string; contact?: string };
+    representative?: { name?: string; contact?: string };
+  };
+  partyNames?: ReadonlyMap<string, string>;
+};
+
+function partyName(context: ReportContext, id: string): string {
+  return context.partyNames?.get(id) ?? id;
+}
+
+function organisationSection(context: ReportContext, role: 'controller' | 'processor', lang: Lang): PdfSection[] {
+  const organisation = context.organisation;
+  if (!organisation) return [];
+  const l = labels(lang);
+  const person = (value: { name?: string; contact?: string } | undefined) =>
+    present([value?.name, value?.contact].filter((item) => item?.trim()).join(' · '));
+  return [{
+    title: l.record.organisation[role],
+    fields: [
+      { label: l.record.organisationName, value: organisation.name },
+      { label: l.record.siren, value: present(organisation.siren) },
+      { label: l.record.address, value: present(organisation.address) },
+      { label: l.record.country, value: present(organisation.country) },
+      { label: l.record.dpo, value: person(organisation.dpo) },
+      { label: l.record.representative, value: person(organisation.representative) },
+    ],
+  }];
+}
+
 function identificationSection(record: RecordDto, lang: Lang): PdfSection {
   const l = labels(lang);
   const data = record.data as { closedAt?: string };
@@ -872,7 +928,7 @@ function guidanceSection(guidance: Guidance, lang: Lang): PdfSection | null {
 /* Controller / processor record fiches and registers                        */
 /* ------------------------------------------------------------------------- */
 
-function controllerRecordSections(record: RecordDto, lang: Lang): PdfSection[] {
+function controllerRecordSections(record: RecordDto, lang: Lang, context: ReportContext): PdfSection[] {
   const l = labels(lang);
   const data = record.data as ControllerRecordData;
   const sections: PdfSection[] = [identificationSection(record, lang)];
@@ -913,8 +969,16 @@ function controllerRecordSections(record: RecordDto, lang: Lang): PdfSection[] {
   });
   pushSection(sections, {
     title: l.record.recipients,
-    paragraphs: bullets(data.recipientNames),
+    paragraphs: bullets([...(data.recipientNames ?? []), ...(data.recipientIds ?? []).map((id) => partyName(context, id))]),
     fields: [{ label: l.record.noRecipients, value: yesNo(data.noRecipients, l) }],
+  });
+  pushSection(sections, {
+    title: l.record.processors,
+    paragraphs: bullets((data.processorIds ?? []).map((id) => partyName(context, id))),
+  });
+  pushSection(sections, {
+    title: l.record.jointControllers,
+    paragraphs: bullets((data.jointControllerIds ?? []).map((id) => partyName(context, id))),
   });
   pushSection(sections, {
     title: l.record.retentions,
@@ -949,7 +1013,7 @@ function controllerRecordSections(record: RecordDto, lang: Lang): PdfSection[] {
   return sections;
 }
 
-function processorRecordSections(record: RecordDto, lang: Lang): PdfSection[] {
+function processorRecordSections(record: RecordDto, lang: Lang, context: ReportContext): PdfSection[] {
   const l = labels(lang);
   const data = record.data as ProcessorRecordData;
   const sections: PdfSection[] = [identificationSection(record, lang)];
@@ -960,7 +1024,9 @@ function processorRecordSections(record: RecordDto, lang: Lang): PdfSection[] {
   pushSection(sections, {
     title: l.record.client,
     fields: [
-      { label: l.record.clientId, value: present(data.clientId) },
+      ...(data.clientId && context.partyNames?.has(data.clientId)
+        ? [{ label: l.record.organisationName, value: partyName(context, data.clientId) }]
+        : [{ label: l.record.clientId, value: present(data.clientId) }]),
       { label: l.record.clientDpo, value: present(data.clientDpo) },
       { label: l.record.clientRepresentative, value: present(data.clientRepresentative) },
     ],
@@ -988,11 +1054,11 @@ function processorRecordSections(record: RecordDto, lang: Lang): PdfSection[] {
   });
   pushSection(sections, {
     title: l.record.article283Clauses,
-    paragraphs: bullets(data.article283Clauses),
+    paragraphs: bullets(data.article283Clauses?.map((code) => clauseLabel(code, lang))),
   });
   pushSection(sections, {
     title: l.record.subprocessors,
-    paragraphs: bullets(data.subprocessorIds),
+    paragraphs: bullets((data.subprocessorIds ?? []).map((id) => partyName(context, id))),
   });
   pushSection(sections, transfersSection(data.transfers, lang));
   pushSection(sections, securitySection(data.securityMeasures, lang));
@@ -1020,7 +1086,7 @@ function registerSummarySection(records: RecordDto[], lang: Lang): PdfSection {
   };
 }
 
-export function controllerRecordFicheTemplate(record: RecordDto, lang: Lang): ReportTemplate {
+export function controllerRecordFicheTemplate(record: RecordDto, lang: Lang, context: ReportContext = {}): ReportTemplate {
   const l = labels(lang);
   return {
     templateId: 'controller-record-fiche',
@@ -1028,11 +1094,11 @@ export function controllerRecordFicheTemplate(record: RecordDto, lang: Lang): Re
     keyword: l.keywords.controllerRecordFiche,
     nature: l.natures.controllerRecordFiche,
     language: lang,
-    sections: controllerRecordSections(record, lang),
+    sections: [...organisationSection(context, 'controller', lang), ...controllerRecordSections(record, lang, context)],
   };
 }
 
-export function processorRecordFicheTemplate(record: RecordDto, lang: Lang): ReportTemplate {
+export function processorRecordFicheTemplate(record: RecordDto, lang: Lang, context: ReportContext = {}): ReportTemplate {
   const l = labels(lang);
   return {
     templateId: 'processor-record-fiche',
@@ -1040,11 +1106,11 @@ export function processorRecordFicheTemplate(record: RecordDto, lang: Lang): Rep
     keyword: l.keywords.processorRecordFiche,
     nature: l.natures.processorRecordFiche,
     language: lang,
-    sections: processorRecordSections(record, lang),
+    sections: [...organisationSection(context, 'processor', lang), ...processorRecordSections(record, lang, context)],
   };
 }
 
-export function controllerRegisterTemplate(records: RecordDto[], lang: Lang): ReportTemplate {
+export function controllerRegisterTemplate(records: RecordDto[], lang: Lang, context: ReportContext = {}): ReportTemplate {
   const l = labels(lang);
   return {
     templateId: 'controller-register',
@@ -1052,11 +1118,15 @@ export function controllerRegisterTemplate(records: RecordDto[], lang: Lang): Re
     keyword: l.keywords.controllerRegister,
     nature: l.natures.controllerRegister,
     language: lang,
-    sections: [registerSummarySection(records, lang), ...records.flatMap((record) => controllerRecordSections(record, lang))],
+    sections: [
+      ...organisationSection(context, 'controller', lang),
+      registerSummarySection(records, lang),
+      ...records.flatMap((record) => controllerRecordSections(record, lang, context)),
+    ],
   };
 }
 
-export function processorRegisterTemplate(records: RecordDto[], lang: Lang): ReportTemplate {
+export function processorRegisterTemplate(records: RecordDto[], lang: Lang, context: ReportContext = {}): ReportTemplate {
   const l = labels(lang);
   return {
     templateId: 'processor-register',
@@ -1064,7 +1134,11 @@ export function processorRegisterTemplate(records: RecordDto[], lang: Lang): Rep
     keyword: l.keywords.processorRegister,
     nature: l.natures.processorRegister,
     language: lang,
-    sections: [registerSummarySection(records, lang), ...records.flatMap((record) => processorRecordSections(record, lang))],
+    sections: [
+      ...organisationSection(context, 'processor', lang),
+      registerSummarySection(records, lang),
+      ...records.flatMap((record) => processorRecordSections(record, lang, context)),
+    ],
   };
 }
 
@@ -1145,7 +1219,7 @@ export function breachFicheTemplate(breach: BreachDto, lang: Lang): ReportTempla
       ? {
           headers: [l.breach.client, l.breach.deadline, l.breach.hours],
           rows: breach.processorDeadlines.map((deadline) => [
-            deadline.clientId,
+            deadline.clientName ?? deadline.clientId,
             deadline.deadline ? formatPdfDateTime(deadline.deadline, lang) : PDF_DASH,
             deadline.hours === null ? PDF_DASH : String(deadline.hours),
           ]),
@@ -1316,7 +1390,7 @@ function alertContentFields(content: ProcessorAlertInput, lang: Lang): PdfField[
   return fields;
 }
 
-export function processorAlertPacketTemplate(alert: ProcessorAlertDto): ReportTemplate {
+export function processorAlertPacketTemplate(alert: ProcessorAlertDto, context: ReportContext = {}): ReportTemplate {
   const lang = alert.language;
   const l = labels(lang);
   const sections: PdfSection[] = [
@@ -1325,7 +1399,7 @@ export function processorAlertPacketTemplate(alert: ProcessorAlertDto): ReportTe
       badges: [flowStatusBadge(alert.status, lang)],
       fields: [
         { label: l.common.identifier, value: alert.id },
-        { label: l.alert.client, value: alert.clientId },
+        { label: l.alert.client, value: partyName(context, alert.clientId) },
         { label: l.alert.version, value: String(alert.version), numeric: true },
         { label: l.common.language, value: alert.language.toUpperCase() },
         { label: l.alert.sendMethod, value: present(alert.sendMethod) },

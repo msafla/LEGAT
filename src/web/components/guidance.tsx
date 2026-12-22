@@ -1,75 +1,66 @@
 import { AlertTriangle, ArrowRight, BookOpen, CircleAlert, ListChecks, OctagonAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
+import fieldHelpContent from '../../../content/field-help.json';
+import { api } from '@/lib/api';
+import { useAsync } from '@/lib/use-async';
 import type { Guidance } from '@/lib/types';
 import { useI18n } from '@/lib/i18n';
-import { cn } from '@/lib/utils';
+
+export type HelpFieldName = keyof typeof fieldHelpContent.fields;
+
+type HelpLayer = {
+  question: string;
+  term: string;
+  article: string;
+  explanation: string;
+  example?: string;
+  counterexample?: string;
+  control?: { text: string; article?: string };
+};
 
 /**
- * Four-layer didactic field wrapper (SPEC §15.1), always visible:
- * 1. simple question (the label), 2. exact legal term + article,
- * 3. collapsible explanation, 4. control message (warning / blocking).
+ * Field wrapped in its versioned didactic content (content/field-help.json,
+ * the same file as the server guidance). All four layers are always present;
+ * only the long explanation is folded (SPEC §15.1).
  */
-export function FieldShell({
-  question,
-  legalTerm,
-  article,
-  explanation,
-  control,
-  children,
-  className,
-}: {
-  question: string;
-  legalTerm?: string;
-  article?: string;
-  explanation?: string;
-  control?: { message: string; blocking?: boolean };
-  children: ReactNode;
-  className?: string;
-}) {
-  const { t } = useI18n();
+export function HelpField({ field, children }: { field: HelpFieldName; children: ReactNode }) {
+  const { t, lang } = useI18n();
+  const help = fieldHelpContent.fields[field][lang] as HelpLayer;
   return (
-    <div className={cn('flex flex-col gap-2', className)}>
+    <div className="flex flex-col gap-2 rounded-lg border border-border-brand/70 p-4">
       <div className="flex flex-col gap-1">
-        <span className="text-sm font-medium">{question}</span>
-        {(legalTerm || article) && (
-          <span className="text-xs text-text-secondary">
-            <BookOpen className="mr-1 inline size-3.5" aria-hidden="true" />
-            {t('help.legalTerm')} : <em>{legalTerm}</em>
-            {article && (
-              <span className="ml-1 rounded-full border border-border-brand bg-surface-soft px-2 py-0.5 font-medium text-brand-primary">
-                {t('common.art')} {article}
-              </span>
-            )}
+        <span className="font-medium">{help.question}</span>
+        <span className="text-xs text-text-secondary">
+          <BookOpen className="mr-1 inline size-3.5" aria-hidden="true" />
+          {t('help.legalTerm')} : <em>{help.term}</em>
+          <span className="ml-1 inline-block rounded-full border border-border-brand bg-surface-soft px-2 py-0.5 font-medium whitespace-nowrap text-brand-primary">
+            {/^\d/.test(help.article) ? `${t('common.art')} ` : ''}
+            {help.article}
           </span>
-        )}
+        </span>
       </div>
       {children}
-      {explanation && (
-        <details className="rounded-md border border-border-brand bg-surface-soft px-3 py-2 text-xs text-text-secondary">
-          <summary className="cursor-pointer font-medium text-ink">{t('help.explanation')}</summary>
-          <p className="mt-1 max-w-prose">{explanation}</p>
-        </details>
-      )}
-      {control && (
-        <p
-          role={control.blocking ? 'alert' : 'status'}
-          className={cn(
-            'flex items-start gap-1.5 rounded-md border px-3 py-2 text-xs',
-            control.blocking
-              ? 'border-red-300 bg-red-50 text-red-900'
-              : 'border-amber-300 bg-amber-50 text-amber-900',
+      <details className="text-xs text-text-secondary">
+        <summary className="cursor-pointer font-medium text-brand-primary">{t('help.explanation')}</summary>
+        <div className="mt-2 flex max-w-prose flex-col gap-1.5 rounded-md bg-surface-soft p-3">
+          <p>{help.explanation}</p>
+          {help.example && (
+            <p>
+              <strong className="text-emerald-800">{t('definitions.example')}</strong> : {help.example}
+            </p>
           )}
-        >
-          {control.blocking ? (
-            <OctagonAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-          ) : (
-            <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+          {help.counterexample && (
+            <p>
+              <strong className="text-red-800">{t('definitions.counterexample')}</strong> : {help.counterexample}
+            </p>
           )}
-          <span>
-            <strong>{t('help.control')}</strong> : {control.message}
-          </span>
-        </p>
-      )}
+          {help.control && (
+            <p>
+              <strong className="text-ink">{t('help.control')}</strong> : {help.control.text}
+            </p>
+          )}
+        </div>
+      </details>
     </div>
   );
 }
@@ -79,7 +70,9 @@ export function FieldShell({
  * (SPEC §15.2): missing fields, warnings, next question, terms to explain.
  */
 export function GuidancePanel({ guidance, title }: { guidance: Guidance; title?: string }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const definitions = useAsync(() => api.listDefinitions(lang), []);
+  const termNames = new Map((definitions.data ?? []).map((item) => [item.id, item.term]));
   const blocking = guidance.warnings.filter((warning) => warning.blocking);
   const nonBlocking = guidance.warnings.filter((warning) => !warning.blocking);
   const empty = guidance.missing.length === 0 && guidance.warnings.length === 0;
@@ -175,7 +168,7 @@ export function GuidancePanel({ guidance, title }: { guidance: Guidance; title?:
                 href={`#/definitions?term=${encodeURIComponent(term)}`}
                 className="rounded-full border border-border-brand bg-surface-soft px-2.5 py-0.5 text-xs text-brand-primary underline-offset-2 hover:underline"
               >
-                {term}
+                {termNames.get(term) ?? term}
               </a>
             ))}
           </div>

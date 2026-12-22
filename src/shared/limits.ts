@@ -11,4 +11,4 @@ export const RATE_LIMIT_MAX_REQUESTS = 120;
 export const MAX_EXPORT_ROWS = 10_000;
 export const MAX_IMPORT_ROWS = 5_000;
 export const DEMO_CLOCK = '2028-04-15T10:00:00.000Z';
-export const CONTENT_VERSION = '2026.12.19-brand.1';
+export const CONTENT_VERSION = '2026.12.20-brand.1';

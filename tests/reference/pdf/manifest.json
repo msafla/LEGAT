@@ -2,7 +2,7 @@
   "schema": "astree.pdf-references/v1",
   "generatedBy": "npm run capture:pdf (scripts/capture-pdf.ts)",
   "note": "Deliberate regeneration only. tests/integration/pdf-visual.test.ts never updates references; run this script explicitly after a reviewed template change.",
-  "contentVersion": "2026.12.19-brand.1",
+  "contentVersion": "2026.12.20-brand.1",
   "scale": 1,
   "comparison": {
     "pixelmatchThreshold": 0.1,
@@ -11,7 +11,7 @@
     "description": "Dimensions and page counts must be identical; pixelmatch threshold 0.1 with anti-aliased pixels excluded, and at most 0.1% of pixels may differ."
   },
   "tools": {
-    "node": "v24.24.0",
+    "node": "v26.13.0",
     "takumi-pdf": "0.15.0",
     "pdfjs-dist": "6.5.438",
     "@napi-rs/canvas": "1.2.1",
@@ -27,30 +27,30 @@
       "title": "Fiche du registre responsable",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "7d939a09d816e981268bee222e5735bb6a4e23ca6a67c9831be715c3bc76a850",
+      "pdfSha256": "0b3197d77c24aff049f15cadbc605f7318346a95b8f1419ffce1b6f0199f4522",
       "pageCount": 4,
       "pages": [
         {
           "file": "controller-record-fiche-fr-p1.png",
-          "sha256": "5d0610f50f399f58121924eb7890405d5d378fe002f896700fb9415357b028d7",
+          "sha256": "799d3df149fb57faa63f619ca0f0088a9c03bb68701dfaae31b72926c1ec2d2b",
           "width": 596,
           "height": 842
         },
         {
           "file": "controller-record-fiche-fr-p2.png",
-          "sha256": "91d6b055e588263ffb18ce815787bd2dae7a0c495eebf7d0eb94cb390a33008b",
+          "sha256": "ca2383265ca9c9182a49d409bb6c87723bf72126cc0581337896d441151eb15b",
           "width": 596,
           "height": 842
         },
         {
           "file": "controller-record-fiche-fr-p3.png",
-          "sha256": "0d7e00bb9b642920e75fc70d0eea7a7792d987925e93632fc0947fd7d36efced",
+          "sha256": "a578186c1f518a519fa79f09a968c098c920047b70ca3e0696b7084705b45ba4",
           "width": 596,
           "height": 842
         },
         {
           "file": "controller-record-fiche-fr-p4.png",
-          "sha256": "b192bf714c59dba8e4bfebb4bacb8322a11888fd1e911e8742017d51b36147e4",
+          "sha256": "b68d92d8776899df034d2ccee7bf100bab94d9686a7e6b94487dc884f02c5ec7",
           "width": 596,
           "height": 842
         }
@@ -63,30 +63,30 @@
       "title": "Controller register record",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "f5a859bbe38c86e82145a0178e9bc8e766098ba3b9dd2fc25b78a33c6855a072",
+      "pdfSha256": "b5ee6e682026db5e34bdeed8b0d8ded3a66074cb8ad916a3aa05308374690380",
       "pageCount": 4,
       "pages": [
         {
           "file": "controller-record-fiche-en-p1.png",
-          "sha256": "800a31b8a4d07b6a54df9ab04633b27acafbbe7f00b6ae32862e43a394d45119",
+          "sha256": "4ff5afca54d42b0694be5dd983e60b899f0863cfbd65e998ff9df88f7ebceabf",
           "width": 596,
           "height": 842
         },
         {
           "file": "controller-record-fiche-en-p2.png",
-          "sha256": "bd5d5733372c7f5984be8d21d832f3069097b43fd8729a3c7e455b0d497a8970",
+          "sha256": "dacebf49b58ee8b774462783819f6b767a8711c4f89bba6dd35dd5d84e72f6cc",
           "width": 596,
           "height": 842
         },
         {
           "file": "controller-record-fiche-en-p3.png",
-          "sha256": "5ba999351b21185994499b6bdae3367b3ae79368f2864a0a8bc9905ce6f3b45a",
+          "sha256": "a3e4f62c524f0755d3412a80ba07d30cd291ed8185c03d0fd9e07f7a33589bf6",
           "width": 596,
           "height": 842
         },
         {
           "file": "controller-record-fiche-en-p4.png",
-          "sha256": "42cad4f62d872992900b24057abed2da9a4aaf572bdf6616f759ac2c8dfb9a2b",
+          "sha256": "3ef4fa85e474eedccbb13a218a3f05b46721fbf88bbdb3f9ca5276339cf2fb67",
           "width": 596,
           "height": 842
         }
@@ -99,30 +99,30 @@
       "title": "Fiche du registre sous-traitant",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "1a526f4b140e5e7fbb8298893072375cd604c12570d2d3a19eee09ffd82ed0c7",
+      "pdfSha256": "e8cbb2084d1cd5ef4d9f580d206e035abff43ac1dddcda21aa3b19cb905d6a6c",
       "pageCount": 4,
       "pages": [
         {
           "file": "processor-record-fiche-fr-p1.png",
-          "sha256": "d507610fb441955c158b2806729fa1ebb8506d96db4e632e1cd120914e6db656",
+          "sha256": "a29231ff2d2c149155144bf892dbafe6746d2c8ec7d1eeb7cd9b38d46210a350",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-record-fiche-fr-p2.png",
-          "sha256": "0576026c96bf6b32cce9ac507fb1d11901dc3fba06b2f05e6d3006531326e894",
+          "sha256": "c02c4cd9dcbc438dc9723ff80676ff00571eddfab6183cee869a42a9c8c57521",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-record-fiche-fr-p3.png",
-          "sha256": "c511fc418ef7377714165df6a6c108509969fed45842bb71bb75fedc94310748",
+          "sha256": "ee2119b6ff25b40cafdb4da6002fa6654bcc4c219f911289f0943b9e2fc70fb3",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-record-fiche-fr-p4.png",
-          "sha256": "e2ecc1f0ef70e0a1d3090b49cbb07a7d766403bb46977fb01dacb40d9658c339",
+          "sha256": "d6df79aa0c7a04cbc0a614e72a877fc1714c6a086a74ff4df9f81611219ab95e",
           "width": 596,
           "height": 842
         }
@@ -135,30 +135,30 @@
       "title": "Processor register record",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "50b209950fcb6f94440cc09e8ff13b8d512fadb406e76224a0bbc95c7895695a",
+      "pdfSha256": "69d2c6c0deba852156f30080cb0e41b49345663cabfe8640de60e27d77a51231",
       "pageCount": 4,
       "pages": [
         {
           "file": "processor-record-fiche-en-p1.png",
-          "sha256": "ad4c29ddbe84e84c0847836c20bc95a50899829d9b170a0f3d3f38d111a652e9",
+          "sha256": "d9181a51e3c39513a56ee6658d21b66abdf6269f9bf00c42fa66f88958bff800",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-record-fiche-en-p2.png",
-          "sha256": "1dfcb2c6a95d1c3b27ab55bb1c12a7b99a040f2ea3a211515a24508c657b168c",
+          "sha256": "38cfc1b79a454d49b1f1794f118526637343dc4d92c1b714c491f35bd08379c0",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-record-fiche-en-p3.png",
-          "sha256": "8479bd74688e34e221cffce0cd95a2cef1f71a2bd1a4a5407d18988226f5b57a",
+          "sha256": "ab7e024b3fec370330acc34e87b6dbf1d0f69caa06fcc17bf2693b03cc2bc42f",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-record-fiche-en-p4.png",
-          "sha256": "3318081e2e7b4c9ee9a44f4a0409d1de91f7867d3522befeda0e7b45278260ce",
+          "sha256": "a136b74a9eaf963a1effc68e21bb804077bfdaa24cadfb322650b9e319859839",
           "width": 596,
           "height": 842
         }
@@ -171,36 +171,36 @@
       "title": "Registre du responsable de traitement",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "b986fb41d8df6e690971498b09c286b96764e45d9ad3d9844f085575167965ed",
+      "pdfSha256": "3a76bf21f530ea39319d5a97eaccfd29eca536a9c82a9eb1a7d90f9ec2860f0d",
       "pageCount": 5,
       "pages": [
         {
           "file": "controller-register-fr-p1.png",
-          "sha256": "649e380a1db6f883f645482e8f296e8add65b10283d7436f77964d07c4d0e8b6",
+          "sha256": "77db932c8eb94949f24d056e4bc93a04efdb25abb503207696501353ddfb7a0f",
           "width": 596,
           "height": 842
         },
         {
           "file": "controller-register-fr-p2.png",
-          "sha256": "b32dd71dde864aa2db402f1ecd90b0f59fbdc2a2bef4349e3ec3c31e34550b75",
+          "sha256": "d1602d2bdae2bbbe781067e6e3e0ae95f3e8c06670588a59563a927082b7a012",
           "width": 596,
           "height": 842
         },
         {
           "file": "controller-register-fr-p3.png",
-          "sha256": "e7b4977130d7dc09cb01bfd69c39985a56536d69f11fc5efe2ca1cc77da7cdc6",
+          "sha256": "1f6b3c68ac1056c0e5b308ec775ae8d00cd877c0a1efc6c91bfbb649bc16a9ac",
           "width": 596,
           "height": 842
         },
         {
           "file": "controller-register-fr-p4.png",
-          "sha256": "31eef9472a67a4d4fc49aaf4c6f3c3e210386f83f1b8fb5e3c002141b8f4fd85",
+          "sha256": "f6301a17799e815bc6aec316779d646c9727e419360fe89bf1328e32b40c33d5",
           "width": 596,
           "height": 842
         },
         {
           "file": "controller-register-fr-p5.png",
-          "sha256": "968a8c717a27e4e0893059573de7d2dc0aa048fc80fc7240d0f4df4a0274ff42",
+          "sha256": "e2f8b5bf44903c98f769b3aac3f2a8285f2c3542b1790d0cd0af674dfbd0d867",
           "width": 596,
           "height": 842
         }
@@ -213,36 +213,36 @@
       "title": "Controller processing register",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "c3166aeeb3e44deb726c578861b66e46e4d3803d255ca10eb4703253a6185af7",
+      "pdfSha256": "c18db500675e2ec1e4b0c3717d6cd2ce714f5597ecfb10760ae4258b1912006f",
       "pageCount": 5,
       "pages": [
         {
           "file": "controller-register-en-p1.png",
-          "sha256": "3ea2048e323de87283f92c46c706df7872e61dd3bbcaecabb809eb1483613270",
+          "sha256": "6185a7c40cae932b1ccd11b9a0e12ce30812298c7a723e48ab41870e4e21549a",
           "width": 596,
           "height": 842
         },
         {
           "file": "controller-register-en-p2.png",
-          "sha256": "7a664da9e015cb6d8c4511ba11e0421b33ffe3d9ae40f08f960cd09e6fc427a1",
+          "sha256": "7915c45abb3c4f337adffce7005207359d7c403a366e1c54b0c8a35afe7238bc",
           "width": 596,
           "height": 842
         },
         {
           "file": "controller-register-en-p3.png",
-          "sha256": "d2c89810e1f1d30920703c0f2f366251cc100f2f7fcd4a8c66d9c41bdef27cf7",
+          "sha256": "b1ed3b481405897644c932dc699a81c80566760003317bf58e349c9e66cff3f3",
           "width": 596,
           "height": 842
         },
         {
           "file": "controller-register-en-p4.png",
-          "sha256": "6e0a20f444c4a36d71cce2fb08a2179f45fc502171acb216225221d745b434cb",
+          "sha256": "555df8079c759f2a76954cc5fae2433697eb8d5b2672b12cdda0b0d3db7d5fdc",
           "width": 596,
           "height": 842
         },
         {
           "file": "controller-register-en-p5.png",
-          "sha256": "abc63ad3a6df47515d40cd858f7d50e70c6e91afd91e1f3c6156ff6cc9673e52",
+          "sha256": "a7bda61495c837fe548aebc4b8d77db3658c90c0a45e352c1502c46c81c9f722",
           "width": 596,
           "height": 842
         }
@@ -255,36 +255,36 @@
       "title": "Registre du sous-traitant",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "6aab8add664e91db0d93dbbc0cefe1c4416f21ca5f7da05c72780e24ab8ba2dd",
+      "pdfSha256": "924330c25d3e377fe6e71ab4aa64842d8e6f96885f8359a344b4301ca608b8d9",
       "pageCount": 5,
       "pages": [
         {
           "file": "processor-register-fr-p1.png",
-          "sha256": "0a9a0f5e6c95de670bacf10c1c590e228ff955aa48b48458f16eec693d1a8d03",
+          "sha256": "4a3fbb8d7908e113ad75f0172e0d009400cb0bfa4d2f5cc427e3b2e6a57884bc",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-register-fr-p2.png",
-          "sha256": "8c689e8c969c1ab4de6e4f2aad8a17eb3751ab4f2b58c0c76da086733ef31be3",
+          "sha256": "f076415b931410f824c07a4064d980572cbc99b98b8f91d711ab7a55c79c1ea8",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-register-fr-p3.png",
-          "sha256": "98372c332a8e9111bde899c821609944bd4a345ebae10d813d6f71ba793f7e45",
+          "sha256": "652dc6e3732c46141807be61b58ef71f559fc8d6678b2543bdde01b85bd72cf3",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-register-fr-p4.png",
-          "sha256": "777b4e8f4257a4fe3d1e1b2917ac1be4a039a3367e937818a77b7cd18365089a",
+          "sha256": "f12e02d9ad7e99716c71e70ef45900045aa8c6053dd60ead789002962c092397",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-register-fr-p5.png",
-          "sha256": "587a87ae8437d968c51db8e4d409fe9a23bea487d70cec6cbdfc3b4136f8db64",
+          "sha256": "439693d2f9547b40808b101f9bf3e5ad6679055ebf9d2280285913bf2725f6c0",
           "width": 596,
           "height": 842
         }
@@ -297,36 +297,36 @@
       "title": "Processor processing register",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "7486b256a9037a9e12f8c61fc7e88583be8f9b13b38e99fb01cebeca206102aa",
+      "pdfSha256": "59c178d5b4ee84de197d9f90583d992336c209241c95fb1bc85f905e010764c3",
       "pageCount": 5,
       "pages": [
         {
           "file": "processor-register-en-p1.png",
-          "sha256": "60662d2e46849e0a11396802df233e11d565c638d17735baf39481176cf15195",
+          "sha256": "ae3fbecf7db1d8f5d5afaf41c0134deae2770c8bd828c03e581478d43ea3d58e",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-register-en-p2.png",
-          "sha256": "ccc24d56138cd7e6788bf5211943ec7972566e92b8151e527833de2292a034e9",
+          "sha256": "219234de98228d88aae1d95a6fb6da10817e5cc27343abd209b8a351d96df640",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-register-en-p3.png",
-          "sha256": "ec6421e6e7c8f14994b86b4660efaa9887b575d07680e017568dbb5be995b107",
+          "sha256": "f4183d492a0c38fe0fd47d69aa39c951c5a191d17a29c4230e3b55f943bc3e90",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-register-en-p4.png",
-          "sha256": "300bf1f908e45f8ddac3f25452bd3d4b41676e6c8a0edfe0ae1d6a7443f5192c",
+          "sha256": "3eb425638315cc490b1b3312b60cf44cee94326e6a7bc6aa1d1b19d9851925f8",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-register-en-p5.png",
-          "sha256": "1b7f164e4dbf41d4ded6679ddcc9d8406b932593d2ac0039e4bcfef38af0f373",
+          "sha256": "626ef7d975ba8e9e739e9d942b28666f9329ec58650e605ca2405e091d3511be",
           "width": 596,
           "height": 842
         }
@@ -339,30 +339,30 @@
       "title": "Fiche de violation",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "5234bfe2a5a8bc4747a30d65c2b068ace2558058b9faa10786eeb0c0a4a9bc99",
+      "pdfSha256": "34cf765b42daf5b8b6bd426c4a57599f424566700cd15ffa6b73996428db9bd1",
       "pageCount": 4,
       "pages": [
         {
           "file": "breach-fiche-fr-p1.png",
-          "sha256": "dad9470572f359f5861d62634bd1ed4ce436dc0ececb7c321cb281b94ccf41f5",
+          "sha256": "bc8f6ab5e32e4d21e3fe65b404244a70202bc03bb871ed7e996f3c68b5350cf4",
           "width": 596,
           "height": 842
         },
         {
           "file": "breach-fiche-fr-p2.png",
-          "sha256": "acad86299ca1b3fdc501c6a4fe00fe44c3cfd43dd2903cbe654a46fffe14e6a0",
+          "sha256": "625f9a7a173da05c71492e3c492fe2360d805ad987264b30ffed92ddb43f4138",
           "width": 596,
           "height": 842
         },
         {
           "file": "breach-fiche-fr-p3.png",
-          "sha256": "995d39775ff65230f2e48aacccab1715c69792e1ba9048ddfea8f7c67aa39e11",
+          "sha256": "b6bc037a8a038e07707bb45c868e02516f14729fab221c3605be4646bf5bef34",
           "width": 596,
           "height": 842
         },
         {
           "file": "breach-fiche-fr-p4.png",
-          "sha256": "e16c1736b06a16dbf21587253c284d457c4d8b0d146536c1f616fb484eefefa8",
+          "sha256": "06c4e3963a9d65e2ec8b4584a25b835b42f7866d4530dd8eef9e481f4defe312",
           "width": 596,
           "height": 842
         }
@@ -375,30 +375,30 @@
       "title": "Breach record",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "2f9415c8dde11152de3c5b2d64d05a045643b30b4315929f2a3f69e31c86dddb",
+      "pdfSha256": "56846ff619748f9b69fa7c160737d54af50bc1a6d4ef640695b17d9d403cd40a",
       "pageCount": 4,
       "pages": [
         {
           "file": "breach-fiche-en-p1.png",
-          "sha256": "8eaa36f70a1af2b9bd708a089e9d96207ed5f36d3f5604d94d628c368d5749b3",
+          "sha256": "2c553848c07f2c9c2e859f160ded00248d1c5233857ba20acf95ef4132ad1172",
           "width": 596,
           "height": 842
         },
         {
           "file": "breach-fiche-en-p2.png",
-          "sha256": "c008e803d4edab2eb026416f28171061d4b69daa74a1e04f37ff2427534ce94d",
+          "sha256": "8c2519179097df613033695653a24a47943c88983b6b5ec5a22612741825540d",
           "width": 596,
           "height": 842
         },
         {
           "file": "breach-fiche-en-p3.png",
-          "sha256": "3c7bcd5dba12bdb503865b28db344ce328a507eb029f0b3ce6a2f1ae4e17094b",
+          "sha256": "2cb682defea16bd989fd658e9614cacf67d6a3071c65b528424185a975737739",
           "width": 596,
           "height": 842
         },
         {
           "file": "breach-fiche-en-p4.png",
-          "sha256": "a5580e4eaa81216c75621bbc0682e75e4d7ced0a8be25931905ef78618f1bc89",
+          "sha256": "b912394cf37d496b39d2f57fcbe040e749184d421fad748dd17cd50be307b24a",
           "width": 596,
           "height": 842
         }
@@ -411,30 +411,30 @@
       "title": "Dossier de notification CNIL",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "aa4a7a8a64e086c783c52bbc1d174c6f860f251f2172b3ca69cd95498e18db04",
+      "pdfSha256": "b28b5a429951bcc706dae4d5cd8bba97de4d02d140dc8fcb5bdac74961051997",
       "pageCount": 4,
       "pages": [
         {
           "file": "cnil-notification-fr-p1.png",
-          "sha256": "a799ad0b2c212f07516cdea933d7a36229b4c2c77c0a929fbb30a4d9523e4a24",
+          "sha256": "4db46efd292b1933b63321ca441edb352a886cee16410ccaecabb26b2e13a02b",
           "width": 596,
           "height": 842
         },
         {
           "file": "cnil-notification-fr-p2.png",
-          "sha256": "159e65004cd43a96b4fa28ae0a6919195ab25597c9e2532e85ad9137015228d6",
+          "sha256": "37c60207ec60dde29218c028bf4662190157d76bb866d02db33000b939da47f5",
           "width": 596,
           "height": 842
         },
         {
           "file": "cnil-notification-fr-p3.png",
-          "sha256": "2a1403a1103834f0a5b6fd5347112c8ed079cb6a4a1e4dac441aaa655c46ff87",
+          "sha256": "3bdf43e09c7cb134073958b27f5aa66d7474cd1bcc5f38112f8d785d371e7095",
           "width": 596,
           "height": 842
         },
         {
           "file": "cnil-notification-fr-p4.png",
-          "sha256": "38e702c4a18cbfb35d99ead0d34737729a793858969078540a024dbbe66b9f0f",
+          "sha256": "3a0e0b45a9b107cf00e790eee1fea545f813d880b488e531a7524b1693dba480",
           "width": 596,
           "height": 842
         }
@@ -447,30 +447,30 @@
       "title": "Paquet d’alerte au responsable",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "41a39ff85c9912feb3ae49f29f867271c012b91f328ac1378e2335db0260e08b",
+      "pdfSha256": "130adab5eb0876b422c25cb3fd4c0bd2a149a1af9685ce2f71e15849f4870586",
       "pageCount": 4,
       "pages": [
         {
           "file": "processor-alert-packet-fr-p1.png",
-          "sha256": "d53ce4fd111d05e3a3c1edfc76be8f56c6c18f857a2b71a8fe57f68bdb4418aa",
+          "sha256": "3ec5f73f7e143da151b7b7f64032fc9d70bd02b5dbf7054fd4db9745c735bdc0",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-alert-packet-fr-p2.png",
-          "sha256": "42ea57cd2234699346287e7dd1b49f24d973fa4b06775cf55559826e2c7826de",
+          "sha256": "2db74f9285b9cbdad4b1186cbc86420e4b194d95614a77f6f0baf7f5365a3f7d",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-alert-packet-fr-p3.png",
-          "sha256": "e42d2178637c935fbf5dbc08dd46d22aaa81bf03783b31cce51f2eb65d1310b3",
+          "sha256": "c9797749d81dc25c725f39415f2a616c46ea13ab8b2305b1f8a62c5140d47d9a",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-alert-packet-fr-p4.png",
-          "sha256": "9a87fda5aa48b04038e6b0ab1a6ee41fa960458ad07cda126ec2eaa54843c748",
+          "sha256": "1264bb98bc48041ec881de1e02a836b94303c77428632c76372b0e7d8ad34a16",
           "width": 596,
           "height": 842
         }
@@ -483,24 +483,24 @@
       "title": "Processor alert package",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "72a213d91274b575ab4e7fc6d4b85f87090b56e7999c25afe2286e1c69d42ba5",
+      "pdfSha256": "18153b355a916a6acc7b9b5bc993d69b4271f813400ef9781c275dfd9b0d0e27",
       "pageCount": 3,
       "pages": [
         {
           "file": "processor-alert-packet-en-p1.png",
-          "sha256": "39fd4ebb4865a789968fd9500a771dc59371708a2a3d40db9a300227b03bf21e",
+          "sha256": "176655ec10e529243a4b0208fbce8604b2498b7dd0341e7bab47e2d49e2965c4",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-alert-packet-en-p2.png",
-          "sha256": "13d45af4e50cdf2d9ab27b2c4112649345ce924776f5aa0a2120c266dbd8fb49",
+          "sha256": "16dcd46729c0f9d0daa33ffbf297a500e94c4cb6f106745af1558f5ed24b68f9",
           "width": 596,
           "height": 842
         },
         {
           "file": "processor-alert-packet-en-p3.png",
-          "sha256": "08999186e7dd12a0004d35f78535cb20e1370068ac0ebea70ff1b2a2baae2f9e",
+          "sha256": "e80dd69dfaebef96c8d5f51195e28d897887e3e3f7789382dc7eba9ddf5664c3",
           "width": 596,
           "height": 842
         }
@@ -513,24 +513,24 @@
       "title": "Mes obligations",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "caed1519e4a208fc3e385b84c47c47abd9d5eead86c229d00633668a7f720a0e",
+      "pdfSha256": "ccc49852bbf4880c6814a7dfa69549a2ae0c54491a6ca05baf290498e5a8b4bc",
       "pageCount": 3,
       "pages": [
         {
           "file": "obligations-report-fr-p1.png",
-          "sha256": "92214bfc3115a49953be4fdff8130d56c18021f80160e3468b6b6165be3ba20a",
+          "sha256": "27d03cf950e0cc252adf97d846bb7886774c5bd33568468206a1dfbfc17bc619",
           "width": 596,
           "height": 842
         },
         {
           "file": "obligations-report-fr-p2.png",
-          "sha256": "eb9ccba13006c9df9d14a86e15eda9d69773724cf02bbd5525120db8becc7eca",
+          "sha256": "5372513d3e2ca8a9b45bdc1eb97f27d03691b55a0be4730653f34b99c623b4e6",
           "width": 596,
           "height": 842
         },
         {
           "file": "obligations-report-fr-p3.png",
-          "sha256": "d381fefbe1f9282365a4c63e223733183146fd8abe6f3254b21bcd9799cbd962",
+          "sha256": "947bab51e7a66c8137b6cbd726e32e2e49588a82b4ab996dde04a15e5c41b6aa",
           "width": 596,
           "height": 842
         }
@@ -543,24 +543,24 @@
       "title": "My obligations",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "cb5e0eb43303de97564910d7d4faa629fb9f935e0e28779e3ec0426e801c050e",
+      "pdfSha256": "a7fea9eb0954f27954ba5546394d659c7b8ada44ada2725bfb4fe4ebbbc29b1f",
       "pageCount": 3,
       "pages": [
         {
           "file": "obligations-report-en-p1.png",
-          "sha256": "d6c28fc1dda5f869dbe33f1231a8d7cdafc92573cbfb6065d0dbc6be54ac0646",
+          "sha256": "0f7ddc1a8fb81c2bfdc8959226f32d3da789c6e394a0057d4c0a8ce6bfeaf387",
           "width": 596,
           "height": 842
         },
         {
           "file": "obligations-report-en-p2.png",
-          "sha256": "cddd3b17aa51a07c3327e056116fc3efa9f6344e193caf4e8ab1450f9dfe1e54",
+          "sha256": "ba9c28c17c3cacbb19e929c2331c33ecd212987286d97042f0e2c470f609f3cc",
           "width": 596,
           "height": 842
         },
         {
           "file": "obligations-report-en-p3.png",
-          "sha256": "45cfd0b957549d8a24dd8041abc643305d34269fd8c1b89ff79222d3d205c407",
+          "sha256": "b4dfb8a4f78469f30d8731cecfb768e5bea1179b88098943e41da66cd92351ed",
           "width": 596,
           "height": 842
         }
@@ -573,24 +573,24 @@
       "title": "Procès-verbal d’effacement",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "a8c70cb29cfe147fac701de3f5894649221db08a324909b6ab441a020d28fd0e",
+      "pdfSha256": "3ea4a963040967e07e5e42e93a94031c13675d0870fc77154d76385c7b811708",
       "pageCount": 3,
       "pages": [
         {
           "file": "erasure-pv-fr-p1.png",
-          "sha256": "212c7cd3a7052695e17bfd4cadb6e6f7c5df0efed8fe51ad48163a69f9ecc8f2",
+          "sha256": "083d97a3b5c705d5768c0b01ada9dc1ddb859bc791768fba180dc316770fec20",
           "width": 596,
           "height": 842
         },
         {
           "file": "erasure-pv-fr-p2.png",
-          "sha256": "2db71dcc50055b9bbc89b9ace220fef54a113f8e8ad61d2d39a382a4f43024a6",
+          "sha256": "7062c15b1e5310ad9d2b1e22a633ed0cac9b5531a7b1ffbe2726fb9aa2faf2e5",
           "width": 596,
           "height": 842
         },
         {
           "file": "erasure-pv-fr-p3.png",
-          "sha256": "048deccf380917d6eb23ff282858853daa93a26ce7490f60f278894000e479de",
+          "sha256": "82b479c94e356cbf39b1b390df55acdd2c26cb14198abccff39865df1a973e77",
           "width": 596,
           "height": 842
         }
@@ -603,24 +603,24 @@
       "title": "Erasure report",
       "organisation": "Organisation fictive de démonstration",
       "generatedAt": "2028-04-15T10:00:00.000Z",
-      "pdfSha256": "4264c3ef8d41fbed23dc73665a105d002498058a254579f6c1c4a954bf124565",
+      "pdfSha256": "96184fabbb687cdd7fdd4b32fe92bd88706b7813f0d262bff247aac8abb87988",
       "pageCount": 3,
       "pages": [
         {
           "file": "erasure-pv-en-p1.png",
-          "sha256": "3fd84258a412af595c335c7c526d18438c081101300e4cb4d3a3abdc69af006d",
+          "sha256": "77322ac090f99973b9be22597d704f84851c83617b8334f0a17e663a7521fa82",
           "width": 596,
           "height": 842
         },
         {
           "file": "erasure-pv-en-p2.png",
-          "sha256": "dc9f9a4fba44927912b2d02aac1f3e668b42bc7c1e63a344bf5dba5960aa3cfc",
+          "sha256": "18bd30d158c9bae383027e020d0534c97e88c0449e8d0d76d164692e1e38a334",
           "width": 596,
           "height": 842
         },
         {
           "file": "erasure-pv-en-p3.png",
-          "sha256": "def7ebb115f8633012659d2fcd7a07cf2ea442fca5cef4dea00254e123d32aef",
+          "sha256": "bbb1e6a938f5aa3fd1dd41fb6615a45a146fc021149578e397394e9da9c1dbb1",
           "width": 596,
           "height": 842
         }

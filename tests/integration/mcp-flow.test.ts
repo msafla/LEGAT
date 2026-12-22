@@ -189,4 +189,94 @@ describe('MCP direct and approved writes', () => {
     expect(owningKey.statusCode).toBe(200);
     expect(owningKey.json().result.items.map((item: { id: string }) => item.id)).toContain(proposalId);
   });
+
+  it('shows the current values, the warnings and the target to the person who approves', async () => {
+    context = await createTestContext();
+    const { app } = context;
+    const org = await createOrganisation(app);
+    const key = await createAiKey(app, org.id, 'approval');
+    const record = (
+      await app.inject({
+        method: 'POST',
+        url: `/api/v1/orgs/${org.id}/controller-records`,
+        headers: HEADERS,
+        payload: { name: 'Fictive payroll', securityMeasures: ['Old measure'] },
+      })
+    ).json() as { id: string; revision: number };
+    const dispatch = (secret: string, operation: string, args: Record<string, unknown>) =>
+      app.inject({
+        method: 'POST',
+        url: '/api/v1/mcp/dispatch',
+        headers: bearer(secret),
+        payload: { operation, arguments: { orgId: org.id, ...args } },
+      });
+    const update = { id: record.id, data: { securityMeasures: ['New measure'] }, expectedRevision: record.revision };
+
+    const proposed = await dispatch(key.secret, 'controllerRecords.update', update);
+    expect(proposed.statusCode).toBe(200);
+    const { proposal } = proposed.json();
+    expect(proposal.diff.target).toBe('Fictive payroll');
+    expect(proposal.diff.before).toEqual({ securityMeasures: ['Old measure'] });
+    expect(proposal.warnings.length).toBeGreaterThan(0);
+
+    // The rehearsal leaves no trace: same record, no extra audit event.
+    const after = await app.inject({ method: 'GET', url: `/api/v1/orgs/${org.id}/controller-records/${record.id}`, headers: HEADERS });
+    expect(after.json().revision).toBe(record.revision);
+    expect(after.json().data.securityMeasures).toEqual(['Old measure']);
+    const audit = await app.inject({ method: 'GET', url: `/api/v1/orgs/${org.id}/audit-events?limit=100`, headers: HEADERS });
+    expect(
+      audit.json().items.filter((item: { entityType: string; action: string }) => item.entityType === 'controller_record' && item.action === 'update'),
+    ).toEqual([]);
+
+    // The proposal still applies once approved.
+    const approved = await app.inject({ method: 'POST', url: `/api/v1/proposals/${proposal.id}/approve`, headers: HEADERS, payload: {} });
+    expect(approved.json().proposal.state).toBe('applied');
+  });
+
+  it('refuses an invalid proposal at once and never reveals data the key cannot read', async () => {
+    context = await createTestContext();
+    const { app } = context;
+    const org = await createOrganisation(app);
+    const record = (
+      await app.inject({
+        method: 'POST',
+        url: `/api/v1/orgs/${org.id}/controller-records`,
+        headers: HEADERS,
+        payload: { name: 'Confidential fictive name', securityMeasures: ['Hidden measure'] },
+      })
+    ).json() as { id: string; revision: number };
+    const key = (
+      await app.inject({
+        method: 'POST',
+        url: '/api/v1/keys',
+        headers: HEADERS,
+        payload: {
+          label: 'Fictive write-only assistant',
+          type: 'assistant_ai',
+          scopes: ['controller_records:write', 'proposals:read'],
+          orgIds: [org.id],
+          modes: [{ scope: 'controller_records:write', mode: 'approval' }],
+        },
+      })
+    ).json() as { secret: string };
+    const send = (args: Record<string, unknown>) =>
+      app.inject({
+        method: 'POST',
+        url: '/api/v1/mcp/dispatch',
+        headers: bearer(key.secret),
+        payload: { operation: 'controllerRecords.update', arguments: { orgId: org.id, id: record.id, ...args } },
+      });
+
+    const invalid = await send({ data: { unknownField: true }, expectedRevision: record.revision });
+    expect(invalid.statusCode).toBe(422);
+    const stale = await send({ data: { securityMeasures: ['New'] }, expectedRevision: record.revision + 5 });
+    expect(stale.statusCode).toBe(412);
+
+    const proposed = await send({ data: { securityMeasures: ['New'] }, expectedRevision: record.revision });
+    expect(proposed.statusCode).toBe(200);
+    expect(proposed.json().proposal.diff.before).toBeNull();
+    expect(proposed.json().proposal.warnings).toEqual([]);
+    expect(proposed.body).not.toContain('Hidden measure');
+    expect(proposed.body).not.toContain('Confidential fictive name');
+  });
 });

@@ -256,7 +256,7 @@
     "term": "Data protection impact assessment (DPIA)",
     "legalDefinition": "a data protection impact assessment is required where a type of processing is likely to result in a high risk to the rights and freedoms of natural persons",
     "article": "35",
-    "simpleExplanation": "A prior assessment of risks to rights and freedoms, distinct from ASTRÉE MS screening.",
+    "simpleExplanation": "A prior assessment of risks to rights and freedoms, distinct from LEGAT screening.",
     "example": "Documenting a DPIA before a high-risk deployment.",
     "counterexample": "Only ticking the indicator without performing the required assessment.",
     "relatedTerms": [
@@ -278,7 +278,7 @@
     "term": "Large scale",
     "legalDefinition": "a concept assessed using factors such as the number of data subjects, volume of data, duration and geographical scope",
     "article": "WP248",
-    "simpleExplanation": "A criterion to assess and confirm, without an automatic threshold invented by ASTRÉE MS.",
+    "simpleExplanation": "A criterion to assess and confirm, without an automatic threshold invented by LEGAT.",
     "example": "Monitoring explicitly confirmed as systematic and large scale in the screening.",
     "counterexample": "Inferring large scale automatically from one volume band.",
     "relatedTerms": [
@@ -303,7 +303,7 @@
     "article": "33",
     "simpleExplanation": "The declaration prepared and then submitted by the person to the competent authority.",
     "example": "Copying the prepared dossier into the CNIL online service.",
-    "counterexample": "Letting ASTRÉE MS send the notification automatically.",
+    "counterexample": "Letting LEGAT send the notification automatically.",
     "relatedTerms": [
       "violation_donnees"
     ],
@@ -708,7 +708,7 @@
     "term": "High risk",
     "legalDefinition": "Level of risk to the rights and freedoms of data subjects triggering a DPIA (Art. 35) and, if it remains after measures, prior consultation of the supervisory authority (Art. 36).",
     "article": "35, 36",
-    "simpleExplanation": "A serious risk to people, to be assessed and documented, with no automatic threshold invented by ASTRÉE MS.",
+    "simpleExplanation": "A serious risk to people, to be assessed and documented, with no automatic threshold invented by LEGAT.",
     "example": "Systematic large-scale monitoring documented as high risk.",
     "counterexample": "Inferring high risk from a single ticked criterion without analysis.",
     "relatedTerms": [

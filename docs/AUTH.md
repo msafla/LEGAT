@@ -1,4 +1,4 @@
-# ASTRÉE MS CONSULTING — Authentication, HTTPS and roles
+# LEGAT — Authentication, HTTPS and roles
 
 This document is the definitive list of `ASTREE_*` variables (with
 [MAINTENANCE.md](MAINTENANCE.md)) and describes the authentication model (SPEC §4.2,
@@ -10,7 +10,7 @@ This document is the definitive list of `ASTREE_*` variables (with
 > (`tests/integration/auth-members.test.ts`, `accounts.test.ts`, `auth-app.test.ts`,
 > `tests/security/org-roles.test.ts`). The **absolute session lifetime**
 > (`ASTREE_SESSION_ABSOLUTE_MS`, migration `005_session_absolute_expiry.sql`,
-> current schema v6) and the cookie renewal on idle slide are implemented and
+> current schema v7) and the cookie renewal on idle slide are implemented and
 > covered by `tests/integration/auth-absolute.test.ts`. Implementation notes:
 > `src/server/auth/INTEGRATION.md`; recorded decisions: [DECISIONS.md](DECISIONS.md).
 
@@ -43,7 +43,11 @@ This document is the definitive list of `ASTREE_*` variables (with
   `GET /auth/oidc/start` redirects to the IdP (redirect_uri derived from the
   canonical origin, never from `Host`); `GET /auth/oidc/callback` answers `303 /`
   with the session cookie, or `303 /login?error=oidc_failed` (generic). State is
-  single-use, 10-minute TTL, stored hashed. These endpoints live **outside `/api`**
+  single-use, 10-minute TTL, stored hashed, and bound to the browser that started
+  the login by the short-lived `astree_oidc_state` cookie (HttpOnly, SameSite=Lax,
+  path `/auth/oidc`, hash only), so a callback URL prepared elsewhere is refused.
+  Extra callback parameters added by the provider are ignored (RFC 6749 §4.1.2). A
+  failed discovery is retried at the next login. These endpoints live **outside `/api`**
   so the IdP's cross-site top-level navigation matches the page-navigation case the
   guards already allow — no guard was weakened.
 - **Sessions**: opaque **256-bit** token in the `astree_session` cookie (HttpOnly,
@@ -140,7 +144,7 @@ In other words: **serving other machines requires HTTPS *and* authentication.**
 proxy (used for the login throttle); set it only when a trusted proxy actually sets
 the header. Secure cookies are enabled automatically when the public URL is HTTPS.
 
-`deploy/compose.public.yaml` shows the team deployment (ASTRÉE MS + Caddy reverse proxy
+`deploy/compose.public.yaml` shows the team deployment (LEGAT + Caddy reverse proxy
 with automatic TLS, `deploy/astree.env` for secrets).
 
 ## 4. Environment variables

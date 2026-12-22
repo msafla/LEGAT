@@ -1,5 +1,5 @@
 import { AlertCircle, Inbox, Loader2, RefreshCw } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { ApiError, isApiError, RevisionConflictError } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
@@ -94,6 +94,13 @@ export function EmptyState({
   );
 }
 
+/** One browser title per screen (WCAG 2.4.2). */
+export function useDocumentTitle(title: string | null | undefined): void {
+  useEffect(() => {
+    document.title = title ? `${title} · LEGAT` : 'LEGAT';
+  }, [title]);
+}
+
 export function PageHeader({
   title,
   description,
@@ -103,6 +110,7 @@ export function PageHeader({
   description?: string;
   actions?: ReactNode;
 }) {
+  useDocumentTitle(title);
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>

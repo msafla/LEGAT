@@ -50,7 +50,7 @@ export function registerMcpRoutes(app: FastifyInstance, runtime: Runtime): void 
     }
     const proposal = getProposal(runtime, id, identity);
     if (proposal.location !== 'assistant') {
-      throw new AppError(409, 'elicitation_not_available', 'This proposal must be resolved in ASTRÉE MS');
+      throw new AppError(409, 'elicitation_not_available', 'This proposal must be resolved in LEGAT');
     }
     if (!hasScope(identity, proposal.scope, proposal.orgId ?? undefined)) {
       throw new AppError(403, 'insufficient_scope', 'The key no longer has the operation scope');

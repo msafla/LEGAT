@@ -8,6 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { InstanceSettings, InstanceSettingsInput } from '../../shared/schemas';
 import type { OrganisationDto, OrganisationInput } from '../../shared/gdpr';
 import { api, type AuthMeDto } from './api';
+import { setDisplayTimeZone } from './format';
 
 const ORG_STORAGE_KEY = 'astree.orgId';
 
@@ -87,6 +88,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const found = orgs.find((org) => org.id === selectedOrgId);
     return found ?? orgs[0] ?? null;
   }, [orgs, instance?.mode, selectedOrgId]);
+
+  // Dates are displayed and entered in the organisation's own timezone. Set during
+  // render, before any child formats a date.
+  setDisplayTimeZone(currentOrg?.timezone);
 
   const updateInstance = useCallback(async (input: InstanceSettingsInput) => {
     const current = instanceRef.current;

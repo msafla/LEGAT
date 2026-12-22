@@ -1,9 +1,9 @@
-# ASTRÉE MS CONSULTING
+# LEGAT
 
-**A**ide au **S**uivi des **T**raitements, des **R**egistres **E**t des **E**ngagements.
-*EN: **A**ccountability **S**upport — **T**racking **R**ecords, **E**ngagements & **E**vents.*
+**L**ocal-first **E**ngagements, **G**DPR, **A**ccountability & **T**racking.
+*FR : engagements local-first, RGPD, responsabilisation et suivi.*
 
-ASTRÉE MS CONSULTING keeps the GDPR records of one or several organisations and tells you which
+LEGAT keeps the GDPR records of one or several organisations and tells you which
 obligations apply, explaining every answer. It is **extremely didactic without ever
 hiding the technique**: the exact legal term and its article are always visible next
 to the plain-language explanation.
@@ -11,7 +11,7 @@ to the plain-language explanation.
 - **Local-first.** Self-hosted (hardened Docker image), no telemetry, **no outbound
   network call at runtime** except the LDAP/OIDC providers you configure yourself.
   Fonts and assets are embedded.
-- **API-first.** Every feature is first an operation of the `/api/v1` API (100
+- **API-first.** Every feature is first an operation of the `/api/v1` API (101
   operations in the OpenAPI catalog); the web interface, the MCP server and the
   exports are clients of it.
 - **AI-first with *your* AI.** No embedded model, no stored provider key: you plug in
@@ -20,36 +20,32 @@ to the plain-language explanation.
 - **Bilingual FR/EN.** Interface, docs and API messages in French and English; the
   CNIL notification dossier is always in French, like the CNIL form itself.
 
-> **Not legal advice.** ASTRÉE MS helps you document and decide; it does not replace a
+> **Not legal advice.** LEGAT helps you document and decide; it does not replace a
 > lawyer or your DPO's judgement. *Ne constitue pas un conseil juridique.*
 
 ## Status
 
-Verified 2026-12-19 by the main agent:
+Verified locally on 2026-12-22 ([docs/VERIFICATION.md](docs/VERIFICATION.md) §20):
 
 | | |
 | --- | --- |
 | Version | `0.1.0` (pre-release; first public release planned as `1.0.0`) |
-| Gate | `npm run check` **green** — typecheck + Biome + **252 tests in 29 files** (unit, integration, security, mcp, content) |
-| E2E | `npm run test:e2e` **green** — **10 Playwright tests** (onboarding, org/records, DPIA/obligations, breaches/notifications/alerts, keys/FR-EN, multi-org + UI alert import, human MCP approval, UI-only retention purge, members CRUD + account administration) |
+| Gate | `npm run check` **green** — typecheck + Biome + **283 tests in 33 files** (unit, integration, security, mcp, content) |
+| E2E | `npm run test:e2e` **green** — **15 Playwright tests** (onboarding, org/records, DPIA/obligations, breaches/notifications/alerts, keys/FR-EN, multi-org + UI alert import, human MCP approval, UI-only retention purge, members CRUD + account administration, forms without JSON, register import, phone width) |
 | Build | `npm run build` **green** |
-| Dependencies | Clean `npm ci`; full + production audits **0 vulnerabilities** (2026-12-19); exact `glob`/`uuid` overrides covered by `npm run smoke` **2/2** |
+| Dependencies | Clean `npm ci`; full + production audits **0 vulnerabilities** (2026-12-22); exact `glob`/`uuid` overrides covered by `npm run smoke` **2/2** |
 | PDF references | **9 templates, 17 deterministic fixtures, 67 PNG**; visual/content/determinism/negative controls and HTTP/MCP byte parity **green** |
-| UI references | **86 PNG + portable manifest** versioned in `docs/screenshots/reference/`; **3 integrity tests** green (not a current-UI pixel comparison) |
-| Schema | SQLite schema **version 6** (migrations `001`–`006`) |
+| UI references | **88 PNG + portable manifest** versioned in `docs/screenshots/reference/`; **3 integrity tests** green (not a current-UI pixel comparison) |
+| Schema | SQLite schema **version 7** (migrations `001`–`007`) |
 | Team auth | LDAP/OIDC sign-in, sliding idle + absolute session lifetimes, renewable session cookie, members UI/routes and per-organisation roles **wired and tested**; instance-account UI/API with disable/enable and session revocation |
 | Repository | `github.com/msafla/astree_ms_consulting` — planned remote; **no push, remote CI, tag or release is claimed** |
 | Image | `ghcr.io/msafla/astree_ms_consulting` — **no tag, no release, no image published yet** |
-| Local image | `astree_ms_consulting:ci-local`, linux/amd64 — hardening checks green; Trivy **0.76.2** reports **0 fixable HIGH/CRITICAL and 0 secrets** under the dated policy; CycloneDX SBOM **362 components**; local only |
-| Fresh-copy preflight | **Green** — 606 packages, 252/29 tests, build, 10/10 E2E, zero-vulnerability audits and clean gitleaks; **not a Git clone or remote CI** |
+| Local image | linux/amd64, built from a fresh copy — hardening checks green; Trivy **0.76.2**: **0 fixable HIGH/CRITICAL, 0 secrets** (2026-12-22); local only |
+| Fresh-copy preflight | **Green** on Node 24.21.0 — 283 tests, build, 15/15 E2E, 0 vulnerabilities, clean gitleaks; **not remote CI** |
 | Licence | MIT |
-| Legal content | version `2026.12.19-brand.1`; counter-verification **in progress** (see [docs/CONTENT.md](docs/CONTENT.md)) |
+| Legal content | version `2026.12.20-brand.1`; counter-verification **in progress** (see [docs/CONTENT.md](docs/CONTENT.md)) |
 
-Local `gitleaks detect --no-git` is **clean** (2026-12-19, after removing generated
-E2E databases and marking one deliberately fictive test fixture `gitleaks:allow`).
-Docker, Trivy, hardened-container and fresh-copy preflight results are recorded in
-[docs/VERIFICATION.md](docs/VERIFICATION.md). **No tag, release or image has been
-published.**
+**No tag, release or image has been published.**
 
 ### Current limitations (honest list)
 
@@ -65,7 +61,7 @@ published.**
 - **No tag, release, remote CI or image publication is claimed**. The planned
   repository remains private until stop point A (SPEC §30.4); any local Git
   commit is not public availability and does not authorize a remote operation.
-- Captures are generated locally; the complete 86-PNG reference set and its
+- Captures are generated locally; the complete 88-PNG reference set and its
   portable manifest are versioned for stop-point-A review in
   `docs/screenshots/reference/`. This is not a public release. Obscura remains
   the default capture engine; the explicit Chromium fallback was used after a
@@ -140,8 +136,9 @@ Selected reference screens (fictitious demo data, French interface):
 | --- | --- |
 | ![Breach client alerts](docs/screenshots/breach-alerts-fr.png) | ![API keys](docs/screenshots/keys-fr.png) |
 
-The complete reference set is versioned in `docs/screenshots/reference/`:
-86 PNG files covering 18 screens × FR/EN × 1x/2x, with long pages tiled and a
+The complete LEGAT reference set was regenerated on 2026-12-20 and is versioned
+in `docs/screenshots/reference/`: 88 PNG files covering 19 screens × FR/EN ×
+1x/2x, with long pages tiled and a
 portable SHA-256 `manifest.json` that also records dimensions and the Chromium
 engine version. See `docs/screenshots/README.md` for provenance and the sampled
 visual-review scope.
@@ -152,10 +149,12 @@ default engine; diagnostics in `tmp-captures/` remain gitignored. The explicit
 Chromium fallback and the matched rendering check are documented in
 [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
-A local **pre-release LinkedIn draft** is available in `post/`: 9-page 1080×1350
-PDF/PNG carousel, 1280×640 social preview, FR/EN posts, first comments and alt
-texts. `post/` is gitignored and dockerignored. **Do not publish it before stop
-points A/B, remote CI and release approval**; see `post/README.md`.
+The local **pre-release LinkedIn draft** in `post/` was regenerated for LEGAT on
+2026-12-20: 9 PNG slides at 1080×1350, a 9-page PDF, a 1280×640 social preview,
+FR/EN posts and five real FR 2x captures. The generated files were visually
+reviewed and copied byte-for-byte from the forge outputs. It remains a
+non-publishable draft: `post/` is gitignored and dockerignored. **Do not publish
+it before stop points A/B, remote CI and release approval**; see `post/README.md`.
 
 Useful environment variables (all prefixed `ASTREE_`, full list in
 [docs/AUTH.md](docs/AUTH.md) and [docs/MAINTENANCE.md](docs/MAINTENANCE.md)):
@@ -175,7 +174,7 @@ Useful environment variables (all prefixed `ASTREE_`, full list in
 | `ASTREE_MCP_API_KEY` | — | Assistant IA key used by the MCP stdio adapter |
 | `ASTREE_MCP_BACKEND_URL` | `http://127.0.0.1:4318` | Loopback-only backend URL for the MCP adapter |
 
-## What ASTRÉE MS CONSULTING does — and does not do
+## What LEGAT does — and does not do
 
 **Does:** controller register (art. 30.1), processor register (art. 30.2), breach
 register (art. 33–34) with the ENISA severity method, CNIL notification **preparation**
@@ -187,7 +186,7 @@ migration between instances, retention with **manual-only** purge, full audit
 journal, team sign-in (LDAP/OIDC) with per-organisation roles, organisation-member
 management and instance-account disable/enable + session revocation.
 
-**Does not:** carry out a DPIA, **send anything** (CNIL, people, clients — ASTRÉE MS
+**Does not:** carry out a DPIA, **send anything** (CNIL, people, clients — LEGAT
 prepares, you send), rights-request ticketing, cookie banners, legal advice, DORA /
 CRA / NIS2 (future modules), webhooks or any outbound call, application-level backup
 encryption.
@@ -221,5 +220,5 @@ an absolute lifetime (`ASTREE_SESSION_ABSOLUTE_MS`, default 12 h). See
 ## Licence
 
 MIT — see [LICENSE](LICENSE). Poppins font under the SIL Open Font License
-(`licences/Poppins-OFL.txt`). ASTRÉE MS is developed with fictional demo data only; no
+(`licences/Poppins-OFL.txt`). LEGAT is developed with fictional demo data only; no
 real personal data is included in this repository.

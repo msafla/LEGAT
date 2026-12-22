@@ -91,7 +91,7 @@ test.describe('first launch', () => {
 
     await page.goto('/');
     // Onboarding screen (French by default on a fresh browser context).
-    await expect(page.getByRole('heading', { name: 'Bienvenue dans ASTRÉE MS' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Bienvenue dans LEGAT' })).toBeVisible();
 
     // Working mode: several organisations (radio wrapped in its label).
     await page.getByText('Plusieurs organisations', { exact: true }).click();

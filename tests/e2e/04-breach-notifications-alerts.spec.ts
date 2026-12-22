@@ -5,7 +5,7 @@
  *
  * Self-sufficient: builds its own organisation (controller + processor), a
  * client party, one RT and one ST record and the breach through the real API,
- * then drives the breach workspace from the UI. ASTRÉE MS never sends anything:
+ * then drives the breach workspace from the UI. LEGAT never sends anything:
  * the notification and the alert package stay in « ready » state.
  *
  * Rate limiting (SPEC §25): setup/verification calls go through a per-spec

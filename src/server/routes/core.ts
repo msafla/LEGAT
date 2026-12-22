@@ -11,7 +11,7 @@ import {
 } from '../../shared/schemas';
 import { IdSchema, LangSchema } from '../../shared/core';
 import type { Runtime } from '../runtime';
-import { assertHuman, assertInstanceAdmin, assertRole, assertScope, identityAllowsOrg } from '../core/authz';
+import { assertHuman, assertInstanceAdmin, assertRole, assertScope, hasScope, identityAllowsOrg } from '../core/authz';
 import {
   createApiKey,
   listApiKeys,
@@ -155,14 +155,14 @@ export function registerCoreRoutes(app: FastifyInstance, runtime: Runtime): void
     const { orgId } = query(OrgOptionalQuery, request);
     if (orgId) assertScope(request, 'organisations:read', orgId);
     else assertScope(request, 'organisations:read');
-    return getDashboard(runtime, request.authIdentity, orgId);
+    return getDashboard(runtime, request.authIdentity, orgId, lang(request));
   });
   app.get('/api/search', async (request) => {
     const value = query(SearchWithOrgQuery, request);
     if (value.orgId) assertScope(request, 'organisations:read', value.orgId);
     else assertScope(request, 'organisations:read');
     const results = searchAll(runtime, request.authIdentity, value.orgId, value.q, value.limit);
-    const definitions = listDefinitions(lang(request), value.q).slice(0, value.limit).map((item) => ({
+    const definitions = (hasScope(request.authIdentity, 'definitions:read') ? listDefinitions(lang(request), value.q) : []).slice(0, value.limit).map((item) => ({
       type: 'definition',
       id: String(item.id),
       orgId: null,

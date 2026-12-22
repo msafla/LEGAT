@@ -92,7 +92,7 @@ export function RetentionPage() {
 
       {result && (
         <Notice tone="success">
-          {result.erased.length} · SHA-256 <code className="text-xs">{result.pvSha256}</code>
+          {result.erased.length} {t('retention.erased')} SHA-256 <code className="text-xs">{result.pvSha256}</code>
         </Notice>
       )}
       {actionError && <ErrorState error={actionError} />}
@@ -124,7 +124,7 @@ export function RetentionPage() {
                         className="size-4"
                         checked={selected.has(key)}
                         onChange={() => toggle(candidate)}
-                        aria-label={`${t('common.selectPlaceholder')} ${candidate.entityId}`}
+                        aria-label={`${t('retention.select')} ${candidate.label ?? ''} (${candidate.entityId})`}
                       />
                     </td>
                     <td className="px-4 py-3">
@@ -133,7 +133,7 @@ export function RetentionPage() {
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <code className="text-xs">{shortId(candidate.entityId, 12)}</code>
+                      {candidate.label ? <span className="font-medium">{candidate.label}</span> : <code className="text-xs">{shortId(candidate.entityId, 12)}</code>}
                     </td>
                     <td className="tabular px-4 py-3">{formatDateTime(candidate.closedAt, lang)}</td>
                     <td className="tabular px-4 py-3">{formatDateTime(candidate.eraseAfter, lang)}</td>
@@ -152,11 +152,11 @@ export function RetentionPage() {
         <div className="panel flex flex-col gap-4 border-red-300 p-5">
           <h2 className="flex items-center gap-2 font-medium text-red-900">
             <Trash2 className="size-5" aria-hidden="true" />
-            {t('retention.title')} — {selected.size}
+            {t('retention.eraseSelected')} ({selected.size})
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="purge-confirmation">EFFACER</Label>
+              <Label htmlFor="purge-confirmation">{t('retention.typeToConfirm')}</Label>
               <Input
                 id="purge-confirmation"
                 value={confirmation}
@@ -171,7 +171,7 @@ export function RetentionPage() {
                 checked={adminConfirmed}
                 onChange={(event) => setAdminConfirmed(event.target.checked)}
               />
-              CONFIRMED
+              {t('retention.adminConfirm')}
             </label>
           </div>
           <div>
@@ -182,7 +182,7 @@ export function RetentionPage() {
               disabled={busy || selected.size === 0 || confirmation !== 'EFFACER' || !adminConfirmed}
               onClick={purge}
             >
-              {busy ? t('common.saving') : t('common.confirm')}
+              {busy ? t('retention.erasing') : t('retention.erase')}
             </Button>
           </div>
         </div>

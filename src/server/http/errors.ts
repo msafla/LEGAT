@@ -110,7 +110,20 @@ export function registerErrorHandler(app: FastifyInstance): void {
     if (status >= 400 && status < 500) {
       return sendProblem(request, reply, status, fastifyError.code ?? 'request_error', fastifyError.message ?? 'Request rejected');
     }
-    request.log.error({ request_id: request.id, code: 'internal_error' });
+    // The request log is disabled (no personal data in logs), so an unexpected
+    // failure is traced on stderr: identifier, route pattern and stack location
+    // only, never the message, URL values or body.
+    const frames = error instanceof Error ? (error.stack ?? '').split('\n').filter((line) => /^\s+at /.test(line)).slice(0, 5) : [];
+    process.stderr.write(`${JSON.stringify({
+      level: 'error',
+      code: 'internal_error',
+      requestId: request.id,
+      method: request.method,
+      route: request.routeOptions?.url ?? null,
+      name: error instanceof Error ? error.name : 'Error',
+      cause: fastifyError.code ?? null,
+      at: frames.map((line) => line.trim()),
+    })}\n`);
     return sendProblem(request, reply, 500, 'internal_error', 'Unexpected server error');
   });
 

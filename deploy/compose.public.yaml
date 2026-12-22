@@ -1,11 +1,11 @@
-# ASTRÉE MS served to a team over HTTPS, with sign-in (LDAP and/or OIDC).
+# LEGAT served to a team over HTTPS, with sign-in (LDAP and/or OIDC).
 #
 #   cp deploy/astree.env.example deploy/astree.env   # fill it in, chmod 600
 #   export ASTREE_DOMAIN=astree.example.com           # DNS points here
 #   docker compose -f deploy/compose.public.yaml up -d
 #
 # Caddy obtains and renews the TLS certificate automatically (ports 80/443).
-# ASTRÉE MS refuses to start on a non-loopback public URL without
+# LEGAT refuses to start on a non-loopback public URL without
 # authentication or without https:// (ASTREE_PUBLIC_URL, see docs/AUTH.md).
 services:
   astree:

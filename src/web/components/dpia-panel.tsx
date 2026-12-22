@@ -8,6 +8,7 @@ import { CheckboxField, DateField, TextField } from '@/components/fields';
 import { api } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 import type { DpiaDto } from '@/lib/types';
+import { dpiaTraceLine } from '../../shared/dpia-trace';
 import type { DpiaCriterion, DpiaScreeningInput } from '../../shared/gdpr';
 import { useAsync } from '@/lib/use-async';
 import { cn } from '@/lib/utils';
@@ -34,16 +35,17 @@ const CONCLUSION_TONE: Record<DpiaDto['conclusion'], string> = {
 /**
  * DPIA screening panel (SPEC §11): CNIL list questions, WP248 criteria
  * pre-checked from the record, server-computed conclusion and trace.
- * ASTRÉE MS does not perform the DPIA itself.
+ * LEGAT does not perform the DPIA itself.
  */
 export function DpiaPanel({ orgId, recordId }: { orgId: string; recordId: string }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { data, error, loading, reload } = useAsync(() => api.getDpia(orgId, recordId), [orgId, recordId]);
   const [form, setForm] = useState<DpiaScreeningInput>({});
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<Error | null>(null);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a background refresh keeps the edits not saved yet
   useEffect(() => {
     if (data) {
       setForm({
@@ -58,7 +60,7 @@ export function DpiaPanel({ orgId, recordId }: { orgId: string; recordId: string
         reviewDate: data.reviewDate,
       });
     }
-  }, [data]);
+  }, [data?.id, data?.revision, recordId]);
 
   if (loading) return <Loading />;
   if (error) return <ErrorState error={error} onRetry={reload} />;
@@ -187,7 +189,7 @@ export function DpiaPanel({ orgId, recordId }: { orgId: string; recordId: string
           </h3>
           <ol className="mt-1 list-inside list-decimal text-xs text-text-secondary">
             {data.trace.map((step) => (
-              <li key={step}>{step}</li>
+              <li key={step}>{dpiaTraceLine(step, lang)}</li>
             ))}
           </ol>
         </div>

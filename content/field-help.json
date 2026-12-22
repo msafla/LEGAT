@@ -11,7 +11,7 @@
         "counterexample": "Divers",
         "control": {
           "kind": "warning",
-          "text": "Avertissement non bloquant si l’intitulé est vague (« gestion », « divers », moins de 4 mots) — contrôle pédagogique ASTRÉE MS (§ 6.2).",
+          "text": "Avertissement non bloquant si l’intitulé est vague (« gestion », « divers », moins de 4 mots) — contrôle pédagogique LEGAT (§ 6.2).",
           "article": "30.1.a"
         }
       },
@@ -24,7 +24,7 @@
         "counterexample": "Miscellaneous",
         "control": {
           "kind": "warning",
-          "text": "Non-blocking warning if the title is vague (\"management\", \"miscellaneous\", fewer than 4 words) — ASTRÉE MS teaching control (§ 6.2).",
+          "text": "Non-blocking warning if the title is vague (\"management\", \"miscellaneous\", fewer than 4 words) — LEGAT teaching control (§ 6.2).",
           "article": "30.1.a"
         }
       }
@@ -286,12 +286,12 @@
         "question": "Quand cette fiche sera-t-elle revue ?",
         "term": "Date de revue",
         "article": "30 (tenue à jour)",
-        "explanation": "ASTRÉE MS propose validation + 1 an par défaut ; la fiche passe « à réviser » après cette date (§ 6.3).",
+        "explanation": "LEGAT propose validation + 1 an par défaut ; la fiche passe « à réviser » après cette date (§ 6.3).",
         "example": "Un an après la validation",
         "counterexample": "Aucune date de revue",
         "control": {
           "kind": "info",
-          "text": "Choix d’ASTRÉE MS pour tenir le registre à jour ; ce n’est pas une échéance légale (§ 6.3).",
+          "text": "Choix de LEGAT pour tenir le registre à jour ; ce n’est pas une échéance légale (§ 6.3).",
           "article": "30"
         }
       },
@@ -299,12 +299,12 @@
         "question": "When will this record be reviewed?",
         "term": "Review date",
         "article": "30 (keeping up to date)",
-        "explanation": "ASTRÉE MS suggests validation + 1 year by default; the record becomes \"to review\" after that date (§ 6.3).",
+        "explanation": "LEGAT suggests validation + 1 year by default; the record becomes \"to review\" after that date (§ 6.3).",
         "example": "One year after validation",
         "counterexample": "No review date",
         "control": {
           "kind": "info",
-          "text": "An ASTRÉE MS choice to keep the register up to date; not a legal deadline (§ 6.3).",
+          "text": "A LEGAT choice to keep the register up to date; not a legal deadline (§ 6.3).",
           "article": "30"
         }
       }
@@ -487,7 +487,7 @@
         "counterexample": "Délai ignoré",
         "control": {
           "kind": "info",
-          "text": "Sans délai contractuel, ASTRÉE MS rappelle « dans les meilleurs délais » (art. 33.2) ; un sous-traitant ne notifie pas la CNIL (§ 8.2, § 10.3).",
+          "text": "Sans délai contractuel, LEGAT rappelle « dans les meilleurs délais » (art. 33.2) ; un sous-traitant ne notifie pas la CNIL (§ 8.2, § 10.3).",
           "article": "33.2"
         }
       },
@@ -500,7 +500,7 @@
         "counterexample": "Deadline ignored",
         "control": {
           "kind": "info",
-          "text": "With no contractual deadline, ASTRÉE MS recalls \"without undue delay\" (Art. 33.2); a processor does not notify the CNIL (§ 8.2, § 10.3).",
+          "text": "With no contractual deadline, LEGAT recalls \"without undue delay\" (Art. 33.2); a processor does not notify the CNIL (§ 8.2, § 10.3).",
           "article": "33.2"
         }
       }
@@ -846,12 +846,12 @@
         "question": "Notifiez-vous la CNIL ?",
         "term": "Notification à l’autorité de contrôle",
         "article": "33.1",
-        "explanation": "Suggéré à partir du niveau Moyen (choix ASTRÉE MS, pas ENISA) ; ne pas notifier exige d’expliquer pourquoi la violation est peu susceptible d’engendrer un risque.",
+        "explanation": "Suggéré à partir du niveau Moyen (choix LEGAT, pas ENISA) ; ne pas notifier exige d’expliquer pourquoi la violation est peu susceptible d’engendrer un risque.",
         "example": "Notification préparée dans le délai de 72 h",
         "counterexample": "Non-notification sans justification",
         "control": {
           "kind": "blocking",
-          "text": "Une justification est obligatoire en cas de non-notification ; après 72 h, le motif du retard est obligatoire (§ 8.2, étape 4). ASTRÉE MS n’envoie rien : la personne notifie (§ 9).",
+          "text": "Une justification est obligatoire en cas de non-notification ; après 72 h, le motif du retard est obligatoire (§ 8.2, étape 4). LEGAT n’envoie rien : la personne notifie (§ 9).",
           "article": "33.1"
         }
       },
@@ -859,12 +859,12 @@
         "question": "Do you notify the CNIL?",
         "term": "Notification to the supervisory authority",
         "article": "33.1",
-        "explanation": "Suggested from the Medium level (an ASTRÉE MS choice, not ENISA); not notifying requires explaining why the breach is unlikely to result in a risk.",
+        "explanation": "Suggested from the Medium level (a LEGAT choice, not ENISA); not notifying requires explaining why the breach is unlikely to result in a risk.",
         "example": "Notification prepared within the 72-hour deadline",
         "counterexample": "Non-notification with no justification",
         "control": {
           "kind": "blocking",
-          "text": "A justification is mandatory when not notifying; after 72 hours, the late reason is mandatory (§ 8.2, step 4). ASTRÉE MS sends nothing: the person notifies (§ 9).",
+          "text": "A justification is mandatory when not notifying; after 72 hours, the late reason is mandatory (§ 8.2, step 4). LEGAT sends nothing: the person notifies (§ 9).",
           "article": "33.1"
         }
       }
@@ -1098,7 +1098,7 @@
         "question": "Quelle est la référence de l’AIPD réalisée ?",
         "term": "Référence et date de l’AIPD",
         "article": "35",
-        "explanation": "Référence du document et date ; ASTRÉE MS ne réalise pas l’AIPD à votre place (§ 11).",
+        "explanation": "Référence du document et date ; LEGAT ne réalise pas l’AIPD à votre place (§ 11).",
         "example": "AIPD-2028-007 du 2028-02-01",
         "counterexample": "Référence inventée sans document",
         "control": {
@@ -1111,7 +1111,7 @@
         "question": "What is the reference of the completed DPIA?",
         "term": "DPIA reference and date",
         "article": "35",
-        "explanation": "Document reference and date; ASTRÉE MS does not perform the DPIA for you (§ 11).",
+        "explanation": "Document reference and date; LEGAT does not perform the DPIA for you (§ 11).",
         "example": "DPIA-2028-007 dated 2028-02-01",
         "counterexample": "Invented reference with no document",
         "control": {

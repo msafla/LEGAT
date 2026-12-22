@@ -1,6 +1,6 @@
-# Contributing to ASTRÉE MS CONSULTING
+# Contributing to LEGAT
 
-Thank you for considering a contribution. ASTRÉE MS is a local-first GDPR records tool
+Thank you for considering a contribution. LEGAT is a local-first GDPR records tool
 — contributions that strengthen pedagogy, correctness of legal content, security or
 accessibility are especially welcome.
 
@@ -10,8 +10,8 @@ accessibility are especially welcome.
   contributions open when the project goes public. Until then, contributions happen
   through the project owner.
 - Version `0.1.0`, pre-release; first public release planned as `1.0.0`.
-- The local source and E2E gates are **green at doc time** (**252 tests in 29
-  files**, **10/10 Playwright tests**). See [docs/VERIFICATION.md](docs/VERIFICATION.md)
+- The local source and E2E gates are **green at doc time** (**283 tests in 33
+  files**, **15/15 Playwright tests**). See [docs/VERIFICATION.md](docs/VERIFICATION.md)
   for dated evidence and scope; no GitHub Actions run is claimed yet.
 
 ## How to contribute (once public)

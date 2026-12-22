@@ -1,6 +1,6 @@
-# AGENTS.md — ASTRÉE MS CONSULTING repository guide for coding agents
+# AGENTS.md — LEGAT repository guide for coding agents
 
-ASTRÉE MS is a local-first GDPR records tool: Fastify 5 + SQLite backend, React 19 web
+LEGAT is a local-first GDPR records tool: Fastify 5 + SQLite backend, React 19 web
 client, MCP stdio server. The specification is [SPEC.md](SPEC.md); implementation
 choices are logged in [docs/DECISIONS.md](docs/DECISIONS.md). **Read both before
 changing anything.** In case of conflict, SPEC.md wins; record minor choices in
@@ -14,7 +14,7 @@ changing anything.** In case of conflict, SPEC.md wins; record minor choices in
    are clients. Exceptions only as declared in the catalog and
    [docs/DECISIONS.md](docs/DECISIONS.md).
 3. **Three equivalent surfaces** (UI, API, MCP). Parity is enforced by the operation
-   catalog (`src/server/openapi/catalog.ts`, 100 operations) and tested; any new
+   catalog (`src/server/openapi/catalog.ts`, 101 operations) and tested; any new
    operation must declare its `ui` / `api` / `mcp` / `parity` flags honestly. The
    catalog parity test covers every MCP dispatch branch.
 4. **Strict validation.** Every input (body, query, MCP args, imports, pasted JSON)
@@ -41,7 +41,7 @@ changing anything.** In case of conflict, SPEC.md wins; record minor choices in
 | `src/server/auth/` | Team sign-in: providers (LDAP/OIDC), sessions, service, cookies + `INTEGRATION.md` notes |
 | `src/server/modules/gdpr/` | GDPR domain: records, breaches, DPIA, obligations, notifications, alerts, parties, rules |
 | `src/server/routes/` | Thin routes: validate, delegate to domain (incl. `auth.ts`, `accounts.ts`, `members.ts`, `organisation-transfer.ts`) |
-| `src/server/db/migrations/` | `NNN_name.sql` — `001_initial`, `002_mcp_payload`, `003_auth`, `004_instance_proposals`, `005_session_absolute_expiry`, `006_proposal_client_name` (schema v6) |
+| `src/server/db/migrations/` | `NNN_name.sql` — `001_initial`, `002_mcp_payload`, `003_auth`, `004_instance_proposals`, `005_session_absolute_expiry`, `006_proposal_client_name`, `007_erasure_redaction` (schema v7) |
 | `src/server/reports/` | Pure PDF templates + deterministic renderer (`takumi-pdf`) + shared HTTP/MCP builder |
 | `src/server/openapi/` | Operation catalog + OpenAPI document generation |
 | `src/server/http/` | Guards (Host/Origin/CSRF), security headers, errors (problem+json), versioning |
@@ -53,37 +53,37 @@ changing anything.** In case of conflict, SPEC.md wins; record minor choices in
 | `deploy/` | `astree.env.example`, `compose.public.yaml` (Caddy + auth) |
 | `docs/brand/` | Logo/symbol SVG, favicon, brand README |
 | `docs/BACKUPS.md` | Disk/volume encryption, key management, backup and restore runbook |
-| `docs/VERIFICATION.md` | Dated local verification evidence; `docs/screenshots/` contains README selections and the complete post-rename 86-PNG reference set |
+| `docs/VERIFICATION.md` | Dated local verification evidence; `docs/screenshots/` contains README selections and the complete 88-PNG reference set |
 
 ## Commands
 
-State verified 2026-12-19 by the main agent (re-run before relying on it):
+State verified 2026-12-22 on Node 24.21.0 (re-run before relying on them):
 
 | Command | State | Meaning |
 | --- | --- | --- |
 | `npm ci` | works | Install exact dependencies; post-rename Docker and fresh-copy runs each installed **606 packages** with 0 vulnerabilities |
 | `npm run typecheck` | **green** | `tsc` on node and web configs (pretypecheck regenerates the API client) |
 | `npm run lint` | **green** | Biome lint |
-| `npm run check` | **green** | typecheck + lint + vitest — **252 tests in 29 files** (unit, integration, security, mcp, content) |
+| `npm run check` | **green** | typecheck + lint + vitest — **283 tests in 33 files** (unit, integration, security, mcp, content) |
 | `npm run check:contrast` | **green** | 11 published brand-token pairs; thresholds + exact DESIGN.md ratios, with a negative control |
 | `npm run smoke` | **green** | **2 dependency tests**: static route discovery through glob + real XLSX write/read through archiver/uuid |
-| `npm run test:e2e` | **green** | **10 Playwright tests** in `tests/e2e/` (pretest:e2e builds first), including members CRUD and account administration |
+| `npm run test:e2e` | **green** | **15 Playwright tests** in `tests/e2e/` (pretest:e2e builds first), including members CRUD and account administration |
 | `npm run build` | **green** | typecheck + Vite web build + esbuild API/MCP bundle + asset copy |
 | `npm start` | works | Serves `dist/server/index.js` on port **4318**; automatic backup at startup then every `ASTREE_BACKUP_INTERVAL_MS` |
 | `npm run mcp` | works after build | MCP stdio server (`dist/mcp/server.js`) |
 | `npm run dev` / `dev:demo` | works | `scripts/dev.ts` (demo variant freezes the clock) |
 | `npm run seed:demo` / `demo:reset` | works, live-tested | Seed/reset/reseed the demo dataset; reset is protected by the `demo-seed.json` marker |
 | `npm run diagnose` | works | `scripts/diagnose.mjs` environment/data diagnosis |
-| `npm run capture` | works | Renamed-app campaign **86/86 Chromium 153.0.8010.12**, 18 screens × FR/EN × 1x/2x with long-page tiles; hashes/dimensions validated and sampled FR/EN visual review completed. The **86 PNG** reference set and portable manifest are versioned in `docs/screenshots/reference/`; explicit Chromium fallback after the matched Obscura rendering check |
-| `npm run capture:pdf` | references verified | Deliberate regeneration of 17 PDF fixtures / 67 reference PNGs + manifest; visual tests never update references |
+| `npm run capture` | **green 2026-12-22** | LEGAT campaign **88/88 Chromium 153.0.8010.12** in `tmp-captures/20261222-legat/`, 19 screens × FR/EN × 1x/2x with long-page tiles; hashes/dimensions validated and French 1x set reviewed on contact sheets (EN not reviewed). The **88 PNG** reference set and portable manifest are versioned in `docs/screenshots/reference/`; explicit Chromium fallback after the matched Obscura rendering check |
+| `npm run capture:pdf` | **green 2026-12-20** | Deliberate regeneration of 17 PDF fixtures / 67 reference PNGs + manifest; 21/21 visual tests green; visual tests never update references |
 | `npm run audit:deps` | **green** | `npm audit --omit=dev --audit-level=high` (2026-12-19 after exact glob/uuid overrides: **0 vulnerabilities**, full audit also 0) |
 
 Definition of done (SPEC §27): `npm run check` **and** `npm run test:e2e` green.
 Brand/token changes also require `npm run check:contrast`. Both required gates are
-green at doc time. Docker/Trivy/gitleaks/fresh-copy preflight and capture
-results are recorded in [docs/VERIFICATION.md](docs/VERIFICATION.md); no image,
+green on 2026-12-22, with Docker, Trivy, gitleaks and a fresh copy.
+All results are recorded in [docs/VERIFICATION.md](docs/VERIFICATION.md); no image,
 tag or release has been published. The fresh-clone `repo-preflight` job is
-configured and statically validated, but its ASTRÉE MS CI run remains pending.
+configured and statically validated, but its LEGAT CI run remains pending.
 
 ## Runtime facts
 
@@ -94,14 +94,15 @@ configured and statically validated, but its ASTRÉE MS CI run remains pending.
   [docs/AUTH.md](docs/AUTH.md) and [docs/MAINTENANCE.md](docs/MAINTENANCE.md).
 - Data directory: SQLite base `astree.sqlite`, `backups/`, instance lock
   `<dataDir>.lock` (sibling of the data dir — keep it writable).
-- Schema version **6** (`CURRENT_SCHEMA_VERSION` in `src/server/db/migrate.ts`; next free migration **007**). Sessions have sliding idle expiry capped by `ASTREE_SESSION_ABSOLUTE_MS` (default 12 h, migration 005). Proposals preserve the self-declared MCP client label internally for audit (migration 006). Account administration needed no migration.
+- Schema version **7** (`CURRENT_SCHEMA_VERSION` in `src/server/db/migrate.ts`; next free migration **008**). Sessions have sliding idle expiry capped by `ASTREE_SESSION_ABSOLUTE_MS` (default 12 h, migration 005). Proposals preserve the self-declared MCP client label internally for audit (migration 006). Account administration needed no migration.
 - Demo mode: `ASTREE_DEMO=1` freezes the clock at `2028-04-15T10:00:00Z`
   (`DEMO_CLOCK` in `src/shared/limits.ts`). Dataset **demo-v2** includes four
   memberships across three fictitious users. Demo **IDs are server-generated, not
   deterministic**; data/timestamps are deterministic; `demo-seed.json` protects reset.
-- Content version: **`2026.12.19-brand.1`** (`CONTENT_VERSION` in
-  `src/shared/limits.ts`, mirrored in `content/manifest.json`). The rename did not
-  change source-entry versions, offline legal sources or verification statuses.
+- Content version: **`2026.12.20-brand.1`** (`CONTENT_VERSION` in
+  `src/shared/limits.ts`, mirrored in `content/manifest.json`). The LEGAT display
+  rename did not change source-entry versions, legal citations in offline sources
+  or verification statuses.
   Any content change bumps both version locations and goes through a release.
 
 ## Recipes
@@ -123,7 +124,7 @@ configured and statically validated, but its ASTRÉE MS CI run remains pending.
 ### Add a migration
 
 1. Create `src/server/db/migrations/NNN_description.sql` (next free number; currently
-   `007`).
+   `008`).
 2. Never modify an existing migration. Bump `CURRENT_SCHEMA_VERSION` in
    `src/server/db/migrate.ts` and register the migration in `MIGRATIONS`.
 3. Every business table carries `org_id`, `revision`, `created_at`, `updated_at`;

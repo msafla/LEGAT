@@ -2,8 +2,10 @@ import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import {
   BreachDataSchema,
+  BreachPatchSchema,
   BreachEventInputSchema,
   CnilNotificationInputSchema,
+  CnilNotificationPatchSchema,
   ProcessorAlertInputSchema,
   ProcessorAlertPackageSchema,
 } from '../../shared/gdpr';
@@ -95,7 +97,7 @@ export function registerBreachRoutes(app: FastifyInstance, runtime: Runtime): vo
   app.patch(`${base}/:id`, async (request, reply) => {
     const { orgId, id } = params(OrgIdParamsSchema, request);
     assertScope(request, 'breaches:write', orgId);
-    const input = body(BreachDataSchema, request);
+    const input = body(BreachPatchSchema, request);
     const value = updateBreach(runtime, orgId, id, input, revision(request) as number, lang(request));
     return sendWithRevision(reply, value);
   });
@@ -155,7 +157,7 @@ export function registerBreachRoutes(app: FastifyInstance, runtime: Runtime): vo
   app.patch('/api/orgs/:orgId/notifications/:notificationId', async (request, reply) => {
     const { orgId, notificationId } = params(NotificationParams, request);
     assertScope(request, 'cnil_notifications:prepare', orgId);
-    const input = body(CnilNotificationInputSchema, request);
+    const input = body(CnilNotificationPatchSchema, request);
     const value = updateNotification(runtime, orgId, notificationId, input, revision(request) as number);
     return sendWithRevision(reply, value);
   });

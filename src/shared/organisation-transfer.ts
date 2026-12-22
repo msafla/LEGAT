@@ -104,6 +104,7 @@ export const OrganisationTransferRetentionCandidateSchema = z
     entityId: IdSchema,
     closedAt: IsoDateTimeSchema,
     eraseAfter: IsoDateTimeSchema,
+    label: z.string().max(160).optional(),
   })
   .strict();
 

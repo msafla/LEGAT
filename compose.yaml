@@ -1,4 +1,4 @@
-# ASTRÉE MS — installation from the signed image published on GHCR.
+# LEGAT — installation from the signed image published on GHCR.
 #
 #   curl -fsSLO https://github.com/msafla/astree_ms_consulting/releases/latest/download/compose.yaml
 #   docker compose up -d        # then open http://127.0.0.1:4318

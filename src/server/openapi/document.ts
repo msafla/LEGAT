@@ -73,18 +73,18 @@ export function openApiDocument() {
   return {
     openapi: '3.1.0',
     info: {
-      title: 'ASTRÉE MS CONSULTING API',
+      title: 'LEGAT API',
       version: '0.1.0',
-      description: 'API-first GDPR records, obligations, breaches and preparation workflows. No notification is sent by ASTRÉE MS.',
+      description: 'API-first GDPR records, obligations, breaches and preparation workflows. No notification is sent by LEGAT.',
     },
     servers: [{ url: 'http://127.0.0.1:4318' }],
     paths,
     components: {
       schemas,
-      securitySchemes: { bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'ASTRÉE MS CONSULTING API key' } },
+      securitySchemes: { bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'LEGAT API key' } },
     },
     security: [{ bearerAuth: [] }],
-    'x-astree-content-version': '2026.12.19-brand.1',
+    'x-astree-content-version': '2026.12.20-brand.1',
     'x-astree-parity-exceptions': PARITY_EXCEPTIONS,
   };
 }

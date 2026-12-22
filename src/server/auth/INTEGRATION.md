@@ -168,7 +168,7 @@ transaction as the change (SPEC §2.5).
   `src/web/pages/accounts.tsx`, using `accounts:read`/`accounts:write`.
   Assistant IA/MCP is forbidden. Self-disable and last-enabled-instance-admin
   guards apply; disabling revokes sessions atomically.
-- Password reset is **not** an ASTRÉE MS operation and remains with LDAP/OIDC.
+- Password reset is **not** a LEGAT operation and remains with LDAP/OIDC.
   `destroyUserSessions` in `auth/sessions.ts` is now used by the accounts domain.
 - MCP instance parity and its accepted global-write/no-idempotency-channel limits
   are owner-arbitrated in `docs/DECISIONS.md`; see also `docs/MCP.md` and

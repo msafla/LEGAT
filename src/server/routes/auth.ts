@@ -2,11 +2,15 @@ import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { createAuthService, type AuthService } from '../auth/service';
 import {
+  clearOidcStateCookieHeader,
   clearSessionCookieHeader,
+  OIDC_STATE_COOKIE,
+  oidcStateCookieHeader,
   parseCookies,
   SESSION_COOKIE,
   sessionCookieHeader,
 } from '../auth/cookies';
+import { hashSessionToken, OIDC_TRANSACTION_TTL_MS } from '../auth/sessions';
 import type { IdentityContext } from '../context';
 import { AppError } from '../http/errors';
 import type { Runtime } from '../runtime';
@@ -53,6 +57,12 @@ const LoginBodySchema = z
   })
   .strict();
 
+/**
+ * Unlike every other input, unknown parameters are ignored here and not
+ * refused: RFC 6749 §4.1.2 requires it, and common providers add their own
+ * (`session_state` for Keycloak, `scope`, `authuser` and `prompt` for Google).
+ * Only the declared values are read.
+ */
 const OidcCallbackQuerySchema = z
   .object({
     code: z.string().min(1).max(4096).optional(),
@@ -60,8 +70,7 @@ const OidcCallbackQuerySchema = z
     error: z.string().max(200).optional(),
     error_description: z.string().max(2000).optional(),
     iss: z.string().max(500).optional(),
-  })
-  .strict();
+  });
 
 const EmptyBodySchema = z.object({}).strict();
 
@@ -147,26 +156,42 @@ export function registerAuthRoutes(
     return reply.send({ ok: true });
   });
 
-  app.get('/auth/oidc/start', async (_request, reply) => {
-    const { authorizationUrl } = await service.beginOidcLogin();
-    return reply.redirect(authorizationUrl, 302);
+  app.get('/auth/oidc/start', async (request, reply) => {
+    try {
+      const { authorizationUrl, stateHash } = await service.beginOidcLogin();
+      reply.header(
+        'set-cookie',
+        oidcStateCookieHeader(stateHash, runtime.config, OIDC_TRANSACTION_TTL_MS),
+      );
+      return reply.redirect(authorizationUrl, 302);
+    } catch (error) {
+      if (error instanceof AppError) throw error;
+      // This is a page navigation: show the login page, not a JSON error.
+      request.log.error({ err: error }, 'OIDC provider is unreachable');
+      return reply.redirect('/login?error=oidc_failed', 303);
+    }
   });
 
   app.get('/auth/oidc/callback', async (request, reply) => {
-    const fail = () => reply.redirect('/login?error=oidc_failed', 303);
+    const fail = () => {
+      reply.header('set-cookie', clearOidcStateCookieHeader(runtime.config));
+      return reply.redirect('/login?error=oidc_failed', 303);
+    };
     try {
       const value = query(OidcCallbackQuerySchema, request);
       if (value.error) return fail();
+      const expected = parseCookies(request.headers.cookie)[OIDC_STATE_COOKIE];
+      if (!expected || !value.state || hashSessionToken(value.state) !== expected) return fail();
       // Rebuilt from the configured canonical origin, never from Host.
       const callbackUrl = new URL(
         request.originalUrl ?? request.url,
         runtime.config.canonicalOrigin,
       );
       const result = await service.completeOidcLogin(callbackUrl, userAgent(request));
-      reply.header(
-        'set-cookie',
+      reply.header('set-cookie', [
         sessionCookieHeader(result.token, runtime.config, result.cookieMaxAgeMs),
-      );
+        clearOidcStateCookieHeader(runtime.config),
+      ]);
       return reply.redirect('/', 303);
     } catch (error) {
       request.log.error({ err: error }, 'OIDC callback failed');

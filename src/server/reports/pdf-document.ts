@@ -1,5 +1,5 @@
 /**
- * Takumi PDF renderer for ASTRÉE MS report templates (SPEC §19.3 charter).
+ * Takumi PDF renderer for LEGAT report templates (SPEC §19.3 charter).
  *
  * Layout facts verified empirically against takumi-pdf 0.15.0 under Node 24
  * (see tests/reference/pdf/manifest.json for the pinned tool versions):
@@ -385,7 +385,7 @@ export async function buildDocumentPdf(options: BuildDocumentPdfOptions): Promis
       },
     },
     createElement('div', { style: { color: COLOR.accent, fontSize: 40, fontWeight: 600, lineHeight: 1 } }, '*'),
-    createElement('div', { style: { marginTop: 88, fontSize: 13, letterSpacing: 4, fontWeight: 500 } }, 'ASTRÉE MS'),
+    createElement('div', { style: { marginTop: 88, fontSize: 13, letterSpacing: 4, fontWeight: 500 } }, 'LEGAT'),
     createElement(
       'div',
       { style: { marginTop: 28, fontSize: 12, letterSpacing: 3, fontWeight: 600, color: COLOR.accent } },
@@ -471,7 +471,7 @@ export async function buildDocumentPdf(options: BuildDocumentPdfOptions): Promis
     createElement(
       'span',
       { style: { fontSize: 8, letterSpacing: 1, color: COLOR.violet, fontWeight: 500 } },
-      'ASTRÉE MS',
+      'LEGAT',
     ),
   );
 

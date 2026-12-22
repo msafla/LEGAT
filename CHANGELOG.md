@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to ASTRÉE MS are documented in this file. The format follows
+All notable changes to LEGAT are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once `1.0.0` ships.
 
@@ -9,6 +9,75 @@ validation; per SPEC §30.1, there is **no release before the end of lot 5** and
 first public release will be `1.0.0`.
 
 ## [Unreleased]
+
+### Changed — full review before publication (2026-12-22)
+
+**Upgrade note.** Migration `007_erasure_redaction` runs at first start (schema
+**v7**). API keys that export, search, use the dashboard or call `ai.*` now also
+need the read or write scope of the data involved: check existing keys.
+
+Fixed:
+
+- Retention purge now also empties the erased content held in audit events, record
+  versions and proposals. The rows, dates and authors are kept.
+- Exports, search, dashboard and AI drafts no longer return data the key or role
+  cannot read.
+- A field can be emptied: `null` clears it on `PATCH`. It previously kept its value.
+- Times are entered and shown in the organisation timezone, including across clock
+  changes. The 72-hour clock could start at the wrong time.
+- List fields accept spaces and new lines while typing. Validating, closing or adding
+  an event first saves pending edits, and leaving a page with unsaved edits warns.
+- OIDC sign-in works with providers that add callback parameters (Keycloak, Google),
+  recovers after an identity-provider outage without a restart, shows a readable
+  error, and is bound to the browser that started it (login CSRF).
+- AI proposals carry the target, the current values and the warnings of the
+  resulting state, as SPEC §18.3 requires. They are rehearsed in a rolled-back
+  transaction, so an invalid one is refused at once.
+- Glossary links in the guidance pointed to two terms that did not exist.
+- No screen scrolls sideways on a phone; the skip link no longer leaves the page.
+
+Added:
+
+- Screens to import an existing register (CSV/XLSX, CNIL template: accents, `;`,
+  French dates, ignored columns listed) and an organisation, and to read the audit
+  journal in plain words.
+- Editors for transfers, retention periods, article 28.3 clauses and per-client
+  counts, which replace raw JSON fields.
+- `obligations.clearOverride` withdraws an override (**101 operations**).
+- The dashboard leads with what is left to do; the approval screen compares before
+  and after, field by field.
+
+Evidence: `docs/VERIFICATION.md` §20.
+
+### Changed — LEGAT display rename (2026-12-20)
+
+- The owner selected **LEGAT** alone: **L**ocal-first **E**ngagements, **G**DPR,
+  **A**ccountability & **T**racking. Current FR/EN UI, API, PDF, MCP, content
+  JSON, documentation and test display copy was updated.
+- The visible MCP server name is now **`legat`**, pinned by the stdio handshake
+  test. Tool names, the `astree.*` sandbox namespace, proposal location
+  `astree`, `AstreeError` and versioned schemas are unchanged. `ASTREE_*` variables,
+  `X-Astree-*` headers, cookie/key/storage names, package/repository/image names,
+  data paths, demo marker, published migrations and port 4318 are preserved.
+- The constellation symbol is byte-identical. The local-Poppins vector wordmark
+  now reads LEGAT on one line (300×128 viewBox); SVG labels and the favicon label
+  were updated without changing favicon geometry or technical filenames.
+- Content version is **`2026.12.20-brand.1`**. Offline source files, source-entry
+  versions, legal citations and verification statuses were not changed; this is
+  not legal counter-verification. `SPEC.md` remains unchanged pending separate
+  owner confirmation.
+- Regenerated **17 PDF fixtures / 67 pages** and the deliberate **86-PNG UI
+  reference set**, including the four README selections. Contrast controls,
+  PDF visual tests (**21/21**), UI integrity tests (**3/3**), `npm run check`
+  (**252/252 tests in 29 files**), `npm run test:e2e` (**10/10**) and the
+  production build are green. Evidence: `docs/VERIFICATION.md` §19.
+- No package/bin/CLI alias was added under the display-only scope. The gitignored
+  LinkedIn draft in `post/` was regenerated from the forge YAML sources: five
+  updated FR 2x captures, 9 reviewed PNG slides at 1080×1350, a 9-page
+  `legat-carrousel.pdf`, a 1280×640 social preview and FR **2 219** / EN **2 015**
+  posts. Promoted files are byte-identical to the reviewed forge outputs and the
+  old-name PDFs were removed. It remains a non-publishable draft. No commit,
+  push, remote, tag, release or publication was made for this rename.
 
 ### Changed — ASTRÉE MS CONSULTING rename and local launch kit (2026-12-19)
 

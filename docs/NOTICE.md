@@ -1,11 +1,11 @@
-# ASTRÉE MS CONSULTING — Notice
+# LEGAT — Notice
 
 *Tour of the screens and everyday usage. A printable, styled version of this notice
 is available in [`notice.html`](notice.html). Interface and documents exist in French
 and English; this notice is written in English, legal terms keep their French names
 as shown in the interface.*
 
-> **Not legal advice.** ASTRÉE MS helps you document your processing and prepare your
+> **Not legal advice.** LEGAT helps you document your processing and prepare your
 > decisions. It never sends anything for you and never replaces a human decision.
 > *Ne constitue pas un conseil juridique.*
 
@@ -13,9 +13,9 @@ as shown in the interface.*
 screens and [VERIFICATION.md](VERIFICATION.md) for the complete 78-PNG local campaign,
 rendering-engine check and SHA-256 manifest validation. All shown data is fictitious.
 
-## 1. What ASTRÉE MS is for
+## 1. What LEGAT is for
 
-ASTRÉE MS keeps the GDPR records of your organisation(s) and tells you which obligations
+LEGAT keeps the GDPR records of your organisation(s) and tells you which obligations
 apply, **explaining every answer**. Each field shows four layers, always visible:
 
 1. **A simple question** — « Why do you collect this data? »
@@ -54,7 +54,7 @@ reference book with contract references and contractual alert delays.
 
 ## 3. The screens
 
-Navigation: **ASTRÉE MS · Dashboard · Registers (Controller, Processor) · Breaches ·
+Navigation: **LEGAT · Dashboard · Registers (Controller, Processor) · Breaches ·
 Obligations · Definitions** · organisation selector · FR/EN · profile.
 
 | Screen | What you do there |
@@ -98,7 +98,7 @@ badge and is audited.
 
 ### 4.2 Screen a processing for DPIA (art. 35)
 
-ASTRÉE MS **does not carry out DPIAs**. For each controller record it computes a
+LEGAT **does not carry out DPIAs**. For each controller record it computes a
 conclusion with its trace, in order: CNIL mandatory list → art. 35.3 cases → CNIL
 exemption list → the nine WP248 criteria (≥ 2 criteria → *Necessary*; 1 → *To
 assess*; 0 → *Not required a priori*). Criteria are pre-checked from the record's
@@ -121,7 +121,7 @@ a declared **high residual risk** reminds you of the **prior consultation of the
    Flags shown without changing the score: **more than 100 people**, **unintelligible
    data** (strong encryption, key not compromised → art. 34.3.a exception). The level
    is an aid: you may correct it with a written justification. The method predates the
-   GDPR and its scores have no legal scope; ASTRÉE MS says so.
+   GDPR and its scores have no legal scope; LEGAT says so.
 4. **Decisions** (controller facet), each with a suggestion and a mandatory
    justification: **notify the CNIL** (suggested from *Medium*; not notifying requires
    explaining why the breach is « unlikely to result in a risk »; past 72 h, the reason
@@ -147,7 +147,7 @@ reason for delay…).
 - After sending: record the date/time, type and CNIL notification number. Complementary
   notifications chain to the initial one, each with its versioned dossier.
 
-**ASTRÉE MS sends nothing**: it prepares, you notify.
+**LEGAT sends nothing**: it prepares, you notify.
 
 ### 4.5 Alert a controller (processor facet)
 
@@ -165,7 +165,7 @@ unknown elements and the date of the next complement.
   breach (controller facet); the same operation exists in the API
   (`POST /api/v1/orgs/{orgId}/imports/processor-alert`) and is covered by E2E. The
   controller's awareness defaults to the **alert reception date** (editable) — their
-  72 h start then. ASTRÉE MS explains why: a controller is deemed aware when its
+  72 h start then. LEGAT explains why: a controller is deemed aware when its
   processor informs it.
 
 ### 4.6 Diagnose obligations
@@ -185,7 +185,7 @@ Two ways, described in detail in [MCP.md](MCP.md):
 
 - **MCP**: plug your assistant (Claude, Codex, Mistral Vibe, local model). Each write
   scope of the key is **Direct** or **With approval**; approvals happen in the
-  assistant (MCP elicitation) or in ASTRÉE MS (« À approuver » screen).
+  assistant (MCP elicitation) or in LEGAT (« À approuver » screen).
 - **Copy-paste**: button **« Préparer pour mon IA »** copies an instruction, the
   expected JSON schema and the current guidance; zone **« Coller la réponse de mon
   IA »** validates the JSON strictly and saves it as a **draft** (never validated
@@ -205,7 +205,7 @@ an expiry (**default 1 year, maximum 1 year** — no key without expiry). The ke
 D-7. Assistant IA keys cannot hold `keys:manage`, `members:write`, `backups:restore`
 or `proposals:approve`, and `breaches:read` is unticked by default at creation. For
 each write scope you also choose the **approval location**: « in the assistant or in
-ASTRÉE MS » (`assistant_or_astree`, default) or « in ASTRÉE MS only » (`astree_only`).
+LEGAT » (`assistant_or_astree`, default) or « in LEGAT only » (`astree_only`).
 
 ### 4.9 Retention and erasure
 
@@ -249,8 +249,8 @@ error messages follow `Accept-Language`.
 
 ## 6. Limits to keep in mind
 
-- ASTRÉE MS **prepares, it does not send** (CNIL, people, clients).
-- ASTRÉE MS **does not carry out DPIAs**; it indicates when one is necessary.
+- LEGAT **prepares, it does not send** (CNIL, people, clients).
+- LEGAT **does not carry out DPIAs**; it indicates when one is necessary.
 - Severity scores and obligation conclusions are **decision aids**, never legal
   conclusions; the tool says so and shows its sources.
 - Legal content is versioned and counter-verified before each release; the current

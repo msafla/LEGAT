@@ -1,9 +1,9 @@
 import { BookOpen, Search } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { EmptyState, ErrorState, Loading, PageHeader } from '@/components/states';
 import { api } from '@/lib/api';
-import { formatDate } from '@/lib/format';
+import { foldText, formatDate } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import type { DefinitionDto } from '../../shared/gdpr';
 import { useAsync } from '@/lib/use-async';
@@ -16,14 +16,20 @@ export function DefinitionsPage() {
   const [search, setSearch] = useState(termFilter);
   const [selectedId, setSelectedId] = useState<string | null>(termFilter || null);
 
+  // A related term or a guidance link changes the URL while this page stays open.
+  useEffect(() => {
+    setSearch(termFilter);
+    if (termFilter) setSelectedId(termFilter);
+  }, [termFilter]);
+
   const { data, error, loading, reload } = useAsync(() => api.listDefinitions(lang), [lang]);
 
   const definitions = useMemo(() => {
     const items = data ?? [];
-    const needle = search.trim().toLowerCase();
+    const needle = foldText(search.trim());
     if (!needle) return items;
     return items.filter((item) =>
-      `${item.term} ${item.simpleExplanation} ${item.legalDefinition} ${item.id}`.toLowerCase().includes(needle),
+      foldText(`${item.term} ${item.simpleExplanation} ${item.legalDefinition} ${item.id}`).includes(needle),
     );
   }, [data, search]);
 
@@ -81,14 +87,14 @@ export function DefinitionsPage() {
             </ul>
           </nav>
 
-          {selected && <DefinitionDetail definition={selected} />}
+          {selected && <DefinitionDetail definition={selected} all={data ?? []} />}
         </div>
       )}
     </div>
   );
 }
 
-function DefinitionDetail({ definition }: { definition: DefinitionDto }) {
+function DefinitionDetail({ definition, all }: { definition: DefinitionDto; all: DefinitionDto[] }) {
   const { t, lang } = useI18n();
   return (
     <article className="panel flex flex-col gap-4 p-6">
@@ -131,9 +137,13 @@ function DefinitionDetail({ definition }: { definition: DefinitionDto }) {
           <h3 className="text-sm font-medium">{t('definitions.related')}</h3>
           <div className="mt-1 flex flex-wrap gap-1.5">
             {definition.relatedTerms.map((term) => (
-              <span key={term} className="rounded-full border border-border-brand bg-surface-soft px-2.5 py-0.5 text-xs">
-                {term}
-              </span>
+              <a
+                key={term}
+                href={`#/definitions?term=${encodeURIComponent(term)}`}
+                className="rounded-full border border-border-brand bg-surface-soft px-2.5 py-0.5 text-xs text-brand-primary underline-offset-2 hover:underline"
+              >
+                {all.find((item) => item.id === term)?.term ?? term}
+              </a>
             ))}
           </div>
         </section>

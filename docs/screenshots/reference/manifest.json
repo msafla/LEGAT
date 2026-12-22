@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-12-19T21:25:31.595Z",
+  "createdAt": "2026-12-22T00:51:43.308Z",
   "engine": "chromium",
   "engineVersion": "153.0.8010.12",
   "cdpOrigin": null,
@@ -14,8 +14,8 @@
       "page": "01-onboarding",
       "lang": "fr",
       "scale": 1,
-      "bytes": 98256,
-      "sha256": "96461c031bd03775f93bd7ceb646cbd119c2990289ec071d18d25f8a3535dffd",
+      "bytes": 96336,
+      "sha256": "900d4e97841d6e3972a1eafa60c3146037b9183e410ea653ea24c73a2ed5270c",
       "width": 1440,
       "height": 900
     },
@@ -24,8 +24,8 @@
       "page": "01-onboarding",
       "lang": "fr",
       "scale": 2,
-      "bytes": 249185,
-      "sha256": "033c515ec2ee7e7408883cdf7d530fd9dff038c16f120d804c8c05338988608f",
+      "bytes": 244806,
+      "sha256": "206d7be30c5149149fff0f8acdd2813d40a1b30c22d9dd39832abfc1b6ac9a0a",
       "width": 2880,
       "height": 1800
     },
@@ -34,8 +34,8 @@
       "page": "01-onboarding",
       "lang": "en",
       "scale": 1,
-      "bytes": 99595,
-      "sha256": "2416b7aae2c8f6d8a215c8f5c5150ca3f0c5ede504e954d6c227a83b4b917e82",
+      "bytes": 96905,
+      "sha256": "7bdb425804efb15a4298480f731b67910e3cf82139e95c9ebc695ec86bf4e39e",
       "width": 1440,
       "height": 900
     },
@@ -44,8 +44,8 @@
       "page": "01-onboarding",
       "lang": "en",
       "scale": 2,
-      "bytes": 252210,
-      "sha256": "060ae411085be99df1b6c11b815aacfda61c66f408d223a4eb61beb2438210b5",
+      "bytes": 245781,
+      "sha256": "836707f1e421018f87906bd6c57bf3c7b143f0558192531a689fc84b6870c52b",
       "width": 2880,
       "height": 1800
     },
@@ -54,156 +54,168 @@
       "page": "02-dashboard",
       "lang": "fr",
       "scale": 1,
-      "bytes": 330970,
-      "sha256": "bd7d715a2f1a748d20258a997487971802f630b7e9210a81676f323ad4395ebe",
+      "bytes": 314766,
+      "sha256": "588a0824d2c4c42f2be4ab4e97f551906d52afcf0afd60f763e2151254cb2921",
       "width": 1440,
-      "height": 1897
+      "height": 1490
     },
     {
       "file": "02-dashboard.fr@2x.png",
       "page": "02-dashboard",
       "lang": "fr",
       "scale": 2,
-      "bytes": 919539,
-      "sha256": "4acb0f018d9be9b42ebb2377161b1cce4b56b67a3a3c76454aecfde0befc24e2",
+      "bytes": 891210,
+      "sha256": "fdc3d4c663da7143d95aabd3ad9d960108aa3a8777d5745020ef93b6845bec8a",
       "width": 2880,
-      "height": 3794
+      "height": 2980
     },
     {
       "file": "02-dashboard.en@1x.png",
       "page": "02-dashboard",
       "lang": "en",
       "scale": 1,
-      "bytes": 330791,
-      "sha256": "fbd50ca514826433c4305c8e1e9c562657ce8afa392b1ff846075e39a97b62ff",
+      "bytes": 311230,
+      "sha256": "46e6135a04a694280a56ecbe00bc3da97359fdf6606201e476bd1a8ae0d2e772",
       "width": 1440,
-      "height": 1821
+      "height": 1490
     },
     {
       "file": "02-dashboard.en@2x.png",
       "page": "02-dashboard",
       "lang": "en",
       "scale": 2,
-      "bytes": 924289,
-      "sha256": "21b111b8febc833f91496a7c79cc0c8357644dcaa5c3b54404504a2d9bfbdb75",
+      "bytes": 883349,
+      "sha256": "5eb7e9d766d26258fa4ec0eaf217e99b96c4c2e6a0850b82397b9e8c6d2dee8b",
       "width": 2880,
-      "height": 3642
+      "height": 2980
     },
     {
       "file": "03-organisation.fr@1x.png",
       "page": "03-organisation",
       "lang": "fr",
       "scale": 1,
-      "bytes": 192132,
-      "sha256": "6bab0906f9e55c7908acf1a1a05305347ab3a5da6f5ae73b9593b35582871718",
+      "bytes": 167647,
+      "sha256": "0adc2d9012e18039e4cdb94bfef03e5dfaec70f371a200aa336d89061e7d3d97",
       "width": 1440,
-      "height": 2355
+      "height": 1993
     },
     {
-      "file": "03-organisation.fr@2x.part1.png",
+      "file": "03-organisation.fr@2x.png",
       "page": "03-organisation",
       "lang": "fr",
       "scale": 2,
-      "part": 1,
-      "parts": 2,
-      "bytes": 391057,
-      "sha256": "679ad60465d668393eaee5b487ce27f34800cecb2e028d750d65035975533271",
+      "bytes": 405269,
+      "sha256": "21f70cea2fdd02058a74956cbc577b0cd3376e64f9c06f73f7aa70cf7c491bda",
       "width": 2880,
-      "height": 4096
-    },
-    {
-      "file": "03-organisation.fr@2x.part2.png",
-      "page": "03-organisation",
-      "lang": "fr",
-      "scale": 2,
-      "part": 2,
-      "parts": 2,
-      "bytes": 67935,
-      "sha256": "203de2021ee2a772d4b9fd8b3948bad6900f15865d961c8694ad4b341ddbdd02",
-      "width": 2880,
-      "height": 614
+      "height": 3986
     },
     {
       "file": "03-organisation.en@1x.png",
       "page": "03-organisation",
       "lang": "en",
       "scale": 1,
-      "bytes": 194936,
-      "sha256": "4226cabcb54007174b2bb54c16e594b8b3d48e785c02ff2a1e4d5c527368149a",
+      "bytes": 168289,
+      "sha256": "8c175f43d38830ceaf75a78d2c2c3d94d223e34babc7bd7e8dc2c11108246608",
       "width": 1440,
-      "height": 2293
+      "height": 1993
     },
     {
-      "file": "03-organisation.en@2x.part1.png",
+      "file": "03-organisation.en@2x.png",
       "page": "03-organisation",
       "lang": "en",
       "scale": 2,
-      "part": 1,
-      "parts": 2,
-      "bytes": 423577,
-      "sha256": "ad192cc73be38ca1f6e53bce7ddc12ca383164d7157ce6657b5e11622bdff36a",
+      "bytes": 407760,
+      "sha256": "dfbc209ad99352a84a779b85b0786debdc4141534f44330464494e1eb718771c",
       "width": 2880,
-      "height": 4096
-    },
-    {
-      "file": "03-organisation.en@2x.part2.png",
-      "page": "03-organisation",
-      "lang": "en",
-      "scale": 2,
-      "part": 2,
-      "parts": 2,
-      "bytes": 44393,
-      "sha256": "8f9b726f3a8c4ebb84840b445e26d65c2954b7f8d93cab7cab34e210745c17d0",
-      "width": 2880,
-      "height": 490
+      "height": 3986
     },
     {
       "file": "03b-organisation-members.fr@1x.png",
       "page": "03b-organisation-members",
       "lang": "fr",
       "scale": 1,
-      "bytes": 122520,
-      "sha256": "ca4f71a606948c6a574fecb91368bc99c92fbf11134f71ba6a817f26536e4a2c",
+      "bytes": 97712,
+      "sha256": "72ed0c1294de65032d5728823af6dcbb619dd33c9fadf253a13fa3985dc2ce8e",
       "width": 1440,
-      "height": 1140
+      "height": 900
     },
     {
       "file": "03b-organisation-members.fr@2x.png",
       "page": "03b-organisation-members",
       "lang": "fr",
       "scale": 2,
-      "bytes": 296888,
-      "sha256": "68193e812dc7be6d8183aaa943101971a69c1348f45c78b114045f78c2540135",
+      "bytes": 237701,
+      "sha256": "3c2785d43c791d04989666162bc8be9336f0a721c2913d9aca58790ef1ddea71",
       "width": 2880,
-      "height": 2280
+      "height": 1800
     },
     {
       "file": "03b-organisation-members.en@1x.png",
       "page": "03b-organisation-members",
       "lang": "en",
       "scale": 1,
-      "bytes": 125456,
-      "sha256": "24f18f0bfe405cea64993ae46bb2ee0fc5ba653bed1e0a6b3de7a9392f513546",
+      "bytes": 98362,
+      "sha256": "af23e38e995c55c80a1590e90a43cec437c1eabcfdf8dbcbfe7ea54a542df532",
       "width": 1440,
-      "height": 1078
+      "height": 900
     },
     {
       "file": "03b-organisation-members.en@2x.png",
       "page": "03b-organisation-members",
       "lang": "en",
       "scale": 2,
-      "bytes": 306395,
-      "sha256": "653534f3abb3c2fd0ba935a9cbc72eb30a0b857f957da520492d28bcb33a3ecb",
+      "bytes": 240991,
+      "sha256": "612c0e2a667a7e666012e83023f32a07f6cd8b89199969cb9a82a32141b1d671",
       "width": 2880,
-      "height": 2156
+      "height": 1800
+    },
+    {
+      "file": "03c-organisation-audit.fr@1x.png",
+      "page": "03c-organisation-audit",
+      "lang": "fr",
+      "scale": 1,
+      "bytes": 186626,
+      "sha256": "b3ec6b1632b1c3126e8193c7c3a0a27db539591413eb8dc3014cd0ce09b4de68",
+      "width": 1440,
+      "height": 1584
+    },
+    {
+      "file": "03c-organisation-audit.fr@2x.png",
+      "page": "03c-organisation-audit",
+      "lang": "fr",
+      "scale": 2,
+      "bytes": 457327,
+      "sha256": "50bec2133b32bbe35da3abcae6fe7a39b8f749ea520600f3ce64e5ea3fe9c409",
+      "width": 2880,
+      "height": 3168
+    },
+    {
+      "file": "03c-organisation-audit.en@1x.png",
+      "page": "03c-organisation-audit",
+      "lang": "en",
+      "scale": 1,
+      "bytes": 180634,
+      "sha256": "7c581dc111da40b445dbe7913f03182605fc721c0d3cab74e1b606ea7fab70c1",
+      "width": 1440,
+      "height": 1584
+    },
+    {
+      "file": "03c-organisation-audit.en@2x.png",
+      "page": "03c-organisation-audit",
+      "lang": "en",
+      "scale": 2,
+      "bytes": 442288,
+      "sha256": "71e601a024bcb63324d5bb16e88c158ea197fb1155cd5804dd146fa71c610be5",
+      "width": 2880,
+      "height": 3168
     },
     {
       "file": "04-records-controller.fr@1x.png",
       "page": "04-records-controller",
       "lang": "fr",
       "scale": 1,
-      "bytes": 85072,
-      "sha256": "03458f856621930770d4704fafee30b889e2d985588f85cf04fb5449c59561cd",
+      "bytes": 94147,
+      "sha256": "c5e67f0e56970944b29de70c1323d38efeefeba2a86806a691f064faa79ef812",
       "width": 1440,
       "height": 900
     },
@@ -212,8 +224,8 @@
       "page": "04-records-controller",
       "lang": "fr",
       "scale": 2,
-      "bytes": 205933,
-      "sha256": "2e227aaab62896d993e1caeec559d758c6b3500346008a6a6f4cc296a5ef37e7",
+      "bytes": 229368,
+      "sha256": "3a7c1c5c3657baac04fcae047b50a59e47f303e5a588d800e4c825b9278f4a18",
       "width": 2880,
       "height": 1800
     },
@@ -222,8 +234,8 @@
       "page": "04-records-controller",
       "lang": "en",
       "scale": 1,
-      "bytes": 90372,
-      "sha256": "865e51d7f0263869b3e1d7572a5073eb52ee72e3fb788358748e13442e5d02fa",
+      "bytes": 95329,
+      "sha256": "d062f57ef96db94ef1f67f3ceb86fed5095747f4409794dea2e41e5d7d3bac3c",
       "width": 1440,
       "height": 900
     },
@@ -232,8 +244,8 @@
       "page": "04-records-controller",
       "lang": "en",
       "scale": 2,
-      "bytes": 221816,
-      "sha256": "35bb0bb5590cc132af26b4a5fba0a79ae0f7e1c94b8f04b660ccc3efc1c1fe1e",
+      "bytes": 233317,
+      "sha256": "ba5cc6132901d90a4e3a37410c9645d84b0b102759e86bb380ad8e2c52ea2ca0",
       "width": 2880,
       "height": 1800
     },
@@ -244,8 +256,8 @@
       "scale": 1,
       "part": 1,
       "parts": 2,
-      "bytes": 380794,
-      "sha256": "a5007723a18d9a4061e93e687908812928e0e76796aa48c54ac4e87bd06ed66a",
+      "bytes": 356261,
+      "sha256": "3a4f6141a1571b7a73711c81ff9dffc00dbb2567fdd674d86629b0e2ecda149c",
       "width": 1440,
       "height": 4096
     },
@@ -256,10 +268,10 @@
       "scale": 1,
       "part": 2,
       "parts": 2,
-      "bytes": 74163,
-      "sha256": "00836607a1a768468f63ed6982a55cdcc5fbae0c00e6aa68213a08c15e97fa12",
+      "bytes": 131238,
+      "sha256": "91bc5a89c53ff88729b0dee1d7f459eb06e4443d16e76c676de642f02bbb50c2",
       "width": 1440,
-      "height": 824
+      "height": 1410
     },
     {
       "file": "05-record-controller-dpia.fr@2x.part1.png",
@@ -268,8 +280,8 @@
       "scale": 2,
       "part": 1,
       "parts": 3,
-      "bytes": 495154,
-      "sha256": "f5fdd5a73a7dfcd9262e310e9a3377f0dc0ed05d9e2eac34f79671e4328672cb",
+      "bytes": 522544,
+      "sha256": "24092c3293c96d13764ee0d323a8c1a7163ca8bd8d757434837047730270683b",
       "width": 2880,
       "height": 4096
     },
@@ -280,8 +292,8 @@
       "scale": 2,
       "part": 2,
       "parts": 3,
-      "bytes": 408990,
-      "sha256": "50c2f3601678cbf6a8eda5c69b3ce0ede2947231dbc6f79e701d2b3e801eb13e",
+      "bytes": 327276,
+      "sha256": "f9aac9afec074f8181702e994473564c31acee7977b60f6de3c6f1efc7748d6f",
       "width": 2880,
       "height": 4096
     },
@@ -292,10 +304,10 @@
       "scale": 2,
       "part": 3,
       "parts": 3,
-      "bytes": 171224,
-      "sha256": "15200ff5a46cc0358510a4806a549b080692033393327065ceb92399f7b42033",
+      "bytes": 299803,
+      "sha256": "986810dc8a63b6ea881ed24759010032770928199f1c0d475b9dd3ee2ae8cbb8",
       "width": 2880,
-      "height": 1648
+      "height": 2820
     },
     {
       "file": "05-record-controller-dpia.en@1x.part1.png",
@@ -304,8 +316,8 @@
       "scale": 1,
       "part": 1,
       "parts": 2,
-      "bytes": 385361,
-      "sha256": "3b4e454878c03634e5bb4b83c0d3267b750240dc9adc3f9e274be0ca781a9b01",
+      "bytes": 349679,
+      "sha256": "9764b4699f34467dad8dca38967ca192b29a2771f571d45ae37fc51611945a5c",
       "width": 1440,
       "height": 4096
     },
@@ -316,10 +328,10 @@
       "scale": 1,
       "part": 2,
       "parts": 2,
-      "bytes": 69133,
-      "sha256": "d2e834f617235660f779cc50463a9ebf7a733e13c87565b19daf845f815aa1af",
+      "bytes": 130299,
+      "sha256": "9f756976366971c5b0d324b0fe51a7259f91f78fc33f6c081c95c32adb846842",
       "width": 1440,
-      "height": 762
+      "height": 1390
     },
     {
       "file": "05-record-controller-dpia.en@2x.part1.png",
@@ -328,8 +340,8 @@
       "scale": 2,
       "part": 1,
       "parts": 3,
-      "bytes": 506702,
-      "sha256": "f9cac4982f26a27e23ec7958affbb1f8a989cfe75fbf58b248f02bda05a23924",
+      "bytes": 522499,
+      "sha256": "c28c69f63901031e6c247a6c7a659c5224e41469cf06d157c9cc57212c2905a5",
       "width": 2880,
       "height": 4096
     },
@@ -340,8 +352,8 @@
       "scale": 2,
       "part": 2,
       "parts": 3,
-      "bytes": 415059,
-      "sha256": "a16be3becec2663828d10a0f50f08d9bf4865ff01b2fc7a4e330342c3d04f76b",
+      "bytes": 318848,
+      "sha256": "86dcd8577ebbc7a04504e945218373bc6ef15b5b74d563b6aab69c4cbb5958bf",
       "width": 2880,
       "height": 4096
     },
@@ -352,18 +364,18 @@
       "scale": 2,
       "part": 3,
       "parts": 3,
-      "bytes": 161085,
-      "sha256": "e2b89354091de57b690d34bfdbbc4d9041895044b17cf0db0066921460230a01",
+      "bytes": 299348,
+      "sha256": "29f9fbf8df38e8c5e308bcaebd0c3f2bd5f6bbb69ee8508fd68b3f0a0916de93",
       "width": 2880,
-      "height": 1524
+      "height": 2780
     },
     {
       "file": "06-records-processor.fr@1x.png",
       "page": "06-records-processor",
       "lang": "fr",
       "scale": 1,
-      "bytes": 78526,
-      "sha256": "a3fddd980f7a140918987f1871d92ad1bfb385ab9622c3c042e9e67d012110fe",
+      "bytes": 82010,
+      "sha256": "a595cb68624ccec39b1b304209603e58f362eb7c492086b15fa7b7bd84434c79",
       "width": 1440,
       "height": 900
     },
@@ -372,8 +384,8 @@
       "page": "06-records-processor",
       "lang": "fr",
       "scale": 2,
-      "bytes": 191690,
-      "sha256": "fedb048b2b3a775f314b2a653cf3ab83340b6378756a93ce8fc616569dc959e1",
+      "bytes": 201617,
+      "sha256": "c025a7433aa901eb467a806e1c3d723311a2b2d581f3407bf7139017b0a4bd07",
       "width": 2880,
       "height": 1800
     },
@@ -382,8 +394,8 @@
       "page": "06-records-processor",
       "lang": "en",
       "scale": 1,
-      "bytes": 85611,
-      "sha256": "fbbc390ca8620a4bc2d50c2ecca355735492497ddc6ed0500488c5fb21b083bc",
+      "bytes": 84945,
+      "sha256": "db5c004829e441a7cad3680c0280a6e6e820d27517f4ec85d610a075125e531c",
       "width": 1440,
       "height": 900
     },
@@ -392,8 +404,8 @@
       "page": "06-records-processor",
       "lang": "en",
       "scale": 2,
-      "bytes": 210183,
-      "sha256": "55311ebb616a6dc6ae4f9c68f8eb9ab0daa3ed866932ddca1c0a1135e572cbba",
+      "bytes": 208098,
+      "sha256": "8fc0d61a45140c975c92e2243a3cc34f37a502cf6d52018925b69da49db0b216",
       "width": 2880,
       "height": 1800
     },
@@ -402,10 +414,10 @@
       "page": "07-record-processor",
       "lang": "fr",
       "scale": 1,
-      "bytes": 232968,
-      "sha256": "744ead3e703780157f17840d26967869edc484ab2b8ca9028e70607ee4659d08",
+      "bytes": 304457,
+      "sha256": "a4b41ab09533ac38fd16bc8d3b3c6acc1fe0383164b238362f7cef74e0478d9b",
       "width": 1440,
-      "height": 2566
+      "height": 3102
     },
     {
       "file": "07-record-processor.fr@2x.part1.png",
@@ -414,8 +426,8 @@
       "scale": 2,
       "part": 1,
       "parts": 2,
-      "bytes": 447911,
-      "sha256": "d08e7951de908dfe469e0a1579ad37346e0404cb104f71f93329db8d0599b994",
+      "bytes": 495451,
+      "sha256": "98b44ae1f5312016feb0de5ad754de67aae5faccc64eb1435fc6bafdebfe03af",
       "width": 2880,
       "height": 4096
     },
@@ -426,20 +438,20 @@
       "scale": 2,
       "part": 2,
       "parts": 2,
-      "bytes": 110263,
-      "sha256": "7701c979f3a9561fec11a009e95487dda1c8c3d72612931c3e4ba42330f662ac",
+      "bytes": 228214,
+      "sha256": "2b1beb040e8e6928ee9ef8eca7fef4f01a82dc7c2f3ae67e8ece1f8bb5d56b45",
       "width": 2880,
-      "height": 1036
+      "height": 2108
     },
     {
       "file": "07-record-processor.en@1x.png",
       "page": "07-record-processor",
       "lang": "en",
       "scale": 1,
-      "bytes": 238639,
-      "sha256": "945f739ff914f01bf49c746eef1f513e62721bbb2b581c255afda32858839613",
+      "bytes": 305391,
+      "sha256": "a0eb5021b433dd1463095b7ecac600e82927d8932cce528818f19ccd18fdaaa3",
       "width": 1440,
-      "height": 2504
+      "height": 3082
     },
     {
       "file": "07-record-processor.en@2x.part1.png",
@@ -448,8 +460,8 @@
       "scale": 2,
       "part": 1,
       "parts": 2,
-      "bytes": 481268,
-      "sha256": "240f77279693bb8c09dadf92c26767fa70ff7427ada20e256eb64341232fcf3e",
+      "bytes": 503579,
+      "sha256": "89baa902b1728da6022e3e3ded76c98260bff09213d29aadb50f66be81e87b37",
       "width": 2880,
       "height": 4096
     },
@@ -460,58 +472,58 @@
       "scale": 2,
       "part": 2,
       "parts": 2,
-      "bytes": 98267,
-      "sha256": "d97e57790387273b5e4cbabca772f17d41b326d8f9fc55c7cead7e275407c801",
+      "bytes": 226493,
+      "sha256": "ab1846bf6b2fc0eb560a55478e959c8baeee1cdce6ed97e9c2340e4ae1340732",
       "width": 2880,
-      "height": 912
+      "height": 2068
     },
     {
       "file": "08-obligations.fr@1x.png",
       "page": "08-obligations",
       "lang": "fr",
       "scale": 1,
-      "bytes": 172744,
-      "sha256": "49eb231b7ad5fed306ed9b5dc8603af93f74401b2513c2a35cb002b285d51593",
+      "bytes": 163878,
+      "sha256": "93c6485803cc070da71dceec12d7632f6d8f9353eeb5fcdc5526a0c30f7d3285",
       "width": 1440,
-      "height": 1779
+      "height": 1571
     },
     {
       "file": "08-obligations.fr@2x.png",
       "page": "08-obligations",
       "lang": "fr",
       "scale": 2,
-      "bytes": 416738,
-      "sha256": "92681bc325d7a3efe0d0f0c14c0746a9d9ec6628faa0e640028de232dda6bf05",
+      "bytes": 394836,
+      "sha256": "ba3467a584b5a719cd922f1457b0ea87382857b0dc6a790152453195f8cae162",
       "width": 2880,
-      "height": 3558
+      "height": 3142
     },
     {
       "file": "08-obligations.en@1x.png",
       "page": "08-obligations",
       "lang": "en",
       "scale": 1,
-      "bytes": 174474,
-      "sha256": "fa27fbf1582b2793782205a0a7f3fe6e717641579e2e8db37dd66e46b27c122a",
+      "bytes": 163687,
+      "sha256": "5bca3c8ca7b29b25981762f90f6a541cd7626d35b800a42873cb4a4cb8442cfd",
       "width": 1440,
-      "height": 1697
+      "height": 1571
     },
     {
       "file": "08-obligations.en@2x.png",
       "page": "08-obligations",
       "lang": "en",
       "scale": 2,
-      "bytes": 425165,
-      "sha256": "25f68443c789314527c9f907e0a175fb07a7bcbd2ec767990303890818e32367",
+      "bytes": 397082,
+      "sha256": "8064529ef0bea71a767c5e860a3c8227b918092e71da624d339b59465af18acf",
       "width": 2880,
-      "height": 3394
+      "height": 3142
     },
     {
       "file": "09-breaches.fr@1x.png",
       "page": "09-breaches",
       "lang": "fr",
       "scale": 1,
-      "bytes": 87635,
-      "sha256": "278b1962aa87aed7ec31d12a117102d63202cf86ffc8a09bb5ac8f59e34188dc",
+      "bytes": 90643,
+      "sha256": "c78af278b0d328f4fe3000ab903e61aaadde587640abf577cdac658eff6b3384",
       "width": 1440,
       "height": 900
     },
@@ -520,8 +532,8 @@
       "page": "09-breaches",
       "lang": "fr",
       "scale": 2,
-      "bytes": 212176,
-      "sha256": "83f6ed9ba55c8dd280a854503954cd2b8daab0f40e5259c323909e2e12c17bbd",
+      "bytes": 221037,
+      "sha256": "09ce4c3c7e8fa1bff5ab3f99af5ace3f37e9f860468f4ceceed629b9d3870385",
       "width": 2880,
       "height": 1800
     },
@@ -530,8 +542,8 @@
       "page": "09-breaches",
       "lang": "en",
       "scale": 1,
-      "bytes": 88618,
-      "sha256": "0a162e6413fedf45f47f278f9d994f3d57f85718f22c56bb76ad3eae757660e9",
+      "bytes": 88307,
+      "sha256": "1b24bc314fd702d2728bf6397f19cc83418155a2a485f553a823bef89511b66c",
       "width": 1440,
       "height": 900
     },
@@ -540,8 +552,8 @@
       "page": "09-breaches",
       "lang": "en",
       "scale": 2,
-      "bytes": 218449,
-      "sha256": "859e5952a654f2b8314af00829b61d2dd976ad8a739c56c73d12740436290d40",
+      "bytes": 216957,
+      "sha256": "527ef967218262a7e23b2236b37753330d95c023c75ddf4e24f1cd0a3c067de9",
       "width": 2880,
       "height": 1800
     },
@@ -550,10 +562,10 @@
       "page": "10-breach-qualification",
       "lang": "fr",
       "scale": 1,
-      "bytes": 285494,
-      "sha256": "b763f3f97e1245013974607878a7919d2e3db0f6a59805e4a74fbc8bda7e1c36",
+      "bytes": 347379,
+      "sha256": "a5e3274bead205d54394aace49a8ca652563f985b2f66b311bb85bc064f8c8c9",
       "width": 1440,
-      "height": 2215
+      "height": 2600
     },
     {
       "file": "10-breach-qualification.fr@2x.part1.png",
@@ -562,8 +574,8 @@
       "scale": 2,
       "part": 1,
       "parts": 2,
-      "bytes": 676091,
-      "sha256": "3593c41e3a96ff032aa0f897d66b705df8294fab1c205e2671aa02b3b6f7e3ec",
+      "bytes": 753378,
+      "sha256": "b363f8dda524c1b16b750db1741c2876e217c3df086e2c85278812f1e01c2d12",
       "width": 2880,
       "height": 4096
     },
@@ -574,20 +586,20 @@
       "scale": 2,
       "part": 2,
       "parts": 2,
-      "bytes": 38367,
-      "sha256": "01c5baace14b847f0005ec3ea3f173ab4bc2c46c0e989a9bf180868425bec01e",
+      "bytes": 140766,
+      "sha256": "a77f34cfce4911a921ea19aaa8b8b68057ef16c8bdfb32b4c74a8028e31963fc",
       "width": 2880,
-      "height": 334
+      "height": 1104
     },
     {
       "file": "10-breach-qualification.en@1x.png",
       "page": "10-breach-qualification",
       "lang": "en",
       "scale": 1,
-      "bytes": 283773,
-      "sha256": "49521c4977c8af2c63c69e8bccb5d8991d7e8abfdcfb104c0c55d2800b7303aa",
+      "bytes": 309712,
+      "sha256": "21e05e2dac44f955fc33392fc59657bab7ff8cd20f2ee7ec8a47616d6fbc7d01",
       "width": 1440,
-      "height": 2157
+      "height": 2518
     },
     {
       "file": "10-breach-qualification.en@2x.part1.png",
@@ -596,8 +608,8 @@
       "scale": 2,
       "part": 1,
       "parts": 2,
-      "bytes": 698098,
-      "sha256": "6daafdeb1939364ff804ca5983036ce80689aa4fdc13fab3cdbf5181bfebb8ec",
+      "bytes": 664406,
+      "sha256": "7ea0e838629aebbd613d2bc365848505454561b81934608ccf12bbcb0efeab96",
       "width": 2880,
       "height": 4096
     },
@@ -608,20 +620,20 @@
       "scale": 2,
       "part": 2,
       "parts": 2,
-      "bytes": 19335,
-      "sha256": "c9a8074ce9dea50f5adc59b146a19dda8469e8422b1091e084eed80e429e35d6",
+      "bytes": 118184,
+      "sha256": "8327a66bc8eedb5fdf20d93ca779a5c119b4740244e87f22960aec52eb9dec11",
       "width": 2880,
-      "height": 218
+      "height": 940
     },
     {
       "file": "11-breach-notification.fr@1x.png",
       "page": "11-breach-notification",
       "lang": "fr",
       "scale": 1,
-      "bytes": 362236,
-      "sha256": "36d9056aa07a96e38b5601fd7eeb9b1b78236b819bf9d9aaccac20952097f463",
+      "bytes": 388681,
+      "sha256": "b2eb575157c444b6e8c97a5f083ddf00aacf09a48a02faf6c97933bd79e9d936",
       "width": 1440,
-      "height": 3428
+      "height": 3413
     },
     {
       "file": "11-breach-notification.fr@2x.part1.png",
@@ -630,8 +642,8 @@
       "scale": 2,
       "part": 1,
       "parts": 2,
-      "bytes": 648553,
-      "sha256": "14f7574401edbfc328227343f8af07c7f4b787cd8bedcae0904283df59d9f23a",
+      "bytes": 740324,
+      "sha256": "871b0d00ac9ba3e1a8dcfa0dd16006b2037c3cd7476aaeb05d5fd024aafb1c55",
       "width": 2880,
       "height": 4096
     },
@@ -642,20 +654,20 @@
       "scale": 2,
       "part": 2,
       "parts": 2,
-      "bytes": 246980,
-      "sha256": "dedb664b21eae9e3494bb0fcfa052dbba3f614387e08473b6165f2d31d7d2bd6",
+      "bytes": 255706,
+      "sha256": "c2efd486b941b36602cd07ff233129b2881b29d5c2fba3c04c3b629700983657",
       "width": 2880,
-      "height": 2760
+      "height": 2730
     },
     {
       "file": "11-breach-notification.en@1x.png",
       "page": "11-breach-notification",
       "lang": "en",
       "scale": 1,
-      "bytes": 357851,
-      "sha256": "70a4f0773c6d2c54bc04314a7437be2f2d789636a90bcb4a594e6e45d6245952",
+      "bytes": 349809,
+      "sha256": "2fcca6176e9e3f1c8fe531d5aafc6c2638deef9095701588d5472c9273bae322",
       "width": 1440,
-      "height": 3370
+      "height": 3343
     },
     {
       "file": "11-breach-notification.en@2x.part1.png",
@@ -664,8 +676,8 @@
       "scale": 2,
       "part": 1,
       "parts": 2,
-      "bytes": 660891,
-      "sha256": "48c36a900cd025076d4a2d4120a62dccda8f6f5321d2aa76fbedbf36e09b53a6",
+      "bytes": 646935,
+      "sha256": "945a147d8753334d90b3764704e6e95070c4373c0cec65d32701474b34213ccc",
       "width": 2880,
       "height": 4096
     },
@@ -676,58 +688,58 @@
       "scale": 2,
       "part": 2,
       "parts": 2,
-      "bytes": 234186,
-      "sha256": "a56a669d21c805a1b10bcc3297b0f00acb5cd5f251bd89a9254f1ecb68aa400d",
+      "bytes": 235719,
+      "sha256": "1765d14daeeb50bc455306e942ef51bc8b48ba19c9bdf4a1cc4b4b74e5ef1531",
       "width": 2880,
-      "height": 2644
+      "height": 2590
     },
     {
       "file": "12-breach-alerts.fr@1x.png",
       "page": "12-breach-alerts",
       "lang": "fr",
       "scale": 1,
-      "bytes": 212422,
-      "sha256": "fe26d3ca2105ddeddbfdd094d23fce5ef63a9d46acc5be9279de936905c9adf6",
+      "bytes": 231096,
+      "sha256": "90b1bc7a99675bcfefbf83236db28ca4d0fc064724d29c1edeb525e3391f638f",
       "width": 1440,
-      "height": 1121
+      "height": 1040
     },
     {
       "file": "12-breach-alerts.fr@2x.png",
       "page": "12-breach-alerts",
       "lang": "fr",
       "scale": 2,
-      "bytes": 537633,
-      "sha256": "6718dec5351507bf911e7c7aff2bd42a0c2d05c384cfbc07e26482a0d5d943ed",
+      "bytes": 618902,
+      "sha256": "3136e0f5d115eb661ed1862e52766128a1ae6d1ebbf9d482912fda09c324467b",
       "width": 2880,
-      "height": 2242
+      "height": 2080
     },
     {
       "file": "12-breach-alerts.en@1x.png",
       "page": "12-breach-alerts",
       "lang": "en",
       "scale": 1,
-      "bytes": 212477,
-      "sha256": "817b786e18d77e17596b6c02618de7c5af062e286f6ac5d413793e2d19002384",
+      "bytes": 198466,
+      "sha256": "a72e1b1cc3b14ab931ead8b584aa1795769463448d4c75416c5c6575b275aff5",
       "width": 1440,
-      "height": 1063
+      "height": 986
     },
     {
       "file": "12-breach-alerts.en@2x.png",
       "page": "12-breach-alerts",
       "lang": "en",
       "scale": 2,
-      "bytes": 544468,
-      "sha256": "836e7725e578b732a189769c21e81db0ddd88aef32912312dc6bda6bbda939ca",
+      "bytes": 517037,
+      "sha256": "51504706c1ade6a18890225b66c58481c0d10b824fa3b6854b08e6b1cd12074b",
       "width": 2880,
-      "height": 2126
+      "height": 1972
     },
     {
       "file": "13-keys.fr@1x.png",
       "page": "13-keys",
       "lang": "fr",
       "scale": 1,
-      "bytes": 79826,
-      "sha256": "dc8e1f2f9fe2931d15dcb7d0715d1e6ebcae1c09435a3414feb759ddbf7e8147",
+      "bytes": 82798,
+      "sha256": "97d9571b3b905e41957e0e1a489e388cd9d0636e30932a31e298f317adbd939b",
       "width": 1440,
       "height": 900
     },
@@ -736,8 +748,8 @@
       "page": "13-keys",
       "lang": "fr",
       "scale": 2,
-      "bytes": 194781,
-      "sha256": "b700e69a24b4c22b2f87e92d4c0b5b91a74b1c094991198e313d482c25ae29f2",
+      "bytes": 204507,
+      "sha256": "77a33501465a6667a9a3fd9b1b3fe40ee0f58df126f1767eca093fcdc064c26f",
       "width": 2880,
       "height": 1800
     },
@@ -746,8 +758,8 @@
       "page": "13-keys",
       "lang": "en",
       "scale": 1,
-      "bytes": 84073,
-      "sha256": "5e14c5e140f19797e89242594481676240e2ad693568d8bca052639ad8fc6caf",
+      "bytes": 82133,
+      "sha256": "2cefaeed5560100286adbd166dfde1ba8acb828b1dd790360ef85b3a27fe6acf",
       "width": 1440,
       "height": 900
     },
@@ -756,8 +768,8 @@
       "page": "13-keys",
       "lang": "en",
       "scale": 2,
-      "bytes": 208564,
-      "sha256": "280beeee291a18ea1dec139cfd59bdf49fcc15c7de25b9bd61a3d44dfb2c4a71",
+      "bytes": 203289,
+      "sha256": "6cbd8f85b1df309018f3bc7437bc0029b5c90818bccd5962a06087ff14d8ed59",
       "width": 2880,
       "height": 1800
     },
@@ -766,28 +778,28 @@
       "page": "13b-accounts",
       "lang": "fr",
       "scale": 1,
-      "bytes": 112040,
-      "sha256": "4fc8311ed9bbc7bdba45ebdb4a4b9bfb97b8eda3e05037cd1e236376a73f522f",
+      "bytes": 116191,
+      "sha256": "7aa2ece7510a3055ed2bb56ef2243576c6417495625e9c8c329e3edf96208d76",
       "width": 1440,
-      "height": 907
+      "height": 900
     },
     {
       "file": "13b-accounts.fr@2x.png",
       "page": "13b-accounts",
       "lang": "fr",
       "scale": 2,
-      "bytes": 277525,
-      "sha256": "08bd0adf13c475e3290b29bd6695af24a9c67a0602d0d39ec0ea829a73c9eef6",
+      "bytes": 288120,
+      "sha256": "bcf9dd8b8671090cc09250aea56ab755959c589d0b349a98d7e9b5085c392c0b",
       "width": 2880,
-      "height": 1814
+      "height": 1800
     },
     {
       "file": "13b-accounts.en@1x.png",
       "page": "13b-accounts",
       "lang": "en",
       "scale": 1,
-      "bytes": 111798,
-      "sha256": "479a40a8de1c105132725a8ef986d609496a724fb6624259855289897594cb3c",
+      "bytes": 111081,
+      "sha256": "dde39a5f83ecda7474697d8d618c917e86cba36d9b090c3b1a48e640e2a2ea4e",
       "width": 1440,
       "height": 900
     },
@@ -796,8 +808,8 @@
       "page": "13b-accounts",
       "lang": "en",
       "scale": 2,
-      "bytes": 281629,
-      "sha256": "d7dc7f7bb4fbc6d93a4c805c6884023d09be39f1e4fac2b37ea3873c73adfa04",
+      "bytes": 279644,
+      "sha256": "071648c32f5ca4e6cbcbf536c6d64eae2d5d551757a5258c4ee4ab72110f8215",
       "width": 2880,
       "height": 1800
     },
@@ -806,28 +818,28 @@
       "page": "14-definitions",
       "lang": "fr",
       "scale": 1,
-      "bytes": 118817,
-      "sha256": "86309cc8525f93856fc6b851e9b4b4bb719f73dbf52d805e9387bebf55fe6978",
+      "bytes": 121714,
+      "sha256": "ca2bc4a23d2183d5fdc2022caa74a361b8b5d3c1611044d6094f5a07e55e290d",
       "width": 1440,
-      "height": 1037
+      "height": 995
     },
     {
       "file": "14-definitions.fr@2x.png",
       "page": "14-definitions",
       "lang": "fr",
       "scale": 2,
-      "bytes": 291418,
-      "sha256": "582c1b5f6221d5d1948105722a75414982b8c8648d43c5d48f94a1181048d174",
+      "bytes": 301046,
+      "sha256": "8d7584895be040fc8a9711a71f93a799ab27148a94d08c81dabf60f62fae659c",
       "width": 2880,
-      "height": 2074
+      "height": 1990
     },
     {
       "file": "14-definitions.en@1x.png",
       "page": "14-definitions",
       "lang": "en",
       "scale": 1,
-      "bytes": 118334,
-      "sha256": "2ccd687a195ebfaffca3c974ca349a26ddb4121ec44c7f10de5cf380b3dee0f8",
+      "bytes": 117148,
+      "sha256": "98003fcef3842f1ca9bc19c418eeeb73ffc81653511db2756029d6736f46e48e",
       "width": 1440,
       "height": 995
     },
@@ -836,8 +848,8 @@
       "page": "14-definitions",
       "lang": "en",
       "scale": 2,
-      "bytes": 293601,
-      "sha256": "6f389ffa74b496cbb3273baa1919a2bef453c7362a99fa6cd97363cd01684a6b",
+      "bytes": 290461,
+      "sha256": "e663b8c8d21af6568b710ecae6e8cd92b47eb6162486bd1dcf0983e6fd09332c",
       "width": 2880,
       "height": 1990
     },
@@ -846,8 +858,8 @@
       "page": "15-retention",
       "lang": "fr",
       "scale": 1,
-      "bytes": 68791,
-      "sha256": "6d73875624170f30caab671b610dccd0c53a2719fa5666da144d1dc37cd59125",
+      "bytes": 70927,
+      "sha256": "41d9a7133bdadcf57945f21192be5b7cd25ff569df2cdfd576db062e265bbccc",
       "width": 1440,
       "height": 900
     },
@@ -856,8 +868,8 @@
       "page": "15-retention",
       "lang": "fr",
       "scale": 2,
-      "bytes": 166023,
-      "sha256": "6430ecada3a3d758fa5414ecfecc5286e88c1832ffbc14ece83fdb0784e0936f",
+      "bytes": 174322,
+      "sha256": "3cf15325ddcd49c3f6b53b45a6ae8abd52bf70f6c963b1725c49f9c670ba5fe3",
       "width": 2880,
       "height": 1800
     },
@@ -866,8 +878,8 @@
       "page": "15-retention",
       "lang": "en",
       "scale": 1,
-      "bytes": 69051,
-      "sha256": "0702b897df6be361e4fa4a728156aae3b2bd51f1680e4a82ef0399334a0f3ba5",
+      "bytes": 66241,
+      "sha256": "da5748ff4ba559c194666896545040feec762fdb6858a1c569bfb2570661fb3d",
       "width": 1440,
       "height": 900
     },
@@ -876,8 +888,8 @@
       "page": "15-retention",
       "lang": "en",
       "scale": 2,
-      "bytes": 172164,
-      "sha256": "75113172e407f5017e678324b6f53154081d78ffaba9b7a2482bcf738cb5ed50",
+      "bytes": 165400,
+      "sha256": "3935b588e384f6b642d7c2b4ba975d6311830b1cc4c7ab005c8112097f5158e6",
       "width": 2880,
       "height": 1800
     },
@@ -886,8 +898,8 @@
       "page": "16-search",
       "lang": "fr",
       "scale": 1,
-      "bytes": 53214,
-      "sha256": "d403c368b65a77709f26edf76c3227da61bd2008cfe121f25bc1166c4d9852ba",
+      "bytes": 56581,
+      "sha256": "45b576eb3ddd39cc281513aa4c3a9bef71d0c99934d5cb44a54e633a060d7a23",
       "width": 1440,
       "height": 900
     },
@@ -896,8 +908,8 @@
       "page": "16-search",
       "lang": "fr",
       "scale": 2,
-      "bytes": 134517,
-      "sha256": "4bce63b55ffdc139750ea637f6790ba4a476389436ebb52c2345dbeeb29b0e2a",
+      "bytes": 144673,
+      "sha256": "85dbdfe14607035b681976afbbfd6d147aa1016060768e03d1c3b18eb7eb43c7",
       "width": 2880,
       "height": 1800
     },
@@ -906,8 +918,8 @@
       "page": "16-search",
       "lang": "en",
       "scale": 1,
-      "bytes": 58811,
-      "sha256": "cd66aa153a40944e6c7758693378451e973799ae35f2fc82f5545de301ee7e70",
+      "bytes": 57372,
+      "sha256": "68301a4cf3755e3698a66b1c7119eea81279dacc1394b3bb1bf7cb95190a2d43",
       "width": 1440,
       "height": 900
     },
@@ -916,11 +928,10 @@
       "page": "16-search",
       "lang": "en",
       "scale": 2,
-      "bytes": 149766,
-      "sha256": "33680001ca2dffcc3521518f41830a18e6d7636a8800dc29bddb49c92d80843c",
+      "bytes": 146350,
+      "sha256": "e9103fafb3be67d4b9905b67f887e226b0434d22d986155b03b878f3558b2e34",
       "width": 2880,
       "height": 1800
     }
-  ],
-  "reviewNote": "Promoted deliberately after independent 86/86 integrity validation and sampled visual review in FR/EN; not a manual review of every tile. See docs/VERIFICATION.md."
+  ]
 }

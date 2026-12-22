@@ -17,6 +17,9 @@ export function LoginPage({ onSuccess }: { onSuccess: () => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
+  // The server redirects here with a generic marker when single sign-on fails.
+  const oidcFailed = new URLSearchParams(window.location.search).get('error') === 'oidc_failed';
+
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setBusy(true);
@@ -53,6 +56,7 @@ export function LoginPage({ onSuccess }: { onSuccess: () => void }) {
         {loading && <Loading />}
         {configError && <ErrorState error={configError} />}
         {error && <ErrorState error={error} />}
+        {!error && oidcFailed && <Notice tone="warning">{t('auth.oidcFailed')}</Notice>}
         {config && (
           <div className="flex flex-col gap-5">
             {config.providers.includes('ldap') && (

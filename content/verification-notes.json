@@ -63,7 +63,7 @@
     {
       "target": "content/definitions.fr.json#aipd (et definitions.en.json#aipd)",
       "status": "pending_human_review",
-      "note": "Formulation de travail ASTRÉE MS, PAS une citation mot pour mot vérifiée de l’art. 35.1 ; la remplacer par le texte exact EUR-Lex avant release."
+      "note": "Formulation de travail LEGAT, PAS une citation mot pour mot vérifiée de l’art. 35.1 ; la remplacer par le texte exact EUR-Lex avant release."
     },
     {
       "target": "content/definitions.fr.json#grande_echelle (et definitions.en.json#grande_echelle)",
@@ -73,12 +73,12 @@
     {
       "target": "content/definitions.fr.json#notification (et definitions.en.json#notification)",
       "status": "pending_human_review",
-      "note": "Formulation de travail ASTRÉE MS, PAS une citation mot pour mot vérifiée de l’art. 33.1 ; la remplacer par le texte exact EUR-Lex avant release."
+      "note": "Formulation de travail LEGAT, PAS une citation mot pour mot vérifiée de l’art. 33.1 ; la remplacer par le texte exact EUR-Lex avant release."
     },
     {
       "target": "content/definitions.fr.json#communication (et definitions.en.json#communication)",
       "status": "pending_human_review",
-      "note": "Formulation de travail ASTRÉE MS, PAS une citation mot pour mot vérifiée de l’art. 34.1 ; la remplacer par le texte exact EUR-Lex avant release."
+      "note": "Formulation de travail LEGAT, PAS une citation mot pour mot vérifiée de l’art. 34.1 ; la remplacer par le texte exact EUR-Lex avant release."
     },
     {
       "target": "content/definitions.fr.json#limitation (et definitions.en.json#limitation)",
@@ -123,117 +123,117 @@
     {
       "target": "content/definitions.fr.json#anonymisation (et definitions.en.json#anonymisation)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. considérant 26) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. considérant 26) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#base_legale (et definitions.en.json#base_legale)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 6) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 6) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#interet_legitime (et definitions.en.json#interet_legitime)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 6.1.f) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 6.1.f) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#finalite (et definitions.en.json#finalite)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 5.1.b, 30.1.b) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 5.1.b, 30.1.b) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#minimisation (et definitions.en.json#minimisation)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 5.1.c) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 5.1.c) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#duree_conservation (et definitions.en.json#duree_conservation)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 5.1.e, 30.1.f) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 5.1.e, 30.1.f) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#responsables_conjoints (et definitions.en.json#responsables_conjoints)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 26) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 26) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#sous_traitant_ulterieur (et definitions.en.json#sous_traitant_ulterieur)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 28.2, 28.4) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 28.2, 28.4) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#dpo (et definitions.en.json#dpo)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 37 à 39) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 37 à 39) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#risque_eleve (et definitions.en.json#risque_eleve)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 35, 36) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 35, 36) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#activite_de_base (et definitions.en.json#activite_de_base)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 37.1) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 37.1) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#etablissement_principal (et definitions.en.json#etablissement_principal)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 4.16) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 4.16) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#autorite_controle_concernee (et definitions.en.json#autorite_controle_concernee)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 4.22) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 4.22) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#traitement_transfrontalier (et definitions.en.json#traitement_transfrontalier)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 4.23) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 4.23) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#transfert_hors_ue (et definitions.en.json#transfert_hors_ue)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 44 à 49) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 44 à 49) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#decision_adequation (et definitions.en.json#decision_adequation)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 45) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 45) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#cct (et definitions.en.json#cct)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 46.2.c) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 46.2.c) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#bcr (et definitions.en.json#bcr)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 47) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 47) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#dpf (et definitions.en.json#dpf)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 45) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 45) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#autorite_chef_de_file (et definitions.en.json#autorite_chef_de_file)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 56) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 56) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#confidentialite (et definitions.en.json#confidentialite)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 5.1.f, 32) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 5.1.f, 32) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#integrite (et definitions.en.json#integrite)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 5.1.f, 32) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 5.1.f, 32) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/definitions.fr.json#disponibilite (et definitions.en.json#disponibilite)",
       "status": "pending_human_review",
-      "note": "Définition rédigée par ASTRÉE MS sans citation vérifiée hors ligne (art. 5.1.f, 32) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
+      "note": "Définition rédigée par LEGAT sans citation vérifiée hors ligne (art. 5.1.f, 32) ; faire valider la formulation par un relecteur humain et ajouter une citation sourcée avant release."
     },
     {
       "target": "content/aipd.json",
@@ -253,7 +253,7 @@
     {
       "target": "content/retention.json",
       "status": "unverified",
-      "note": "6 durées de travail (prospects, clients, candidatures, vidéosurveillance, données de connexion, pièces comptables) NON contre-vérifiées sur le référentiel CNIL en vigueur ; ne pas afficher comme obligations légales. Versions EN = traductions de travail ASTRÉE MS."
+      "note": "6 durées de travail (prospects, clients, candidatures, vidéosurveillance, données de connexion, pièces comptables) NON contre-vérifiées sur le référentiel CNIL en vigueur ; ne pas afficher comme obligations légales. Versions EN = traductions de travail LEGAT."
     },
     {
       "target": "content/cnil-notification-map.json",

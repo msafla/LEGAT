@@ -226,7 +226,7 @@ export function AiPastePanel({ orgId, targetType, target, onApplied }: AiPastePa
           {message}
           {differences.length > 0 && (
             <span className="mt-1 block text-xs">
-              {t('ai.errors')} : {differences.join(', ')}
+              {t('audit.changes')} {differences.join(', ')}
             </span>
           )}
         </Notice>

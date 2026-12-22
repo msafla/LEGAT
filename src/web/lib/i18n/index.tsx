@@ -40,7 +40,6 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(initialLang);
 
   useEffect(() => {
-    setApiLanguage(lang);
     document.documentElement.lang = lang;
     try {
       localStorage.setItem(STORAGE_KEY, lang);
@@ -50,11 +49,15 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   const value = useMemo<I18nValue>(
-    () => ({
+    () => {
+      // Before children effects run: the next request must carry this language.
+      setApiLanguage(lang);
+      return {
       lang,
       setLang: setLangState,
       t: (key) => dictionaries[lang][key] ?? dictionaries.fr[key] ?? key,
-    }),
+      };
+    },
     [lang],
   );
 

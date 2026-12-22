@@ -1,6 +1,6 @@
-# ASTRÉE MS CONSULTING — MCP guide (AI-first with *your* AI)
+# LEGAT — MCP guide (AI-first with *your* AI)
 
-ASTRÉE MS embeds **no model** and stores **no AI provider key**. You plug in your own
+LEGAT embeds **no model** and stores **no AI provider key**. You plug in your own
 assistant — Claude, Codex, Mistral Vibe, or a local model (Ollama, LM Studio,
 llama.cpp, vLLM) — through an MCP stdio server (SPEC §18).
 
@@ -16,7 +16,7 @@ llama.cpp, vLLM) — through an MCP stdio server (SPEC §18).
 Your AI client (Claude, Vibe, …)
         │  stdio (MCP)
         ▼
-ASTRÉE MS MCP adapter  ── loopback HTTP only ──▶  ASTRÉE MS backend (port 4318) ──▶ SQLite
+LEGAT MCP adapter  ── loopback HTTP only ──▶  LEGAT backend (port 4318) ──▶ SQLite
 (src/mcp/server.js)      ASTREE_MCP_BACKEND_URL     owns the data and the audit
 ```
 
@@ -31,7 +31,7 @@ ASTRÉE MS MCP adapter  ── loopback HTTP only ──▶  ASTRÉE MS backend 
 
 1. **Run the backend** (see [README.md](../README.md)): `npm start` or Docker, on
    `http://127.0.0.1:4318`.
-2. **Create an Assistant IA key** in ASTRÉE MS (screen **Keys**): type *Assistant IA*,
+2. **Create an Assistant IA key** in LEGAT (screen **Keys**): type *Assistant IA*,
    choose the scopes and organisations, and for each **write** scope choose the mode
    **Direct** or **With approval** plus the approval location. Copy the secret —
    it is shown **once**. `accounts:*` scopes are not offered for this key type.
@@ -51,7 +51,7 @@ export ASTREE_MCP_BACKEND_URL='http://127.0.0.1:4318'   # loopback only
 ```json
 {
   "mcpServers": {
-    "astree": {
+    "legat": {
       "command": "/path/to/astree/scripts/mcp-stdio.sh",
       "env": {
         "ASTREE_MCP_API_KEY": "astree_k1_…",
@@ -61,6 +61,10 @@ export ASTREE_MCP_BACKEND_URL='http://127.0.0.1:4318'   # loopback only
   }
 }
 ```
+
+The MCP `initialize` handshake reports the server name `legat`. The Code Mode
+namespace (`astree.*`), proposal location (`astree`) and all other technical
+identifiers remain unchanged for compatibility.
 
 For Mistral Vibe, Codex or a local-model bridge, declare the same stdio command and
 environment with your client's own configuration format. The adapter requires the
@@ -100,7 +104,7 @@ Nine prompts conduct the main workflows with the same pedagogy as the interface
 | `create-controller-record` | Draft an art. 30.1 record through the 11 steps, required fields and guidance |
 | `create-processor-record` | Draft an art. 30.2 record per client and processing category, with art. 28.3 contract clauses |
 | `declare-breach` | Awareness, qualification, ENISA calculation, decisions, chronology — no victim identities |
-| `prepare-cnil-notification` | Prepare the dossier, **always in French**, with art. 33.3 fields and missing elements; ASTRÉE MS sends nothing |
+| `prepare-cnil-notification` | Prepare the dossier, **always in French**, with art. 33.3 fields and missing elements; LEGAT sends nothing |
 | `alert-controller` | Prepare one package per client (PDF + JSON `astree.processor-alert/v1`), that client's data only |
 | `diagnose-obligations` | Explain computed obligations, sources, alerts and confirmed WP248 criteria |
 | `screen-dpia` | Apply, in order: CNIL mandatory list, art. 35.3, exemption list, WP248 criteria; does **not** carry out the DPIA |
@@ -135,16 +139,16 @@ delegations.
 
 - **In the assistant**, by **MCP elicitation**: the server asks the client to display
   the approval form (summary, diff, warnings); you answer Approve / Refuse.
-- **In ASTRÉE MS**: the « À approuver » screen (`/proposals`).
-- If the client does not support elicitation, the proposal **falls back to ASTRÉE MS**
+- **In LEGAT**: the « À approuver » screen (`/proposals`).
+- If the client does not support elicitation, the proposal **falls back to LEGAT**
   automatically — it is never auto-approved.
-- Per-key setting: « in the assistant or in ASTRÉE MS » (default) or « in ASTRÉE MS only ».
+- Per-key setting: « in the assistant or in LEGAT » (default) or « in LEGAT only ».
   The audit records the location (interface, assistant + client name, API).
 
 **Accepted risk (SPEC §18.4)**: a client configured to accept elicitations
 automatically still makes approval equivalent to direct mode. Schema v6 preserves the
 self-declared client name from `dispatch` through the proposal, elicitation, fallback
-and business-mutation audits; a human ASTRÉE MS approval keeps the human UI actor on
+and business-mutation audits; a human LEGAT approval keeps the human UI actor on
 `proposal.approve` and the original MCP client on the mutation. **The server does not
 detect auto-acceptance, cannot distinguish it from a human answer, and does not verify
 the declared client name.** Use `astree_only` for sensitive writes and treat the client
@@ -153,6 +157,9 @@ label as an audit label, not an authenticated identity. Tests:
 
 **Proposal bounds**: TTL **7 days**, at most **20 pending proposals per key**, and a
 proposal is **rejected if the data changed since** (revision check).
+A proposal is rehearsed in a rolled-back transaction when it is created: invalid
+arguments, a stale revision or missing required fields are refused at once. It shows
+the current values and warnings only if the key can read the target.
 
 ## 6. Forbidden operations
 
@@ -181,8 +188,8 @@ For an AI used in a browser (SPEC §18.6):
   `sandbox.test.ts`, `sanitize.test.ts`, `stdio.test.ts`) covers the SPEC §27
   targets: catalog parity (every MCP dispatch branch), proposal flow, sandbox
   quotas, output sanitization and the stdio handshake. It is **green** within the
-  full gate at doc time (2026-12-19: `npm run check` **252 tests in 29 files**,
-  `npm run test:e2e` **10 Playwright tests**, including human MCP approval and
+  full gate at doc time (2026-12-22: `npm run check` **283 tests in 33 files**,
+  `npm run test:e2e` **15 Playwright tests**, including human MCP approval and
   members/accounts). MCP instance behaviour is also covered by
   `tests/integration/mcp-instance.test.ts` (**4/4**), alongside
   `tests/integration/mcp-flow.test.ts` and `mcp-exports.test.ts` (direct and

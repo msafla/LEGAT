@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Launches the ASTRÉE MS MCP stdio adapter against an already-running backend.
+# Launches the LEGAT MCP stdio adapter against an already-running backend.
 # The backend owns SQLite; this adapter only talks to it over loopback.
 set -eu
 

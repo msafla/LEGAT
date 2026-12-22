@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { fromDateTimeLocalValue, toDateTimeLocalValue } from '@/lib/format';
+import { fromDateTimeLocalValue, getDisplayTimeZone, toDateTimeLocalValue } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import type { PartyDto } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -184,7 +184,11 @@ export function DateField({
   );
 }
 
-/** ISO instant <-> datetime-local (UTC), matching the API IsoDateTime contract. */
+/**
+ * Date and time in the organisation's timezone; the value stays an ISO UTC
+ * instant. The typed text is kept locally: browsers emit incomplete values
+ * while a date is being typed on the keyboard.
+ */
 export function DateTimeField({
   id,
   label,
@@ -198,14 +202,28 @@ export function DateTimeField({
   onChange: (value: string | undefined) => void;
   hint?: string;
 }) {
+  const { t } = useI18n();
+  const [draft, setDraft] = useState(() => toDateTimeLocalValue(value));
+  const emitted = useRef(value);
+  useEffect(() => {
+    if (value !== emitted.current) {
+      emitted.current = value;
+      setDraft(toDateTimeLocalValue(value));
+    }
+  }, [value]);
   return (
-    <Field label={label} htmlFor={id} hint={hint}>
+    <Field label={label} htmlFor={id} hint={hint ?? `${t('field.timeZone')} ${getDisplayTimeZone()}`}>
       <Input
         id={id}
         type="datetime-local"
         className="tabular"
-        value={toDateTimeLocalValue(value)}
-        onChange={(event) => onChange(fromDateTimeLocalValue(event.target.value))}
+        value={draft}
+        onChange={(event) => {
+          setDraft(event.target.value);
+          const next = fromDateTimeLocalValue(event.target.value);
+          emitted.current = next;
+          onChange(next);
+        }}
       />
     </Field>
   );
@@ -301,80 +319,31 @@ export function StringListField({
   rows?: number;
 }) {
   const { t } = useI18n();
+  const joined = (value ?? []).join('\n');
+  // The raw text is kept while typing: trimming each keystroke would make it
+  // impossible to type a space or to start a new line.
+  const [draft, setDraft] = useState(joined);
+  const emitted = useRef(joined);
+  useEffect(() => {
+    if (joined !== emitted.current) {
+      emitted.current = joined;
+      setDraft(joined);
+    }
+  }, [joined]);
   return (
     <Field label={label} htmlFor={id} hint={hint ?? t('field.onePerLine')}>
       <Textarea
         id={id}
         rows={rows}
-        value={(value ?? []).join('\n')}
+        value={draft}
         onChange={(event) => {
+          setDraft(event.target.value);
           const items = event.target.value
             .split('\n')
             .map((line) => line.trim())
             .filter((line) => line.length > 0);
+          emitted.current = items.join('\n');
           onChange(items.length > 0 ? items : undefined);
-        }}
-      />
-    </Field>
-  );
-}
-
-/**
- * Pragmatic JSON editor for complex nested arrays (SPEC allows JSON/textarea
- * editing for those). Validates parseability locally; the server remains the
- * strict zod validator.
- */
-export function JsonField({
-  id,
-  label,
-  value,
-  onChange,
-  hint,
-  rows = 5,
-}: {
-  id?: string;
-  label: string;
-  value: unknown;
-  onChange: (value: unknown) => void;
-  hint?: string;
-  rows?: number;
-}) {
-  const { t } = useI18n();
-  const serialize = (v: unknown) => JSON.stringify(v ?? [], null, 2);
-  const [text, setText] = useState(() => serialize(value));
-  const [error, setError] = useState<string | null>(null);
-  const lastEmitted = useRef<string>(serialize(value));
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: serialize is a pure helper; value is the only input
-  useEffect(() => {
-    const incoming = serialize(value);
-    if (incoming !== lastEmitted.current) {
-      lastEmitted.current = incoming;
-      setText(incoming);
-      setError(null);
-    }
-  }, [value]);
-
-  return (
-    <Field label={label} htmlFor={id} hint={hint} error={error ?? undefined}>
-      <Textarea
-        id={id}
-        rows={rows}
-        spellCheck={false}
-        className="font-mono text-xs"
-        value={text}
-        aria-invalid={error ? true : undefined}
-        onChange={(event) => {
-          const raw = event.target.value;
-          setText(raw);
-          try {
-            const parsed: unknown = JSON.parse(raw);
-            lastEmitted.current = serialize(parsed);
-            setError(null);
-            onChange(parsed);
-          } catch {
-            setError(t('common.invalidJson'));
-          }
         }}
       />
     </Field>
@@ -463,5 +432,51 @@ export function RemoveRowButton({ onClick }: { onClick: () => void }) {
     <Button type="button" variant="ghost" size="icon-sm" onClick={onClick} aria-label={t('common.remove')}>
       <Trash2 className="size-4 text-red-700" aria-hidden="true" />
     </Button>
+  );
+}
+
+/** File picker whose button follows the interface language, not the browser's. */
+export function FileField({
+  id,
+  label,
+  accept,
+  disabled,
+  onChoose,
+}: {
+  id: string;
+  label: string;
+  accept: string;
+  disabled?: boolean;
+  onChoose: (file: File | undefined) => void;
+}) {
+  const { t } = useI18n();
+  const [name, setName] = useState('');
+  return (
+    <div className="flex flex-col gap-1.5">
+      <span id={`${id}-label`} className="text-sm font-medium">{label}</span>
+      <div className="relative flex min-w-0 flex-wrap items-center gap-3 text-sm">
+        <input
+          id={id}
+          type="file"
+          accept={accept}
+          disabled={disabled}
+          aria-labelledby={`${id}-label ${id}-button`}
+          className="peer sr-only"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            setName(file?.name ?? '');
+            onChoose(file);
+          }}
+        />
+        <label
+          id={`${id}-button`}
+          htmlFor={id}
+          className="cursor-pointer rounded-full border border-border-brand bg-surface px-4 py-2 font-medium text-brand-primary peer-focus-visible:ring-2 peer-focus-visible:ring-brand-primary peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+        >
+          {t('common.chooseFile')}
+        </label>
+        <span className="min-w-0 break-all text-text-secondary">{name || t('common.noFile')}</span>
+      </div>
+    </div>
   );
 }

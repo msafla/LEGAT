@@ -1,3 +1,4 @@
+import { applyPatch, type OrganisationPatch } from '../../shared/gdpr';
 import type {
   InstanceSettings,
   InstanceSettingsInput,
@@ -149,7 +150,7 @@ export function createOrganisation(deps: MutationDeps, input: OrganisationInput)
 export function updateOrganisation(
   deps: MutationDeps,
   id: string,
-  input: Partial<OrganisationInput>,
+  input: OrganisationPatch,
   expectedRevision: number,
 ): OrganisationDto {
   return withOrgMutation(deps, id, (tx) => {
@@ -159,10 +160,9 @@ export function updateOrganisation(
     }
     const before = toOrganisationDto(row);
     const value = {
-      ...before,
-      ...input,
-      dpo: { ...before.dpo, ...input.dpo },
-      representative: { ...before.representative, ...input.representative },
+      ...applyPatch<OrganisationDto>(before, { ...input, dpo: undefined, representative: undefined }),
+      dpo: input.dpo === null ? {} : applyPatch(before.dpo ?? {}, input.dpo ?? {}),
+      representative: input.representative === null ? {} : applyPatch(before.representative ?? {}, input.representative ?? {}),
     };
     tx.db
       .prepare(
@@ -258,6 +258,9 @@ export function deleteOrganisation(
       before: { id: organisation.id, name: organisation.name },
       after: null,
     });
+    // These references use ON DELETE RESTRICT and would block the cascade.
+    tx.db.prepare('UPDATE cnil_notifications SET parent_id = NULL WHERE org_id = ?').run(id);
+    tx.db.prepare('DELETE FROM processor_alerts WHERE org_id = ?').run(id);
     tx.db.prepare('DELETE FROM organisations WHERE id = ?').run(id);
     tx.event('organisation.deleted', id, { name: organisation.name }, null);
     tx.markChanged();
