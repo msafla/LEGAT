@@ -60,7 +60,7 @@
     "@modelcontextprotocol/server": "2.4.0",
     "@modelcontextprotocol/server-legacy": "2.4.0",
     "@takumi-rs/helpers": "2.22.1",
-    "better-sqlite3": "13.0.3",
+    "better-sqlite3": "13.2.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "cn": "0.4.0",
