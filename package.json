@@ -56,7 +56,7 @@
     "@fastify/rate-limit": "11.2.0",
     "@fastify/static": "10.1.5",
     "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
-    "@modelcontextprotocol/client": "2.3.0",
+    "@modelcontextprotocol/client": "2.6.0",
     "@modelcontextprotocol/server": "2.4.0",
     "@modelcontextprotocol/server-legacy": "2.4.0",
     "@takumi-rs/helpers": "2.22.1",
