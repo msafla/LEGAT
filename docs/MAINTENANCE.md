@@ -261,6 +261,8 @@ exceptions only (see [DECISIONS.md](DECISIONS.md)).
   only; `read_only`, `cap_drop: [ALL]`, `no-new-privileges`, `pids_limit: 128`,
   `mem_limit: 512m`, tmpfs `/tmp`, named volume `astree-data` → `/data`.
 - **compose.build.yaml**: builds from sources.
+- **deploy/compose.public.build.yaml**: same override for the HTTPS deployment below,
+  to use while no image is published.
 - **deploy/compose.public.yaml**: LEGAT + Caddy (automatic TLS) for team mode with
   `deploy/astree.env` (see [AUTH.md](AUTH.md)).
 - **Local image `astree_ms_consulting:ci-local` built and verified; no image

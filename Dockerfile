@@ -28,7 +28,7 @@ RUN mkdir -p /data/app && chown 65532:65532 /data /data/app
 # build stage). No shell, no package manager, non-root user 65532.
 # The Node binary lives at /nodejs/bin/node in distroless nodejs images.
 FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe AS runtime
-LABEL org.opencontainers.image.source="https://github.com/msafla/astree_ms_consulting" \
+LABEL org.opencontainers.image.source="https://github.com/msafla/LEGAT" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.title="LEGAT" \
       org.opencontainers.image.description="Registres RGPD local-first, obligations et préparation de notifications de violation, auto-hébergé (API et MCP)"

@@ -10,6 +10,15 @@ first public release will be `1.0.0`.
 
 ## [Unreleased]
 
+### Changed — repository and source deployment (2026-12-27)
+
+- The repository is `github.com/msafla/LEGAT`; links and metadata point to it. The
+  package and image names are unchanged.
+- `deploy/compose.public.build.yaml` serves a team over HTTPS from a local build,
+  while no image is published.
+- `deploy/astree.env`, which holds the real sign-in secrets, is now ignored by Git and
+  Docker.
+
 ### Changed — full review before publication (2026-12-22)
 
 **Upgrade note.** Migration `007_erasure_redaction` runs at first start (schema

@@ -2,6 +2,11 @@
 
 This log records choices made while implementing `SPEC.md`. Minor choices follow §30.5. Major legal or parity interpretations are explicitly marked for owner review rather than presented as already validated.
 
+## Repository location — owner decision 2026-12-27
+
+- The owner created **`github.com/msafla/LEGAT`** as the repository. It replaces the planned `msafla/astree_ms_consulting` in links, metadata and documentation. The package name, the image `ghcr.io/msafla/astree_ms_consulting`, `ASTREE_*` variables and data paths are unchanged.
+- `SPEC.md` §30 still names the planned repository, pending separate owner confirmation.
+
 ## Product rename — owner decision 2026-12-19
 
 - The owner explicitly chose **`astree_ms_consulting`** as the product, package and repository identifier. Display name: **ASTRÉE MS CONSULTING**; short running/header form: **ASTRÉE MS**. Planned repository: `msafla/astree_ms_consulting`; planned image: `ghcr.io/msafla/astree_ms_consulting`.

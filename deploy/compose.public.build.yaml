@@ -1,0 +1,10 @@
+# Override to serve a team over HTTPS from a local build, while no image is
+# published on GHCR. Run from the repository root:
+#
+#   docker compose -f deploy/compose.public.yaml -f deploy/compose.public.build.yaml up -d --build
+#
+# Paths are relative to deploy/ (directory of the first compose file).
+services:
+  astree:
+    build: ..
+    image: astree:local

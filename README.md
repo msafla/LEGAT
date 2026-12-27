@@ -1,5 +1,7 @@
 # LEGAT
 
+[![check](https://github.com/msafla/LEGAT/actions/workflows/check.yml/badge.svg)](https://github.com/msafla/LEGAT/actions/workflows/check.yml)
+
 **L**ocal-first **E**ngagements, **G**DPR, **A**ccountability & **T**racking.
 *FR : engagements local-first, RGPD, responsabilisation et suivi.*
 
@@ -38,7 +40,7 @@ Verified locally on 2026-12-22 ([docs/VERIFICATION.md](docs/VERIFICATION.md) §2
 | UI references | **88 PNG + portable manifest** versioned in `docs/screenshots/reference/`; **3 integrity tests** green (not a current-UI pixel comparison) |
 | Schema | SQLite schema **version 7** (migrations `001`–`007`) |
 | Team auth | LDAP/OIDC sign-in, sliding idle + absolute session lifetimes, renewable session cookie, members UI/routes and per-organisation roles **wired and tested**; instance-account UI/API with disable/enable and session revocation |
-| Repository | `github.com/msafla/astree_ms_consulting` — planned remote; **no push, remote CI, tag or release is claimed** |
+| Repository | [`github.com/msafla/LEGAT`](https://github.com/msafla/LEGAT) — **no tag or release yet** |
 | Image | `ghcr.io/msafla/astree_ms_consulting` — **no tag, no release, no image published yet** |
 | Local image | linux/amd64, built from a fresh copy — hardening checks green; Trivy **0.76.2**: **0 fixable HIGH/CRITICAL, 0 secrets** (2026-12-22); local only |
 | Fresh-copy preflight | **Green** on Node 24.21.0 — 283 tests, build, 15/15 E2E, 0 vulnerabilities, clean gitleaks; **not remote CI** |
@@ -58,9 +60,7 @@ Verified locally on 2026-12-22 ([docs/VERIFICATION.md](docs/VERIFICATION.md) §2
   and off-machine copies using [docs/BACKUPS.md](docs/BACKUPS.md). A local restore
   drill passed; restoring an encrypted off-machine copy remains an infrastructure
   acceptance test.
-- **No tag, release, remote CI or image publication is claimed**. The planned
-  repository remains private until stop point A (SPEC §30.4); any local Git
-  commit is not public availability and does not authorize a remote operation.
+- **No tag, release or image is published.** Deploy from source until `1.0.0`.
 - Captures are generated locally; the complete 88-PNG reference set and its
   portable manifest are versioned for stop-point-A review in
   `docs/screenshots/reference/`. This is not a public release. Obscura remains
@@ -80,7 +80,7 @@ Verified locally on 2026-12-22 ([docs/VERIFICATION.md](docs/VERIFICATION.md) §2
 ### From the published image (once released)
 
 ```sh
-curl -fsSLO https://github.com/msafla/astree_ms_consulting/releases/latest/download/compose.yaml
+curl -fsSLO https://github.com/msafla/LEGAT/releases/latest/download/compose.yaml
 docker compose up -d
 # open http://127.0.0.1:4318
 ```
@@ -105,6 +105,15 @@ Or build and run the hardened image yourself:
 
 ```sh
 docker compose -f compose.yaml -f compose.build.yaml up -d --build
+```
+
+To serve a team over HTTPS with sign-in, still from source:
+
+```sh
+cp deploy/astree.env.example deploy/astree.env   # fill it in, see docs/AUTH.md
+chmod 600 deploy/astree.env
+export ASTREE_DOMAIN=astree.example.com          # DNS must point to this machine
+docker compose -f deploy/compose.public.yaml -f deploy/compose.public.build.yaml up -d --build
 ```
 
 ### Demo dataset

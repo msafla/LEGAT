@@ -1,6 +1,6 @@
 # LEGAT — installation from the signed image published on GHCR.
 #
-#   curl -fsSLO https://github.com/msafla/astree_ms_consulting/releases/latest/download/compose.yaml
+#   curl -fsSLO https://github.com/msafla/LEGAT/releases/latest/download/compose.yaml
 #   docker compose up -d        # then open http://127.0.0.1:4318
 #
 # The release asset pins the exact version and digest. This copy follows

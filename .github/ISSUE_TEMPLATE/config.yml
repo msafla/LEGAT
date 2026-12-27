@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Vulnérabilité / Security vulnerability
-    url: https://github.com/msafla/astree_ms_consulting/security/advisories/new
+    url: https://github.com/msafla/LEGAT/security/advisories/new
     about: Signalement privé / Private report

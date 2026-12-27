@@ -10,11 +10,10 @@ publication stop points — evaluate carefully before any real deployment.
 ## Reporting a vulnerability
 
 **Please report privately** via GitHub Private Vulnerability Reporting:
-<https://github.com/msafla/astree_ms_consulting/security/advisories/new>
+<https://github.com/msafla/LEGAT/security/advisories/new>
 
 Do not open a public issue for a vulnerability. You will receive an acknowledgement
-and a coordinated disclosure timeline. (While the repository is private and not yet
-pushed from this environment, contact the maintainer directly.)
+and a coordinated disclosure timeline.
 
 ## Threat model
 
