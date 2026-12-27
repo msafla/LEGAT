@@ -189,7 +189,7 @@ export function listProcessorAlerts(deps: MutationDeps, orgId: string, breachId:
 export function processorAlertPackage(deps: MutationDeps, orgId: string, id: string): ProcessorAlertPackage {
   const alert = getProcessorAlert(deps, orgId, id);
   return {
-    schema: 'astree.processor-alert/v1',
+    schema: 'legat.processor-alert/v1',
     id: alert.id,
     orgId: alert.orgId,
     clientId: alert.clientId,
@@ -231,7 +231,7 @@ export function importProcessorAlert(
   receivedAt?: string,
 ): { breach: ReturnType<typeof createBreach>; explanation: string } {
   const parsed = ProcessorAlertPackageSchema.safeParse(value);
-  if (!parsed.success) throw new AppError(422, 'validation_error', 'Invalid astree.processor-alert/v1 package');
+  if (!parsed.success) throw new AppError(422, 'validation_error', 'Invalid legat.processor-alert/v1 package');
   const pkg = parsed.data;
   const awarenessAt = receivedAt ?? deps.clock.nowUtc();
   const content = pkg.content;

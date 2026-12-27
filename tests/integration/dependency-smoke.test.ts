@@ -19,7 +19,7 @@ afterEach(async () => {
  */
 describe('dependency smoke', () => {
   it('serves static routes discovered through the overridden glob', async () => {
-    const root = mkdtempSync(join(tmpdir(), 'astree-static-smoke-'));
+    const root = mkdtempSync(join(tmpdir(), 'legat-static-smoke-'));
     const app = Fastify({ logger: false });
     try {
       mkdirSync(join(root, 'assets'));

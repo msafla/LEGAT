@@ -28,7 +28,7 @@ describe('exports', () => {
     expect(xlsx.rawPayload.subarray(0, 2).toString()).toBe('PK');
     const json = await app.inject({ method: 'GET', url: `/api/v1/orgs/${org.id}/exports/organisation`, headers: HEADERS });
     expect(json.statusCode).toBe(200);
-    expect(json.json().schema).toBe('astree.organisation/v1');
+    expect(json.json().schema).toBe('legat.organisation/v1');
     expect(json.json().sha256).toHaveLength(64);
     const pdf = await app.inject({ method: 'GET', url: `/api/v1/orgs/${org.id}/exports/controller-records?format=pdf`, headers: HEADERS });
     expect(pdf.statusCode).toBe(200);

@@ -30,7 +30,7 @@ function loopbackHttpOrigin(raw: string): URL {
   try {
     url = new URL(raw);
   } catch {
-    throw new McpBackendError('backend_unavailable', 'Invalid ASTREE_MCP_BACKEND_URL');
+    throw new McpBackendError('backend_unavailable', 'Invalid LEGAT_MCP_BACKEND_URL');
   }
   if (url.protocol !== 'http:' || !['127.0.0.1', 'localhost', '::1'].includes(url.hostname)) {
     throw new McpBackendError('backend_unavailable', 'MCP backend origin must be loopback HTTP');
@@ -44,12 +44,12 @@ export class BackendClient {
   private readonly apiKey: string;
 
   constructor(env: NodeJS.ProcessEnv = process.env) {
-    this.origin = loopbackHttpOrigin(env.ASTREE_MCP_BACKEND_URL ?? 'http://127.0.0.1:4318');
-    this.apiKey = env.ASTREE_MCP_API_KEY ?? '';
+    this.origin = loopbackHttpOrigin(env.LEGAT_MCP_BACKEND_URL ?? 'http://127.0.0.1:4318');
+    this.apiKey = env.LEGAT_MCP_API_KEY ?? '';
   }
 
   private request<T>(method: 'GET' | 'POST', path: string, body?: unknown): Promise<T> {
-    if (!this.apiKey) throw new McpBackendError('mcp_key_required', 'ASTREE_MCP_API_KEY is required');
+    if (!this.apiKey) throw new McpBackendError('mcp_key_required', 'LEGAT_MCP_API_KEY is required');
     const payload = body === undefined ? null : JSON.stringify(body);
     return new Promise<T>((resolve, reject) => {
       const request = httpRequest(

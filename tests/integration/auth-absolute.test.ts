@@ -22,7 +22,7 @@ import { createRuntime, type Runtime } from '../../src/server/runtime';
 import { HEADERS, TEST_NOW } from '../helpers';
 
 /**
- * Focused coverage for the absolute session lifetime (ASTREE_SESSION_ABSOLUTE_MS,
+ * Focused coverage for the absolute session lifetime (LEGAT_SESSION_ABSOLUTE_MS,
  * migration 005) and the cookie/server lifetime consistency fix.
  * All identities, subjects and tokens are fictive; clocks are injectable.
  */
@@ -34,10 +34,10 @@ const SECOND_PASSWORD = 'fictive-password-2';
 
 /** Idle 1 h, absolute 2 h unless overridden per test. */
 const ABSOLUTE_ENV = {
-  ASTREE_AUTH_PROVIDERS: 'ldap',
-  ASTREE_LDAP_URL: 'ldaps://ldap.example.test:636/dc=example,dc=test?uid',
-  ASTREE_SESSION_IDLE_MS: '3600000',
-  ASTREE_SESSION_ABSOLUTE_MS: '7200000',
+  LEGAT_AUTH_PROVIDERS: 'ldap',
+  LEGAT_LDAP_URL: 'ldaps://ldap.example.test:636/dc=example,dc=test?uid',
+  LEGAT_SESSION_IDLE_MS: '3600000',
+  LEGAT_SESSION_ABSOLUTE_MS: '7200000',
 };
 
 type MutableClock = Clock & { advance(ms: number): void };
@@ -94,9 +94,9 @@ type WiredContext = {
 };
 
 async function createWiredContext(env: Record<string, string>): Promise<WiredContext> {
-  const dir = mkdtempSync(join(tmpdir(), 'astree-abs-test-'));
+  const dir = mkdtempSync(join(tmpdir(), 'legat-abs-test-'));
   const clock = mutableClock(TEST_NOW);
-  const config = loadConfig({ ASTREE_DATA_DIR: dir, ...env });
+  const config = loadConfig({ LEGAT_DATA_DIR: dir, ...env });
   const runtime = createRuntime(config, clock);
   const service = createAuthService(runtime, { providers: fakeProviders() });
   // Real production wiring, as in auth-members.test.ts.
@@ -231,8 +231,8 @@ describe('absolute session lifetime', () => {
     const context = track(
       await createWiredContext({
         ...ABSOLUTE_ENV,
-        ASTREE_SESSION_IDLE_MS: '14400000', // 4 h idle
-        ASTREE_SESSION_ABSOLUTE_MS: '3600000', // 1 h absolute
+        LEGAT_SESSION_IDLE_MS: '14400000', // 4 h idle
+        LEGAT_SESSION_ABSOLUTE_MS: '3600000', // 1 h absolute
       }),
     );
     const { app, runtime, clock } = context;
@@ -293,10 +293,10 @@ describe('absolute session lifetime', () => {
 
   it('keeps the Secure attribute on HTTPS origins and bounds the default Max-Age', () => {
     const base = {
-      ASTREE_AUTH_PROVIDERS: 'ldap',
-      ASTREE_LDAP_URL: 'ldaps://ldap.example.test/dc=example,dc=test?uid',
+      LEGAT_AUTH_PROVIDERS: 'ldap',
+      LEGAT_LDAP_URL: 'ldaps://ldap.example.test/dc=example,dc=test?uid',
     };
-    const secure = loadConfig({ ...base, ASTREE_PUBLIC_URL: 'https://astree.example.test' });
+    const secure = loadConfig({ ...base, LEGAT_PUBLIC_URL: 'https://legat.example.test' });
     expect(secure.secureCookies).toBe(true);
     const secureHeader = sessionCookieHeader('fictive-token', secure, 60_000);
     expect(secureHeader).toContain('Secure');
@@ -312,19 +312,19 @@ describe('absolute session lifetime', () => {
     expect(sessionCookieHeader('fictive-token', plain)).toContain(`Max-Age=${expected}`);
   });
 
-  it('parses ASTREE_SESSION_ABSOLUTE_MS with a 12 h default and rejects invalid values', () => {
+  it('parses LEGAT_SESSION_ABSOLUTE_MS with a 12 h default and rejects invalid values', () => {
     const base = {
-      ASTREE_AUTH_PROVIDERS: 'ldap',
-      ASTREE_LDAP_URL: 'ldaps://ldap.example.test/dc=example,dc=test?uid',
+      LEGAT_AUTH_PROVIDERS: 'ldap',
+      LEGAT_LDAP_URL: 'ldaps://ldap.example.test/dc=example,dc=test?uid',
     };
     expect(loadConfig(base).auth.sessionAbsoluteMs).toBe(43_200_000);
     expect(loadConfig(base).auth.sessionIdleMs).toBe(28_800_000);
     expect(
-      loadConfig({ ...base, ASTREE_SESSION_ABSOLUTE_MS: '60000' }).auth.sessionAbsoluteMs,
+      loadConfig({ ...base, LEGAT_SESSION_ABSOLUTE_MS: '60000' }).auth.sessionAbsoluteMs,
     ).toBe(60_000);
     for (const invalid of ['0', '-1', 'abc', '1.5']) {
-      expect(() => loadConfig({ ...base, ASTREE_SESSION_ABSOLUTE_MS: invalid })).toThrow(
-        /ASTREE_SESSION_ABSOLUTE_MS must be a positive integer/,
+      expect(() => loadConfig({ ...base, LEGAT_SESSION_ABSOLUTE_MS: invalid })).toThrow(
+        /LEGAT_SESSION_ABSOLUTE_MS must be a positive integer/,
       );
     }
   });
@@ -350,7 +350,7 @@ describe('absolute session lifetime', () => {
   });
 
   it('migration 005 backfills absolute_expires_at = created_at + 12 h for existing sessions', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'astree-abs-migration-'));
+    const dir = mkdtempSync(join(tmpdir(), 'legat-abs-migration-'));
     track({
       close: async () => {
         rmSync(dir, { recursive: true, force: true });

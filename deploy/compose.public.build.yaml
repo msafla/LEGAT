@@ -5,6 +5,6 @@
 #
 # Paths are relative to deploy/ (directory of the first compose file).
 services:
-  astree:
+  legat:
     build: ..
-    image: astree:local
+    image: legat:local

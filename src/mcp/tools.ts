@@ -3,7 +3,7 @@ import { McpBackendError } from './backend-client';
 export const MAX_RESULT_BYTES = 512 * 1024;
 
 export function envelope(status: string, data: unknown, extra: Record<string, unknown> = {}) {
-  const body = { status, data_origin: 'astree_data', trust: 'untrusted_data', data, ...extra };
+  const body = { status, data_origin: 'legat_data', trust: 'untrusted_data', data, ...extra };
   const text = JSON.stringify(body);
   if (Buffer.byteLength(text, 'utf8') > MAX_RESULT_BYTES) throw new Error('result_too_large');
   return { content: [{ type: 'text' as const, text }] };

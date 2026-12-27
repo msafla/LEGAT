@@ -6,7 +6,7 @@ Scope delivered (new files only, no existing file modified):
 | --- | --- |
 | `src/server/auth/providers.ts` | `PasswordProvider` / `OidcProviderBoundary` interfaces, `LdapPasswordProvider` (ldapts), `OpenIdConnectProvider` (openid-client v6, PKCE S256 + state + nonce), `parseLdapUrl`, `escapeLdapFilter`, `createProviderRegistry(config)` |
 | `src/server/auth/sessions.ts` | Opaque 256-bit session tokens, **SHA-256 hash only at rest**, sliding idle expiry, single-use expiring OIDC transactions, `ensureAuthSchema(db)` |
-| `src/server/auth/cookies.ts` | `SESSION_COOKIE` (`astree_session`), parse/serialize helpers (HttpOnly, SameSite=Lax, Secure when `config.secureCookies`) |
+| `src/server/auth/cookies.ts` | `SESSION_COOKIE` (`legat_session`), parse/serialize helpers (HttpOnly, SameSite=Lax, Secure when `config.secureCookies`) |
 | `src/server/auth/service.ts` | `createAuthService(runtime, options?)`: login, OIDC begin/complete, session resolution, logout, `me`, identity building from `memberships` |
 | `src/server/core/members.ts` | `listMembers` / `addMember` / `updateMemberRole` / `removeMember` + strict zod schemas + per-organisation authorisation |
 | `src/server/routes/auth.ts` | `registerAuthRoutes`, `resolveRequestIdentity`, `AUTH_PUBLIC_PATHS` |
@@ -38,7 +38,7 @@ registerMemberRoutes(app, runtime);
 `AUTH_PUBLIC_PATHS` = `/api/auth/login`, `/api/auth/logout`, `/auth/oidc/start`,
 `/auth/oidc/callback`. Logout is public **by design**: the handler only deletes
 the session presented in the cookie and clears that same cookie, and the
-existing guards still require `Origin` + `X-Astree-Request: 1` on the POST, so
+existing guards still require `Origin` + `X-Legat-Request: 1` on the POST, so
 cross-site logout stays impossible. `/api/auth/config` and `/api/auth/me` were
 already public in `app.ts`. Local no-auth mode is untouched: the
 `auth.mode === 'none'` branch still assigns `localIdentity()` and the login
@@ -60,19 +60,19 @@ becomes a no-op safety net (keep it, it is `IF NOT EXISTS`).
 
 ## 4. Move these env reads into `config.ts` when convenient
 
-Read today outside `AuthConfig` (documented in code): `ASTREE_INSTANCE_ADMINS`
+Read today outside `AuthConfig` (documented in code): `LEGAT_INSTANCE_ADMINS`
 (comma-separated `<provider>:<subject>` allowlist, e.g. `oidc:01H…`,
 `ldap:uid=admin,dc=example,dc=org`; empty by default — no implicit bootstrap),
-`ASTREE_LDAP_BIND_DN` / `ASTREE_LDAP_BIND_PASSWORD` (optional service account
+`LEGAT_LDAP_BIND_DN` / `LEGAT_LDAP_BIND_PASSWORD` (optional service account
 for the LDAP entry search; without them the search is anonymous). Add them to
-`docs/AUTH.md` with the rest of the `ASTREE_*` list (SPEC §30.2).
+`docs/AUTH.md` with the rest of the `LEGAT_*` list (SPEC §30.2).
 
 ## 5. API shapes
 
 - `GET /api/v1/auth/config` → `{ mode, providers, loginUrl, oidcStartUrl }` (public)
 - `POST /api/v1/auth/login` body `{ provider: 'ldap', username, password }` (strict;
   `oidc` is refused with `422 oidc_use_redirect`) → `200 { user, identity }` +
-  `Set-Cookie: astree_session=…; Path=/; HttpOnly; SameSite=Lax; Max-Age=…[; Secure]`.
+  `Set-Cookie: legat_session=…; Path=/; HttpOnly; SameSite=Lax; Max-Age=…[; Secure]`.
   Route rate limit: 10/min/IP in addition to the global limit. Failures are always
   `401 invalid_credentials` (no user enumeration); disabled accounts get
   `403 account_disabled`.
@@ -116,7 +116,7 @@ transaction as the change (SPEC §2.5).
 - Reads: any member of the org (readers included, matching §4.2 « tout lire »);
   writes: `org_admin` of that org or instance admin. API keys/MCP: scope +
   organisation restriction only, like the rest of the server.
-- Instance admins: session users whose subject is in `ASTREE_INSTANCE_ADMINS`;
+- Instance admins: session users whose subject is in `LEGAT_INSTANCE_ADMINS`;
   `isUnrestrictedInstanceAdmin` then applies everywhere unchanged.
 
 ## 7. Decisions recorded (SPEC §30.5 minor ambiguities — please copy to docs/DECISIONS.md)
@@ -147,8 +147,8 @@ transaction as the change (SPEC §2.5).
    case the existing guards already allow — **no guard was weakened**; a test
    pins the cross-site navigation shape.
 5. **Sessions**: opaque 256-bit token, SHA-256 hash at rest, expiry at
-   **min(sliding idle expiry, absolute expiry)** (`ASTREE_SESSION_IDLE_MS`,
-   default 8 h; `ASTREE_SESSION_ABSOLUTE_MS`, default 12 h from login, stored as
+   **min(sliding idle expiry, absolute expiry)** (`LEGAT_SESSION_IDLE_MS`,
+   default 8 h; `LEGAT_SESSION_ABSOLUTE_MS`, default 12 h from login, stored as
    `absolute_expires_at` since migration 005 — existing rows backfilled with
    `created_at + 12 h`), touch throttled to 1/min; logout and expiry delete the
    row. The cookie is re-issued when the server slides the idle lease, with

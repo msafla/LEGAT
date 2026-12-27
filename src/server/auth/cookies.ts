@@ -2,7 +2,7 @@ import type { Config } from '../config';
 
 /** Session cookie helpers. The token is base64url, so no encoding is needed. */
 
-export const SESSION_COOKIE = 'astree_session';
+export const SESSION_COOKIE = 'legat_session';
 
 export function parseCookies(header: string | undefined): Record<string, string> {
   const cookies: Record<string, string> = {};
@@ -43,7 +43,7 @@ export function sessionCookieHeader(token: string, config: Config, maxAgeMs?: nu
  * (login CSRF). Lax is required: the IdP returns through a cross-site
  * top-level navigation.
  */
-export const OIDC_STATE_COOKIE = 'astree_oidc_state';
+export const OIDC_STATE_COOKIE = 'legat_oidc_state';
 
 function oidcCookie(config: Config, value: string, maxAgeSeconds: number): string {
   const parts = [`${OIDC_STATE_COOKIE}=${value}`, 'Path=/auth/oidc', 'HttpOnly', 'SameSite=Lax'];

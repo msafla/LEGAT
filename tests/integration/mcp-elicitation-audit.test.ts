@@ -28,7 +28,7 @@ async function createAiKey(app: TestContext['app'], orgId: string) {
       type: 'assistant_ai',
       scopes: ['organisations:read', 'controller_records:read', 'controller_records:write', 'proposals:read'],
       orgIds: [orgId],
-      modes: [{ scope: 'controller_records:write', mode: 'approval', location: 'assistant_or_astree' }],
+      modes: [{ scope: 'controller_records:write', mode: 'approval', location: 'assistant_or_legat' }],
     },
   });
   expect(response.statusCode).toBe(201);
@@ -129,7 +129,7 @@ describe('MCP elicitation audit trace', () => {
     const { secret, key } = await createAiKey(app, org.id);
     const clientName = 'fictive-assistant-client';
     const proposal = await propose(app, secret, org.id, clientName, false, 'Fictive human-approved draft');
-    expect(proposal.location).toBe('astree');
+    expect(proposal.location).toBe('legat');
 
     const approved = await app.inject({
       method: 'POST',
@@ -164,7 +164,7 @@ describe('MCP elicitation audit trace', () => {
     const approvedEvent = runtime.db.db.prepare(
       "SELECT payload_json FROM events WHERE subject_id = ? AND type = 'proposal.approved'",
     ).get(proposal.id) as { payload_json: string };
-    expect(JSON.parse(approvedEvent.payload_json).location).toBe('astree');
+    expect(JSON.parse(approvedEvent.payload_json).location).toBe('legat');
   });
 
   it('preserves the declared client and MCP source when elicitation falls back to LEGAT', async () => {
@@ -183,7 +183,7 @@ describe('MCP elicitation audit trace', () => {
       payload: {},
     });
     expect(fallback.statusCode).toBe(200);
-    expect(fallback.json().location).toBe('astree');
+    expect(fallback.json().location).toBe('legat');
     expect(fallback.json().state).toBe('pending');
     const rows = audits(runtime, [proposal.id]);
     expect(rows.map((row) => ({
@@ -198,6 +198,6 @@ describe('MCP elicitation audit trace', () => {
     const fallbackEvent = runtime.db.db.prepare(
       "SELECT payload_json FROM events WHERE subject_id = ? AND type = 'proposal.fallback'",
     ).get(proposal.id) as { payload_json: string };
-    expect(JSON.parse(fallbackEvent.payload_json)).toEqual({ from: 'assistant', to: 'astree' });
+    expect(JSON.parse(fallbackEvent.payload_json)).toEqual({ from: 'assistant', to: 'legat' });
   });
 });

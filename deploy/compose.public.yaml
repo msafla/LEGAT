@@ -1,19 +1,19 @@
 # LEGAT served to a team over HTTPS, with sign-in (LDAP and/or OIDC).
 #
-#   cp deploy/astree.env.example deploy/astree.env   # fill it in, chmod 600
-#   export ASTREE_DOMAIN=astree.example.com           # DNS points here
+#   cp deploy/legat.env.example deploy/legat.env   # fill it in, chmod 600
+#   export LEGAT_DOMAIN=legat.example.com           # DNS points here
 #   docker compose -f deploy/compose.public.yaml up -d
 #
 # Caddy obtains and renews the TLS certificate automatically (ports 80/443).
 # LEGAT refuses to start on a non-loopback public URL without
-# authentication or without https:// (ASTREE_PUBLIC_URL, see docs/AUTH.md).
+# authentication or without https:// (LEGAT_PUBLIC_URL, see docs/AUTH.md).
 services:
-  astree:
-    image: ghcr.io/msafla/astree_ms_consulting:${ASTREE_VERSION:-latest}
-    env_file: astree.env
+  legat:
+    image: ghcr.io/msafla/legat:${LEGAT_VERSION:-latest}
+    env_file: legat.env
     expose: ["4318"]
     volumes:
-      - astree-data:/data
+      - legat-data:/data
     read_only: true
     tmpfs:
       - /tmp:size=64m,mode=1777
@@ -26,13 +26,13 @@ services:
 
   caddy:
     image: caddy:2@sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b
-    depends_on: [astree]
+    depends_on: [legat]
     ports:
       - "80:80"
       - "443:443"
     environment:
-      ASTREE_DOMAIN: ${ASTREE_DOMAIN:?set ASTREE_DOMAIN}
-    command: caddy reverse-proxy --from ${ASTREE_DOMAIN} --to astree:4318
+      LEGAT_DOMAIN: ${LEGAT_DOMAIN:?set LEGAT_DOMAIN}
+    command: caddy reverse-proxy --from ${LEGAT_DOMAIN} --to legat:4318
     volumes:
       - caddy-data:/data
     cap_drop: [ALL]
@@ -42,5 +42,5 @@ services:
     restart: unless-stopped
 
 volumes:
-  astree-data:
+  legat-data:
   caddy-data:

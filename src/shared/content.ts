@@ -104,11 +104,11 @@ export const RetentionContentSchema = ContentItemSchema.extend({
 const NotificationCoreSchema = ContentItemSchema.extend({
   article: z.string().min(1),
   fr: z.string().min(1),
-  astreeFields: z.array(z.string().min(1)),
+  legatFields: z.array(z.string().min(1)),
   verificationNote: VerificationNoteSchema,
 }).strict();
 const NotificationFieldSchema = ContentItemSchema.omit({ id: true }).extend({
-  astreeField: z.string().min(1),
+  legatField: z.string().min(1),
   cnilFormField: z.string().min(1),
   article: z.string().min(1),
   required: z.boolean(),
@@ -126,7 +126,7 @@ export const CnilNotificationMapSchema = ContentItemSchema.extend({
 const RegisterColumnSchema = ContentItemSchema.extend({
   column: z.string().min(1),
   columnEn: z.string().min(1),
-  astreeField: z.string().min(1),
+  legatField: z.string().min(1),
   path: z.string().optional(),
   scope: z.string().min(1),
   article: z.string().min(1),

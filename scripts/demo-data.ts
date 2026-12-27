@@ -5,7 +5,7 @@
  * real HTTP API (zod validation, domain rules, audit) — nothing here writes
  * rows directly. All people, organisations and incidents are fictitious and
  * dated 2028; the demo clock is frozen at `DEMO_CLOCK` (2028-04-15T10:00:00Z,
- * Europe/Paris) by `ASTREE_DEMO=1`.
+ * Europe/Paris) by `LEGAT_DEMO=1`.
  *
  * Symbolic references (`key`, `*Ref` fields) are resolved to server-generated
  * ids by the seeder: party keys inside `processorIds` / `subprocessorIds` /
@@ -40,7 +40,7 @@ export { DEMO_CLOCK };
 export type ApiScope = z.infer<typeof ApiScopeSchema>;
 
 export const DEMO_DATASET_ID = 'demo-v2';
-export const DEMO_MARKER = 'astree-demo-seed';
+export const DEMO_MARKER = 'legat-demo-seed';
 export const DEMO_MARKER_FILE = 'demo-seed.json';
 const MARKER_VERSION = 1;
 
@@ -86,13 +86,13 @@ export function isDemoDataDir(dataDir: string): boolean {
 
 /** SQLite files that make up the database (main + WAL sidecars). */
 export function databaseFiles(dataDir: string): string[] {
-  return ['astree.sqlite', 'astree.sqlite-wal', 'astree.sqlite-shm', 'astree.sqlite-journal']
+  return ['legat.sqlite', 'legat.sqlite-wal', 'legat.sqlite-shm', 'legat.sqlite-journal']
     .map((name) => join(dataDir, name))
     .filter((path) => existsSync(path));
 }
 
 export function databaseExists(dataDir: string): boolean {
-  return existsSync(join(dataDir, 'astree.sqlite'));
+  return existsSync(join(dataDir, 'legat.sqlite'));
 }
 
 /* ------------------------------------------------------------------------- */

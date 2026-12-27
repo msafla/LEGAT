@@ -158,7 +158,7 @@ numbers **for this client**, likely consequences, measures, sub-processors invol
 unknown elements and the date of the next complement.
 
 - Formats: **PDF in the client's language** (FR or EN) and structured **JSON**
-  (`astree.processor-alert/v1`).
+  (`legat.processor-alert/v1`).
 - Follow-up per client: sent date, means, acknowledgement, versioned complements.
 - **Import on the controller side**: the breaches screen embeds an **import panel**
   (`ImportAlertPanel`) — paste or upload a package JSON and it creates a pre-filled
@@ -201,11 +201,11 @@ Create keys of type **Integration** (scripts, third-party tools) or **Assistant 
 (MCP connection), with granular scopes (`domain:action`), restricted organisations and
 an expiry (**default 1 year, maximum 1 year** — no key without expiry). The key is
 **shown once**; afterwards only the prefix and last 4 characters remain visible
-(`astree_k1_7Fq…9xQ2`). Revocation is immediate; expiration alerts appear at D-30 and
+(`legat_k1_7Fq…9xQ2`). Revocation is immediate; expiration alerts appear at D-30 and
 D-7. Assistant IA keys cannot hold `keys:manage`, `members:write`, `backups:restore`
 or `proposals:approve`, and `breaches:read` is unticked by default at creation. For
 each write scope you also choose the **approval location**: « in the assistant or in
-LEGAT » (`assistant_or_astree`, default) or « in LEGAT only » (`astree_only`).
+LEGAT » (`assistant_or_legat`, default) or « in LEGAT only » (`legat_only`).
 
 ### 4.9 Retention and erasure
 
@@ -220,7 +220,7 @@ erasure report (PDF) is produced.
 ### 4.10 Backups
 
 **Automatic backups** run at startup then every 24 h by default
-(`ASTREE_BACKUP_INTERVAL_MS`), keeping the newest 12 (`ASTREE_BACKUP_RETENTION`).
+(`LEGAT_BACKUP_INTERVAL_MS`), keeping the newest 12 (`LEGAT_BACKUP_RETENTION`).
 Manual backups from the interface or the API (`backups:create`); restore
 (`backups:restore`) is framed: integrity and schema checks, maintenance mode during
 the restore, API keys preserved, pre-restore copy kept. Backups are **not encrypted
@@ -229,14 +229,14 @@ by the application**: encrypt the disk or the volume. See
 
 ### 4.11 Team sign-in and members (LDAP/OIDC)
 
-When the instance is configured with `ASTREE_AUTH_PROVIDERS` (see
+When the instance is configured with `LEGAT_AUTH_PROVIDERS` (see
 [AUTH.md](AUTH.md)), people sign in with their directory account (LDAP password or
 an OIDC provider button) instead of the default no-login mode. Each organisation
 then has **members** with a role — Reader, Writer, Validator, Organisation
 administrator — managed by the organisation administrator (screen **Organisation →
 Members**). Your rights are evaluated **per organisation**: being administrator of
 one client organisation gives you no rights in another. Instance administrators are
-designated by the `ASTREE_INSTANCE_ADMINS` allowlist. Sessions expire after 8 h of
+designated by the `LEGAT_INSTANCE_ADMINS` allowlist. Sessions expire after 8 h of
 inactivity by default; role changes apply immediately, without re-login.
 
 ## 5. Languages

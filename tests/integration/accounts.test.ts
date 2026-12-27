@@ -33,8 +33,8 @@ function track<T extends { close(): Promise<void> }>(context: T): T {
 }
 
 async function createAccountContext(env: Record<string, string> = {}): Promise<TestContext> {
-  const dir = mkdtempSync(join(tmpdir(), 'astree-accounts-test-'));
-  const config = loadConfig({ ASTREE_DATA_DIR: dir, ...env });
+  const dir = mkdtempSync(join(tmpdir(), 'legat-accounts-test-'));
+  const config = loadConfig({ LEGAT_DATA_DIR: dir, ...env });
   const runtime = createRuntime(config, fixedClock(TEST_NOW));
   const app = await buildApp({ config, runtime });
   return track({
@@ -285,7 +285,7 @@ describe('instance accounts', () => {
 
   it('blocks self-disable and the last enabled instance admin without partial writes', async () => {
     const context = await createAccountContext({
-      ASTREE_INSTANCE_ADMINS: 'ldap:admin,ldap:successor,ldap:ghost',
+      LEGAT_INSTANCE_ADMINS: 'ldap:admin,ldap:successor,ldap:ghost',
     });
     const { app, runtime } = context;
     const org = await createOrganisation(app);
@@ -304,7 +304,7 @@ describe('instance accounts', () => {
     );
 
     // A allowlisted but never provisioned ghost is not an enabled successor.
-    const ghostOnly = await createAccountContext({ ASTREE_INSTANCE_ADMINS: 'ldap:admin,ldap:ghost' });
+    const ghostOnly = await createAccountContext({ LEGAT_INSTANCE_ADMINS: 'ldap:admin,ldap:ghost' });
     const ghostOrg = await createOrganisation(ghostOnly.app);
     const ghostAdmin = provision(ghostOnly.runtime, ghostOrg.id, 'admin', 'Admin Fictive');
     expect(() =>

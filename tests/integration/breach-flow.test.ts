@@ -76,7 +76,7 @@ describe('breach, client alerts and CNIL preparation', () => {
     expect(alertB.statusCode).toBe(201);
     const packageA = (await app.inject({ method: 'GET', url: `/api/v1/orgs/${sourceOrg.id}/alerts/${alertA.json().id}/package`, headers: HEADERS })).json();
     const packageB = (await app.inject({ method: 'GET', url: `/api/v1/orgs/${sourceOrg.id}/alerts/${alertB.json().id}/package`, headers: HEADERS })).json();
-    expect(packageA.schema).toBe('astree.processor-alert/v1');
+    expect(packageA.schema).toBe('legat.processor-alert/v1');
     expect(packageA.content.peopleCount).toBe(60);
     expect(packageA.content.recordCount).toBe(80);
     expect(packageB.content.peopleCount).toBe(90);

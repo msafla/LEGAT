@@ -7,7 +7,7 @@ import type { APIRequestContext, Page } from '@playwright/test';
 
 const ORIGIN = 'http://127.0.0.1:4318';
 const API = `${ORIGIN}/api/v1`;
-const HEADERS = { Origin: ORIGIN, 'X-Astree-Request': '1', 'Content-Type': 'application/json', 'Accept-Language': 'fr' };
+const HEADERS = { Origin: ORIGIN, 'X-Legat-Request': '1', 'Content-Type': 'application/json', 'Accept-Language': 'fr' };
 const ORG_NAME = 'E2E Forms Org (fictif)';
 
 type Json = Record<string, unknown>;
@@ -36,7 +36,7 @@ async function prepare(request: APIRequestContext): Promise<string> {
 }
 
 async function open(page: Page, orgId: string, hash: string): Promise<void> {
-  await page.addInitScript((id) => localStorage.setItem('astree.orgId', id), orgId);
+  await page.addInitScript((id) => localStorage.setItem('legat.orgId', id), orgId);
   await page.goto(`/${hash}`);
 }
 

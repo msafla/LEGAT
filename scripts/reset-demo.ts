@@ -10,7 +10,7 @@
  *
  * Usage:
  *   tsx scripts/reset-demo.ts [--data-dir <path>] [--force] [--seed]
- * Env: ASTREE_DATA_DIR is honoured when --data-dir is absent.
+ * Env: LEGAT_DATA_DIR is honoured when --data-dir is absent.
  */
 import { existsSync, rmSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -64,12 +64,12 @@ function parseArgs(argv: string[]): { dataDir?: string; force: boolean; seed: bo
 
 const USAGE = `Usage: tsx scripts/reset-demo.ts [--data-dir <path>] [--force] [--seed]
 
-Removes the demo database (astree.sqlite + WAL sidecars) and its demo marker.
+Removes the demo database (legat.sqlite + WAL sidecars) and its demo marker.
 Only removes a database carrying a valid demo marker; a non-demo database
 requires the explicit --force flag. Refuses while an instance lock is held.
 
 Options:
-  --data-dir <path>  Data directory (default: ASTREE_DATA_DIR or the OS default)
+  --data-dir <path>  Data directory (default: LEGAT_DATA_DIR or the OS default)
   --force            Override the non-demo database and instance-lock guards
   --seed             Reseed the demo dataset immediately after the reset
   -h, --help         Show this help`;
@@ -143,7 +143,7 @@ async function main(): Promise<void> {
     console.log(USAGE);
     return;
   }
-  const dataDir = args.dataDir ?? process.env.ASTREE_DATA_DIR ?? defaultDataDir(process.env);
+  const dataDir = args.dataDir ?? process.env.LEGAT_DATA_DIR ?? defaultDataDir(process.env);
   await resetDemo({ dataDir, force: args.force, seed: args.seed });
 }
 

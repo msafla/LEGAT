@@ -16,7 +16,7 @@ const host: HostCall = async (name, args) => {
     case 'records_create':
       return { id: 'rec_fictive_2', status: 'draft', received: args };
     case 'failGeneric':
-      throw new Error('internal detail: /srv/astree/secret-path.ts:42');
+      throw new Error('internal detail: /srv/legat/secret-path.ts:42');
     case 'failCode':
       throw new SandboxError('insufficient_scope');
     case 'syncThrow':
@@ -87,11 +87,11 @@ describe('code-mode sandbox: execution and output projection', () => {
   });
 });
 
-describe('code-mode sandbox: astree namespace and host calls', () => {
-  it('exposes only the allowed operations under the frozen astree namespace', async () => {
+describe('code-mode sandbox: legat namespace and host calls', () => {
+  it('exposes only the allowed operations under the frozen legat namespace', async () => {
     const result = await run(`
-      const names = Object.keys(astree).sort();
-      return { names, frozen: Object.isFrozen(astree) };
+      const names = Object.keys(legat).sort();
+      return { names, frozen: Object.isFrozen(legat) };
     `);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
@@ -100,8 +100,8 @@ describe('code-mode sandbox: astree namespace and host calls', () => {
 
   it('calls the host with JSON args and projects the JSON result back', async () => {
     const result = await run(`
-      const listed = await astree.records_list({ orgId: 'org_fictive' });
-      const created = await astree.records_create({ orgId: 'org_fictive', data: { name: 'Fictive' } });
+      const listed = await legat.records_list({ orgId: 'org_fictive' });
+      const created = await legat.records_create({ orgId: 'org_fictive', data: { name: 'Fictive' } });
       return { listed, created };
     `);
     expect(result.ok).toBe(true);
@@ -114,7 +114,7 @@ describe('code-mode sandbox: astree namespace and host calls', () => {
   });
 
   it('defaults the call input to an empty object', async () => {
-    const result = await run(`const r = await astree.records_create(); return r.received;`);
+    const result = await run(`const r = await legat.records_create(); return r.received;`);
     expect(result).toMatchObject({ ok: true, value: {} });
   });
 
@@ -125,7 +125,7 @@ describe('code-mode sandbox: astree namespace and host calls', () => {
       return host(name, args);
     };
     const result = await run(
-      `try { await astree.keys_create({}); return 'no-throw'; } catch (e) { return { err: String(e) }; }`,
+      `try { await legat.keys_create({}); return 'no-throw'; } catch (e) { return { err: String(e) }; }`,
       DEFAULT_LIMITS,
       countingHost,
     );
@@ -145,27 +145,27 @@ describe('code-mode sandbox: astree namespace and host calls', () => {
     `);
     expect(result).toMatchObject({ ok: true, value: { call: 'undefined', log: 'undefined', underscored: [] } });
     // The namespace still works after the bridges are hidden.
-    const viaNamespace = await run(`const r = await astree.records_list({}); return r.total;`);
+    const viaNamespace = await run(`const r = await legat.records_list({}); return r.total;`);
     expect(viaNamespace).toMatchObject({ ok: true, value: 1 });
   });
 
   it('lets only stable error codes cross the host boundary', async () => {
-    const generic = await run(`try { await astree.failGeneric({}); return 'no-throw'; } catch (e) { return { err: String(e) }; }`);
+    const generic = await run(`try { await legat.failGeneric({}); return 'no-throw'; } catch (e) { return { err: String(e) }; }`);
     expect(generic.ok).toBe(true);
     if (!generic.ok) return;
-    expect(generic.value).toEqual({ err: 'AstreeError: request_failed' });
+    expect(generic.value).toEqual({ err: 'LegatError: request_failed' });
     expect(JSON.stringify(generic.value)).not.toContain('secret-path');
 
-    const coded = await run(`try { await astree.failCode({}); return 'no-throw'; } catch (e) { return { err: String(e) }; }`);
-    expect(coded).toMatchObject({ ok: true, value: { err: 'AstreeError: insufficient_scope' } });
+    const coded = await run(`try { await legat.failCode({}); return 'no-throw'; } catch (e) { return { err: String(e) }; }`);
+    expect(coded).toMatchObject({ ok: true, value: { err: 'LegatError: insufficient_scope' } });
   });
 
   it('survives synchronous host throws and non-serializable host values', async () => {
     for (const tool of ['syncThrow', 'cyclicValue', 'bigintValue']) {
-      const result = await run(`try { await astree.${tool}({}); return 'no-throw'; } catch (e) { return { err: String(e) }; }`);
+      const result = await run(`try { await legat.${tool}({}); return 'no-throw'; } catch (e) { return { err: String(e) }; }`);
       expect(result.ok).toBe(true);
       if (!result.ok) continue;
-      expect(result.value).toEqual({ err: 'AstreeError: request_failed' });
+      expect(result.value).toEqual({ err: 'LegatError: request_failed' });
     }
     const after = await run(`return 'still alive';`);
     expect(after).toMatchObject({ ok: true, value: 'still alive' });
@@ -280,7 +280,7 @@ describe('code-mode sandbox: quotas', () => {
     const result = await run(
       `
         for (let i = 0; i < 10; i++) {
-          try { await astree.records_list({ i }); } catch (e) { return { stoppedAt: i, err: String(e) }; }
+          try { await legat.records_list({ i }); } catch (e) { return { stoppedAt: i, err: String(e) }; }
         }
         return 'all-passed';
       `,
@@ -288,7 +288,7 @@ describe('code-mode sandbox: quotas', () => {
     );
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.value).toEqual({ stoppedAt: 3, err: 'AstreeError: too_many_calls' });
+    expect(result.value).toEqual({ stoppedAt: 3, err: 'LegatError: too_many_calls' });
     expect(result.calls).toBe(4);
   });
 

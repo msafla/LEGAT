@@ -21,7 +21,7 @@ permissions:
   contents: read
 
 env:
-  IMAGE: ghcr.io/msafla/astree_ms_consulting
+  IMAGE: ghcr.io/msafla/legat
 
 jobs:
   verify:
@@ -72,14 +72,14 @@ jobs:
           context: .
           platforms: linux/amd64
           load: true
-          tags: astree:scan
+          tags: legat:scan
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
       - name: Trivy scan (blocking on fixable HIGH/CRITICAL)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image-ref: astree:scan
+          image-ref: legat:scan
           scanners: vuln,secret
           severity: HIGH,CRITICAL
           ignore-unfixed: true
@@ -143,12 +143,12 @@ jobs:
           image-ref: ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
           scan-type: image
           format: cyclonedx
-          output: astree-sbom.cdx.json
+          output: legat-sbom.cdx.json
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom
-          path: astree-sbom.cdx.json
+          path: legat-sbom.cdx.json
 
   release:
     needs: image
@@ -190,10 +190,10 @@ jobs:
           mkdir -p dist-release
           for source in compose.yaml deploy/compose.public.yaml; do
             target="dist-release/$(basename "${source}")"
-            sed "s|image: ${IMAGE}:\${ASTREE_VERSION:-latest}|${pinned}|" "${source}" > "${target}"
+            sed "s|image: ${IMAGE}:\${LEGAT_VERSION:-latest}|${pinned}|" "${source}" > "${target}"
             grep -qF "${pinned}" "${target}" || { echo "no image line replaced in ${source}" >&2; exit 1; }
           done
-          cp deploy/astree.env.example dist-release/astree.env.example
+          cp deploy/legat.env.example dist-release/legat.env.example
 
       - name: Append install and verification steps to the release notes
         env:
@@ -237,5 +237,5 @@ jobs:
             --verify-tag \
             dist-release/compose.yaml \
             dist-release/compose.public.yaml \
-            dist-release/astree.env.example \
-            astree-sbom.cdx.json
+            dist-release/legat.env.example \
+            legat-sbom.cdx.json

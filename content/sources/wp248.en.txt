@@ -1,7 +1,7 @@
 Offline reference extract for content verification; human review pending.
 Source: WP248rev.01 (former WP29, endorsed by the EDPB), DPIA guidelines — https://ec.europa.eu/newsroom/article29/items/611236
 Consulted on: 2026-12-19. Version: WP248rev.01.
-WARNING: the "large scale" citation below is an ASTRÉE working paraphrase, not a verified word-for-word quote of WP248rev.01.
+WARNING: the "large scale" citation below is a LEGAT working paraphrase, not a verified word-for-word quote of WP248rev.01.
 Action required before release: replace with the exact WP248rev.01 passage on large scale.
 
 [WP248] a concept assessed using factors such as the number of data subjects, volume of data, duration and geographical scope

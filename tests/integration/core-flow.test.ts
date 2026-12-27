@@ -14,8 +14,8 @@ describe('core API and record lifecycle', () => {
     const health = await app.inject({ method: 'GET', url: '/health', headers: HEADERS });
     expect(health.statusCode).toBe(200);
     expect(health.json().status).toBe('ok');
-    expect(health.headers['x-astree-server-time']).toBe(runtime.clock.nowUtc());
-    expect(health.headers['x-astree-clock-frozen']).toBe('1');
+    expect(health.headers['x-legat-server-time']).toBe(runtime.clock.nowUtc());
+    expect(health.headers['x-legat-clock-frozen']).toBe('1');
     const openapi = await app.inject({ method: 'GET', url: '/api/v1/openapi.json', headers: HEADERS });
     expect(openapi.statusCode).toBe(200);
     expect(openapi.json().openapi).toBe('3.1.0');

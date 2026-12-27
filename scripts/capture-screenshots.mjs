@@ -155,17 +155,17 @@ function startServer(dataDir, demo) {
   // many more reads than the production default. Production defaults stay intact.
   const env = {
     ...process.env,
-    ASTREE_DATA_DIR: dataDir,
-    ASTREE_RATE_LIMIT_MAX_REQUESTS: '1000',
-    ASTREE_RATE_LIMIT_WINDOW_MS: '60000',
+    LEGAT_DATA_DIR: dataDir,
+    LEGAT_RATE_LIMIT_MAX_REQUESTS: '1000',
+    LEGAT_RATE_LIMIT_WINDOW_MS: '60000',
   };
   delete env.NODE_ENV;
   if (demo) {
-    env.ASTREE_DEMO = '1';
-    delete env.ASTREE_DEV;
+    env.LEGAT_DEMO = '1';
+    delete env.LEGAT_DEV;
   } else {
-    env.ASTREE_DEV = '1';
-    delete env.ASTREE_DEMO;
+    env.LEGAT_DEV = '1';
+    delete env.LEGAT_DEMO;
   }
   const child = spawn(process.execPath, [entry], { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'] });
   child.stdout.on('data', (chunk) => verbose('[server]', String(chunk).trimEnd()));
@@ -290,8 +290,8 @@ async function capturePage(browser, origin, spec) {
   await context.addInitScript(
     ([language, organisationId]) => {
       try {
-        localStorage.setItem('astree.lang', language);
-        if (organisationId) localStorage.setItem('astree.orgId', organisationId);
+        localStorage.setItem('legat.lang', language);
+        if (organisationId) localStorage.setItem('legat.orgId', organisationId);
       } catch {
         /* ignore */
       }
@@ -400,7 +400,7 @@ async function run() {
     }
 
     /* Phase A: onboarding on a throwaway empty data directory. */
-    const onboardingDir = join(tmpdir(), `astree-capture-onboarding-${process.pid}`);
+    const onboardingDir = join(tmpdir(), `legat-capture-onboarding-${process.pid}`);
     throwawayDirs.push(onboardingDir);
     log(`\nPhase A — onboarding (empty data dir: ${onboardingDir})`);
     const onboardingServer = startServer(onboardingDir, false);
@@ -423,7 +423,7 @@ async function run() {
     managedServers.splice(managedServers.indexOf(onboardingServer), 1);
 
     /* Phase B: demo dataset on a throwaway directory. */
-    const demoDir = join(tmpdir(), `astree-capture-demo-${process.pid}`);
+    const demoDir = join(tmpdir(), `legat-capture-demo-${process.pid}`);
     throwawayDirs.push(demoDir);
     log(`\nPhase B — demo dataset (clock frozen at ${DEMO_CLOCK})`);
     log(`  seeding ${demoDir} …`);

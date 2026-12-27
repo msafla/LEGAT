@@ -20,7 +20,7 @@ const ORIGIN = 'http://127.0.0.1:4318';
 const API = `${ORIGIN}/api/v1`;
 const HEADERS = {
   Origin: ORIGIN,
-  'X-Astree-Request': '1',
+  'X-Legat-Request': '1',
   'Content-Type': 'application/json',
   'Accept-Language': 'fr',
 };
@@ -163,8 +163,8 @@ test.describe('organisation and records', () => {
     // Pre-select the organisation before the first document load.
     await page.addInitScript((id) => {
       try {
-        localStorage.setItem('astree.orgId', id);
-        localStorage.setItem('astree.lang', 'fr');
+        localStorage.setItem('legat.orgId', id);
+        localStorage.setItem('legat.lang', 'fr');
       } catch {
         /* ignore */
       }

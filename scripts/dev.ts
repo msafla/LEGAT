@@ -20,8 +20,8 @@
  *      URLs, forwards SIGINT/SIGTERM to every child, shuts the whole group down
  *      when any child exits unexpectedly, and never leaves an orphan behind.
  *
- * Env: ASTREE_DATA_DIR is honoured when --data-dir is absent. All other
- * ASTREE_* variables pass through to the server child unchanged.
+ * Env: LEGAT_DATA_DIR is honoured when --data-dir is absent. All other
+ * LEGAT_* variables pass through to the server child unchanged.
  */
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { existsSync, readdirSync, statSync } from 'node:fs';
@@ -74,13 +74,13 @@ Builds the web/API bundles and copies runtime assets, then starts LEGAT on
 ${ORIGIN} (port ${PORT}).
 
 Options:
-  --demo           Demo mode: ASTREE_DEMO=1, clock frozen at 2028-04-15T10:00:00Z,
+  --demo           Demo mode: LEGAT_DEMO=1, clock frozen at 2028-04-15T10:00:00Z,
                    fictitious dataset seeded into <root>/data/demo when empty
   --vite           Also start the Vite dev server on http://127.0.0.1:5173 (HMR,
                    /api proxied to ${PORT}); skips the web build
   --build          Force a rebuild even when outputs look fresh
   --no-build       Skip builds and asset copy entirely (use existing dist/)
-  --data-dir <p>   Data directory (default: ASTREE_DATA_DIR, then <root>/data/dev
+  --data-dir <p>   Data directory (default: LEGAT_DATA_DIR, then <root>/data/dev
                    or <root>/data/demo with --demo)
   -h, --help       Show this help`;
 
@@ -238,7 +238,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  const dataDir = args.dataDir ?? process.env.ASTREE_DATA_DIR ?? join(ROOT, 'data', args.demo ? 'demo' : 'dev');
+  const dataDir = args.dataDir ?? process.env.LEGAT_DATA_DIR ?? join(ROOT, 'data', args.demo ? 'demo' : 'dev');
   console.log(`LEGAT dev launcher — mode ${args.demo ? 'DEMO (clock frozen at 2028-04-15T10:00:00Z)' : 'development'}`);
   console.log(`Data directory: ${dataDir}`);
 
@@ -267,14 +267,14 @@ async function main(): Promise<void> {
     throw new DevError(`a LEGAT instance already answers on ${HEALTH_URL} — stop it before starting another one.`);
   }
 
-  const serverEnv: NodeJS.ProcessEnv = { ...process.env, ASTREE_DATA_DIR: dataDir };
+  const serverEnv: NodeJS.ProcessEnv = { ...process.env, LEGAT_DATA_DIR: dataDir };
   delete serverEnv.NODE_ENV;
   if (args.demo) {
-    serverEnv.ASTREE_DEMO = '1';
-    delete serverEnv.ASTREE_DEV;
+    serverEnv.LEGAT_DEMO = '1';
+    delete serverEnv.LEGAT_DEV;
   } else {
-    serverEnv.ASTREE_DEV = '1';
-    delete serverEnv.ASTREE_DEMO;
+    serverEnv.LEGAT_DEV = '1';
+    delete serverEnv.LEGAT_DEMO;
   }
 
   const children: ManagedChild[] = [];
@@ -287,8 +287,8 @@ async function main(): Promise<void> {
 
   if (args.vite) {
     const viteEnv: NodeJS.ProcessEnv = { ...process.env };
-    if (args.demo) viteEnv.VITE_ASTREE_DEMO = '1';
-    else delete viteEnv.VITE_ASTREE_DEMO;
+    if (args.demo) viteEnv.VITE_LEGAT_DEMO = '1';
+    else delete viteEnv.VITE_LEGAT_DEMO;
     const viteChild = spawn(process.execPath, [join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js')], {
       cwd: ROOT,
       env: viteEnv,

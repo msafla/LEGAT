@@ -735,7 +735,7 @@ export async function dispatchMcp(
       diff: { beforeRevision, ...review.diff },
       warnings: review.warnings,
       payload: args,
-      location: approval.location === 'astree_only' || !options.supportsElicitation ? 'astree' : 'assistant',
+      location: approval.location === 'legat_only' || !options.supportsElicitation ? 'legat' : 'assistant',
     });
   });
   return { kind: 'proposal', proposal };

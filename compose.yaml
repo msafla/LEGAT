@@ -4,18 +4,18 @@
 #   docker compose up -d        # then open http://127.0.0.1:4318
 #
 # The release asset pins the exact version and digest. This copy follows
-# ASTREE_VERSION (default: latest). To build from source instead:
+# LEGAT_VERSION (default: latest). To build from source instead:
 #   docker compose -f compose.yaml -f compose.build.yaml up -d --build
 services:
-  astree:
-    image: ghcr.io/msafla/astree_ms_consulting:${ASTREE_VERSION:-latest}
-    container_name: astree
+  legat:
+    image: ghcr.io/msafla/legat:${LEGAT_VERSION:-latest}
+    container_name: legat
     ports:
       # Loopback only. To serve other machines, enable authentication and put
       # an HTTPS reverse proxy in front: see deploy/compose.public.yaml.
       - "127.0.0.1:4318:4318"
     volumes:
-      - astree-data:/data
+      - legat-data:/data
     read_only: true
     tmpfs:
       - /tmp:size=64m,mode=1777
@@ -26,4 +26,4 @@ services:
     mem_limit: 512m
     restart: unless-stopped
 volumes:
-  astree-data:
+  legat-data:

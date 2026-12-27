@@ -658,7 +658,7 @@ export const ApiKeyModeSchema = z
   .object({
     scope: ApiScopeSchema,
     mode: z.enum(['direct', 'approval']),
-    location: z.enum(['assistant_or_astree', 'astree_only']).optional(),
+    location: z.enum(['assistant_or_legat', 'legat_only']).optional(),
   })
   .strict();
 export const ApiKeyCreateSchema = z
@@ -684,7 +684,7 @@ export const ProposalDtoSchema = z
     diff: z.unknown(),
     warnings: z.array(z.string()),
     baseRevision: z.number().int(),
-    location: z.enum(['assistant', 'astree']),
+    location: z.enum(['assistant', 'legat']),
     state: z.enum(['pending', 'applied', 'rejected', 'expired']),
     expiresAt: IsoDateTimeSchema,
     createdAt: IsoDateTimeSchema,
@@ -722,7 +722,7 @@ export type AiPasteInput = z.infer<typeof AiPasteInputSchema>;
 
 export const ProcessorAlertPackageSchema = z
   .object({
-    schema: z.literal('astree.processor-alert/v1'),
+    schema: z.literal('legat.processor-alert/v1'),
     id: IdSchema,
     orgId: IdSchema,
     clientId: IdSchema,

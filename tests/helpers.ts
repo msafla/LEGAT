@@ -11,7 +11,7 @@ export const TEST_NOW = '2028-04-15T10:00:00.000Z';
 export const HEADERS = {
   host: '127.0.0.1:4318',
   origin: 'http://127.0.0.1:4318',
-  'x-astree-request': '1',
+  'x-legat-request': '1',
   'content-type': 'application/json',
 };
 
@@ -23,8 +23,8 @@ export type TestContext = {
 };
 
 export async function createTestContext(): Promise<TestContext> {
-  const dir = mkdtempSync(join(tmpdir(), 'astree-test-'));
-  const config = loadConfig({ ASTREE_DATA_DIR: dir });
+  const dir = mkdtempSync(join(tmpdir(), 'legat-test-'));
+  const config = loadConfig({ LEGAT_DATA_DIR: dir });
   const runtime = createRuntime(config, fixedClock(TEST_NOW));
   const app = await buildApp({ config, runtime });
   return {

@@ -10,7 +10,7 @@ import type { OrganisationDto, OrganisationInput } from '../../shared/gdpr';
 import { api, type AuthMeDto } from './api';
 import { setDisplayTimeZone } from './format';
 
-const ORG_STORAGE_KEY = 'astree.orgId';
+const ORG_STORAGE_KEY = 'legat.orgId';
 
 type AppState = {
   instance: InstanceSettings | null;

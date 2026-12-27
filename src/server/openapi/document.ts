@@ -24,8 +24,8 @@ function operationDocument(operation: OperationDefinition) {
   return {
     operationId: operation.id,
     summary: operation.summary,
-    'x-astree-scope': operation.scope,
-    'x-astree-surfaces': { ui: operation.ui, api: operation.api, mcp: operation.mcp },
+    'x-legat-scope': operation.scope,
+    'x-legat-surfaces': { ui: operation.ui, api: operation.api, mcp: operation.mcp },
     parameters: parameters(operation.path),
     ...(['post', 'put', 'patch'].includes(method)
       ? {
@@ -84,7 +84,7 @@ export function openApiDocument() {
       securitySchemes: { bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'LEGAT API key' } },
     },
     security: [{ bearerAuth: [] }],
-    'x-astree-content-version': '2026.12.20-brand.1',
-    'x-astree-parity-exceptions': PARITY_EXCEPTIONS,
+    'x-legat-content-version': '2026.12.20-brand.1',
+    'x-legat-parity-exceptions': PARITY_EXCEPTIONS,
   };
 }

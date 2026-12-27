@@ -53,7 +53,7 @@ function workerUrl(): URL {
 /**
  * Runs untrusted JavaScript in QuickJS (WebAssembly) inside a dedicated worker
  * thread. The code has no `require`, `process`, filesystem, network or timers:
- * its only capability is `astree.<tool>(input)`, answered here by `host`.
+ * its only capability is `legat.<tool>(input)`, answered here by `host`.
  * The worker is terminated at the deadline, so a runaway script cannot block
  * the MCP server, and each run starts from a fresh VM.
  */

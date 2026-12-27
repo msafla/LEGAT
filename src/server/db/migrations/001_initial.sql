@@ -243,7 +243,7 @@ CREATE TABLE proposals (
   diff_json TEXT NOT NULL,
   warnings_json TEXT NOT NULL DEFAULT '[]',
   base_revision INTEGER NOT NULL,
-  location TEXT NOT NULL CHECK (location IN ('assistant', 'astree')),
+  location TEXT NOT NULL CHECK (location IN ('assistant', 'legat')),
   state TEXT NOT NULL DEFAULT 'pending' CHECK (state IN ('pending', 'applied', 'rejected', 'expired')),
   expires_at TEXT NOT NULL,
   arguments_hash TEXT NOT NULL,

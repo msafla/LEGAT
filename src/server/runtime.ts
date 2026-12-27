@@ -25,7 +25,7 @@ export function createRuntime(config: Config, clock?: Clock): Runtime {
   mkdirSync(join(dataDir, 'exports'), { recursive: true });
   mkdirSync(join(dataDir, 'restores'), { recursive: true });
   const selectedClock = clock ?? (config.demo ? fixedClock(DEMO_CLOCK) : systemClock());
-  let db = openDatabase(join(dataDir, 'astree.sqlite'));
+  let db = openDatabase(join(dataDir, 'legat.sqlite'));
   const now = selectedClock.nowUtc();
   db.db
     .prepare(

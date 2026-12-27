@@ -2,7 +2,7 @@
 --
 -- Sessions now expire at min(idle_expires_at, absolute_expires_at): the sliding
 -- idle expiry can no longer keep a session alive forever. New sessions store
--- absolute_expires_at = created_at + ASTREE_SESSION_ABSOLUTE_MS (default 12 h).
+-- absolute_expires_at = created_at + LEGAT_SESSION_ABSOLUTE_MS (default 12 h).
 --
 -- Backfill for existing sessions (deterministic): absolute_expires_at =
 -- created_at + 12 hours, matching the default absolute TTL. Sessions whose

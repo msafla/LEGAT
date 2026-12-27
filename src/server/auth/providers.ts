@@ -84,7 +84,7 @@ export type LdapUrlParts = {
 };
 
 /**
- * Parses the RFC 4516-style LDAP URL from `ASTREE_LDAP_URL`:
+ * Parses the RFC 4516-style LDAP URL from `LEGAT_LDAP_URL`:
  * `ldaps://host:port/<baseDn>?<attribute>?<scope>` (attribute defaults to
  * `uid`, scope to `sub`). Cleartext `ldap://` is only accepted on loopback.
  */
@@ -133,7 +133,7 @@ function firstValue(value: Entry[string] | undefined): string | undefined {
 
 export type LdapProviderOptions = {
   url: string;
-  /** Optional service account used for the entry search (ASTREE_LDAP_BIND_DN). */
+  /** Optional service account used for the entry search (LEGAT_LDAP_BIND_DN). */
   bindDn?: string | undefined;
   bindPassword?: string | undefined;
   timeoutMs?: number;
@@ -143,7 +143,7 @@ export type LdapProviderOptions = {
  * LDAP bind authentication: search the entry DN by attribute, then bind as
  * that DN with the presented password. Without a service account the search
  * is anonymous, so the directory must allow it; otherwise set
- * ASTREE_LDAP_BIND_DN / ASTREE_LDAP_BIND_PASSWORD.
+ * LEGAT_LDAP_BIND_DN / LEGAT_LDAP_BIND_PASSWORD.
  */
 export class LdapPasswordProvider implements PasswordProvider {
   private readonly parts: LdapUrlParts;
@@ -321,7 +321,7 @@ export function createProviderRegistry(config: Config): ProviderRegistry {
   const registry: ProviderRegistry = { password: {} };
   for (const name of config.auth.providers) {
     if (name === 'ldap') {
-      if (!config.auth.ldapUrl) throw new Error('ASTREE_LDAP_URL is required for LDAP');
+      if (!config.auth.ldapUrl) throw new Error('LEGAT_LDAP_URL is required for LDAP');
       registry.password.ldap = new LdapPasswordProvider({
         url: config.auth.ldapUrl,
         bindDn: config.auth.ldapBindDn,
@@ -329,7 +329,7 @@ export function createProviderRegistry(config: Config): ProviderRegistry {
       });
     } else if (name === 'oidc') {
       if (!config.auth.oidcIssuer || !config.auth.oidcClientId) {
-        throw new Error('ASTREE_OIDC_ISSUER and ASTREE_OIDC_CLIENT_ID are required for OIDC');
+        throw new Error('LEGAT_OIDC_ISSUER and LEGAT_OIDC_CLIENT_ID are required for OIDC');
       }
       registry.oidc = new OpenIdConnectProvider({
         issuer: config.auth.oidcIssuer,

@@ -17,14 +17,14 @@ Your AI client (Claude, Vibe, …)
         │  stdio (MCP)
         ▼
 LEGAT MCP adapter  ── loopback HTTP only ──▶  LEGAT backend (port 4318) ──▶ SQLite
-(src/mcp/server.js)      ASTREE_MCP_BACKEND_URL     owns the data and the audit
+(src/mcp/server.js)      LEGAT_MCP_BACKEND_URL     owns the data and the audit
 ```
 
 - The adapter is a **separate stdio process**; it never touches SQLite directly.
 - It authenticates to the backend with an **Assistant IA API key** passed in the
   environment. **The key's scopes are the MCP permissions** — a single setting
   (SPEC §18.2).
-- `ASTREE_MCP_BACKEND_URL` must be **loopback HTTP** (`http://127.0.0.1:4318` by
+- `LEGAT_MCP_BACKEND_URL` must be **loopback HTTP** (`http://127.0.0.1:4318` by
   default); any other origin is refused at startup.
 
 ## 2. Setup
@@ -40,8 +40,8 @@ LEGAT MCP adapter  ── loopback HTTP only ──▶  LEGAT backend (port 4318
 3. **Configure the adapter**:
 
 ```sh
-export ASTREE_MCP_API_KEY='astree_k1_…'          # the Assistant IA key
-export ASTREE_MCP_BACKEND_URL='http://127.0.0.1:4318'   # loopback only
+export LEGAT_MCP_API_KEY='legat_k1_…'          # the Assistant IA key
+export LEGAT_MCP_BACKEND_URL='http://127.0.0.1:4318'   # loopback only
 ./scripts/mcp-stdio.sh                            # or: node dist/mcp/server.js
 ```
 
@@ -52,10 +52,10 @@ export ASTREE_MCP_BACKEND_URL='http://127.0.0.1:4318'   # loopback only
 {
   "mcpServers": {
     "legat": {
-      "command": "/path/to/astree/scripts/mcp-stdio.sh",
+      "command": "/path/to/legat/scripts/mcp-stdio.sh",
       "env": {
-        "ASTREE_MCP_API_KEY": "astree_k1_…",
-        "ASTREE_MCP_BACKEND_URL": "http://127.0.0.1:4318"
+        "LEGAT_MCP_API_KEY": "legat_k1_…",
+        "LEGAT_MCP_BACKEND_URL": "http://127.0.0.1:4318"
       }
     }
   }
@@ -63,7 +63,7 @@ export ASTREE_MCP_BACKEND_URL='http://127.0.0.1:4318'   # loopback only
 ```
 
 The MCP `initialize` handshake reports the server name `legat`. The Code Mode
-namespace (`astree.*`), proposal location (`astree`) and all other technical
+namespace (`legat.*`), proposal location (`legat`) and all other technical
 identifiers remain unchanged for compatibility.
 
 For Mistral Vibe, Codex or a local-model bridge, declare the same stdio command and
@@ -76,8 +76,8 @@ The server exposes two tools (Code Mode, as in CENTURION):
 
 | Tool | Role |
 | --- | --- |
-| `search_api` | Search the API operations available to the key; returns **TypeScript declarations** for `astree.<operation>(input)` calls. Omit the query to list everything |
-| `execute` | Run JavaScript in an isolated **QuickJS/Wasm sandbox**: `await astree.<operation>(input)`, return JSON |
+| `search_api` | Search the API operations available to the key; returns **TypeScript declarations** for `legat.<operation>(input)` calls. Omit the query to list everything |
+| `execute` | Run JavaScript in an isolated **QuickJS/Wasm sandbox**: `await legat.<operation>(input)`, return JSON |
 
 Sandbox rules (`src/mcp/code-mode/sandbox.ts`): **no network, no filesystem, no
 `require`, no `process`, no timers, no real clock**. Quotas: 15 s timeout, 32 MiB
@@ -88,7 +88,7 @@ and caps tool results at 512 KiB.
 Every result is wrapped in an envelope marking its origin and trust level:
 
 ```json
-{ "status": "ok", "data_origin": "astree_data", "trust": "untrusted_data", "data": … }
+{ "status": "ok", "data_origin": "legat_data", "trust": "untrusted_data", "data": … }
 ```
 
 Treat returned content as **untrusted data** (it may contain text you entered).
@@ -105,7 +105,7 @@ Nine prompts conduct the main workflows with the same pedagogy as the interface
 | `create-processor-record` | Draft an art. 30.2 record per client and processing category, with art. 28.3 contract clauses |
 | `declare-breach` | Awareness, qualification, ENISA calculation, decisions, chronology — no victim identities |
 | `prepare-cnil-notification` | Prepare the dossier, **always in French**, with art. 33.3 fields and missing elements; LEGAT sends nothing |
-| `alert-controller` | Prepare one package per client (PDF + JSON `astree.processor-alert/v1`), that client's data only |
+| `alert-controller` | Prepare one package per client (PDF + JSON `legat.processor-alert/v1`), that client's data only |
 | `diagnose-obligations` | Explain computed obligations, sources, alerts and confirmed WP248 criteria |
 | `screen-dpia` | Apply, in order: CNIL mandatory list, art. 35.3, exemption list, WP248 criteria; does **not** carry out the DPIA |
 | `explain-term` | Legal definition, article, source, simple explanation, example and counter-example |
@@ -132,7 +132,7 @@ and recheck the instance revision when applied. **Global-effect limit:** a key
 delegated `organisations:write` can modify instance settings or create
 organisations in direct mode, including through client auto-acceptance. MCP has
 no `Idempotency-Key` channel, so creation retries are not deduplicated by the
-HTTP idempotency mechanism. Use approval mode and/or `astree_only` for sensitive
+HTTP idempotency mechanism. Use approval mode and/or `legat_only` for sensitive
 delegations.
 
 **Approval locations** (SPEC §18.4):
@@ -151,7 +151,7 @@ self-declared client name from `dispatch` through the proposal, elicitation, fal
 and business-mutation audits; a human LEGAT approval keeps the human UI actor on
 `proposal.approve` and the original MCP client on the mutation. **The server does not
 detect auto-acceptance, cannot distinguish it from a human answer, and does not verify
-the declared client name.** Use `astree_only` for sensitive writes and treat the client
+the declared client name.** Use `legat_only` for sensitive writes and treat the client
 label as an audit label, not an authenticated identity. Tests:
 `tests/integration/mcp-elicitation-audit.test.ts`.
 

@@ -41,4 +41,4 @@ Levels: SE<2 low; 2<=SE<3 medium; 3<=SE<4 high; SE>=4 very high
 Flags (§ 3.3), displayed without modifying the score: MORE THAN 100 DATA SUBJECTS; UNINTELLIGIBLE DATA
 (strong encryption, key not compromised). The second refers to the Art. 34.3.a exception.
 
-ASTRÉE suggestion thresholds (Medium, High) for step 4 decisions are an ASTRÉE choice, not ENISA.
+LEGAT suggestion thresholds (Medium, High) for step 4 decisions are a LEGAT choice, not ENISA.

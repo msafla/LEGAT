@@ -14,7 +14,7 @@ type Json = any;
 
 /**
  * Integration tests for the organisation transfer import
- * (POST /api/v1/orgs/:orgId/imports/organisation, schema astree.organisation/v1).
+ * (POST /api/v1/orgs/:orgId/imports/organisation, schema legat.organisation/v1).
  * All data is fictive. The production route is registered by buildApp.
  */
 
@@ -148,12 +148,12 @@ function importOrganisation(
   });
 }
 
-describe('organisation transfer import (astree.organisation/v1)', () => {
+describe('organisation transfer import (legat.organisation/v1)', () => {
   it('previews then applies a full export as drafts with remapped ids and preserved isolation', async () => {
     const { app } = await setup();
     const source = await seedSourceOrganisation(app);
     const doc = await exportOrganisation(app, source.org.id);
-    expect(doc.schema).toBe('astree.organisation/v1');
+    expect(doc.schema).toBe('legat.organisation/v1');
     expect(doc.sha256).toHaveLength(64);
     const target = await createOrganisation(app, 'Fictive Target Org');
 
@@ -164,7 +164,7 @@ describe('organisation transfer import (astree.organisation/v1)', () => {
     expect(report.status).toBe('preview');
     expect(report.validated).toBe(false);
     expect(report.ok).toBe(true);
-    expect(report.schema).toBe('astree.organisation/v1');
+    expect(report.schema).toBe('legat.organisation/v1');
     expect(report.integrity).toEqual({ algorithm: 'sha256', sha256: doc.sha256, match: true });
     expect(report.source.organisationId).toBe(source.org.id);
     expect(report.target.orgId).toBe(target.id);
@@ -299,7 +299,7 @@ describe('organisation transfer import (astree.organisation/v1)', () => {
     const wrongVersion = await importOrganisation(
       app,
       target.id,
-      reseal({ ...doc, schema: 'astree.organisation/v2' }),
+      reseal({ ...doc, schema: 'legat.organisation/v2' }),
     );
     expect(wrongVersion.statusCode).toBe(422);
     expect(wrongVersion.json().code).toBe('validation_error');

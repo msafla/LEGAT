@@ -19,7 +19,7 @@ const ORIGIN = 'http://127.0.0.1:4318';
 const API = `${ORIGIN}/api/v1`;
 const HEADERS = {
   Origin: ORIGIN,
-  'X-Astree-Request': '1',
+  'X-Legat-Request': '1',
   'Content-Type': 'application/json',
   'Accept-Language': 'fr',
 };
@@ -190,7 +190,7 @@ test.describe('multi-organisation mode', () => {
     const alertId = (alert.json as IdDto).id;
     const pkg = await call(request, 'GET', `/orgs/${orgAId}/alerts/${alertId}/package`);
     expect(pkg.status).toBe(200);
-    expect(pkg.json.schema).toBe('astree.processor-alert/v1');
+    expect(pkg.json.schema).toBe('legat.processor-alert/v1');
 
     /* ---- Header selector switches organisations ---- */
     await page.goto('/');

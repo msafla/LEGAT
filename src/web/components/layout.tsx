@@ -14,7 +14,7 @@ import { useI18n, type MessageKey } from '@/lib/i18n';
 import { isInstanceAdmin, useApp } from '@/lib/store';
 import { cn } from '@/lib/utils';
 
-const DEMO = import.meta.env.VITE_ASTREE_DEMO === '1';
+const DEMO = import.meta.env.VITE_LEGAT_DEMO === '1';
 
 /**
  * NavLink with the pill style; React Router sets aria-current="page" on the

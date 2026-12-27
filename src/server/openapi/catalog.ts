@@ -144,7 +144,7 @@ operations.push(
   operation('alerts.list', 'get', '/api/v1/orgs/{orgId}/breaches/{id}/alerts', 'List client alert packages', 'processor_alerts:prepare'),
   operation('alerts.create', 'post', '/api/v1/orgs/{orgId}/breaches/{id}/alerts', 'Prepare a client alert package', 'processor_alerts:prepare', ProcessorAlertInputSchema),
   operation('alerts.get', 'get', '/api/v1/orgs/{orgId}/alerts/{alertId}', 'Read a client alert', 'processor_alerts:prepare'),
-  operation('alerts.package', 'get', '/api/v1/orgs/{orgId}/alerts/{alertId}/package', 'Export astree.processor-alert/v1 JSON', 'processor_alerts:prepare'),
+  operation('alerts.package', 'get', '/api/v1/orgs/{orgId}/alerts/{alertId}/package', 'Export legat.processor-alert/v1 JSON', 'processor_alerts:prepare'),
   operation('alerts.send', 'post', '/api/v1/orgs/{orgId}/alerts/{alertId}/send', 'Record a client alert as sent', 'processor_alerts:record'),
 );
 

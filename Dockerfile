@@ -34,8 +34,8 @@ LABEL org.opencontainers.image.source="https://github.com/msafla/LEGAT" \
       org.opencontainers.image.description="Registres RGPD local-first, obligations et préparation de notifications de violation, auto-hébergé (API et MCP)"
 WORKDIR /app
 ENV NODE_ENV=production \
-    ASTREE_DATA_DIR=/data/app \
-    ASTREE_LISTEN_HOST=0.0.0.0
+    LEGAT_DATA_DIR=/data/app \
+    LEGAT_LISTEN_HOST=0.0.0.0
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/package.json ./package.json

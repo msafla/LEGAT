@@ -18,7 +18,7 @@ import {
 } from './helpers';
 
 /**
- * INTEGRATION NOTES — organisation transfer (schema `astree.organisation/v1`)
+ * INTEGRATION NOTES — organisation transfer (schema `legat.organisation/v1`)
  *
  * Purpose (SPEC §19.1/§19.2): migrate a complete organisation between LEGAT
  * instances. The export side already exists: `GET /api/v1/orgs/:orgId/exports/organisation`
@@ -40,7 +40,7 @@ import {
  *
  * Preview (mode='preview', default):
  *   200 with the report: {
- *     status: 'preview', validated: false, schema: 'astree.organisation/v1',
+ *     status: 'preview', validated: false, schema: 'legat.organisation/v1',
  *     integrity: { algorithm: 'sha256', sha256, match: true },
  *     source: { organisationId, organisationName, exportedAt, contentVersion },
  *     target: { orgId, organisationName },

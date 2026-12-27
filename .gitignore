@@ -10,7 +10,7 @@ dist/
 .env.*
 !.env.example
 # Real deployment settings (LDAP/OIDC secrets); only the example is versioned
-/deploy/astree.env
+/deploy/legat.env
 
 # Instance data (never version DB, WAL, backups, artifacts or tokens)
 /data/*

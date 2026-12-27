@@ -66,8 +66,8 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   // header, this value is frozen in demo mode and follows the injected clock
   // in tests; the client turns it into an offset so normal countdowns tick.
   app.addHook('onSend', async (_request, reply, payload) => {
-    reply.header('X-Astree-Server-Time', runtime.clock.nowUtc());
-    reply.header('X-Astree-Clock-Frozen', runtime.clock.frozen ? '1' : '0');
+    reply.header('X-Legat-Server-Time', runtime.clock.nowUtc());
+    reply.header('X-Legat-Clock-Frozen', runtime.clock.frozen ? '1' : '0');
     return payload;
   });
 
@@ -116,7 +116,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
       request.authIdentity = identity;
       const source = identity.kind === 'api_key'
         ? 'api'
-        : request.headers['x-astree-request'] === '1'
+        : request.headers['x-legat-request'] === '1'
           ? 'ui'
           : 'api';
       requestContext.run({ source, identity }, done);

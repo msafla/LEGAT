@@ -24,7 +24,7 @@ import {
  * Authorisation is enforced inside the core services (scope + per-organisation
  * role for sessions, scope + organisation restriction for API keys), so these
  * handlers only validate input and map results. Guards (Origin, Host,
- * X-Astree-Request) apply unchanged.
+ * X-Legat-Request) apply unchanged.
  */
 export function registerMemberRoutes(app: FastifyInstance, runtime: Runtime): void {
   app.get('/api/orgs/:orgId/members', async (request) => {

@@ -6,7 +6,7 @@ set -eu
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 # Data directory must match the running backend (demo by default).
-export ASTREE_DATA_DIR="${ASTREE_DATA_DIR:-$ROOT/data/demo}"
+export LEGAT_DATA_DIR="${LEGAT_DATA_DIR:-$ROOT/data/demo}"
 
 # Prefer the Node 24 used by the project when present, else rely on PATH.
 if [ -z "${NODE:-}" ]; then

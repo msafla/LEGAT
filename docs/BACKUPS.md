@@ -26,19 +26,19 @@ old-backup compatibility, migration and recovery before writing code.
 
 ## 2. Assets and backup schedule
 
-With the supplied Docker image, `ASTREE_DATA_DIR=/data/app` and the volume is
+With the supplied Docker image, `LEGAT_DATA_DIR=/data/app` and the volume is
 mounted at `/data`.
 
 | Path | Content |
 | --- | --- |
-| `/data/app/astree.sqlite` | Active database |
+| `/data/app/legat.sqlite` | Active database |
 | `/data/app/backups/*.sqlite` | Automatic, manual and pre-restore SQLite backups, mode `0600` |
 | `/data/app/backups/*.json` | Backup manifests: id, reason, timestamp, SHA-256, size and schema version |
 | `/data/app.lock` | Instance lock; keep the sibling location writable |
 | `/data/app/restores/` | Temporary restore candidates; not a backup destination |
 
-Automatic backups run at startup and then every `ASTREE_BACKUP_INTERVAL_MS`
-(default **24 h**). The newest `ASTREE_BACKUP_RETENTION` automatic backups are
+Automatic backups run at startup and then every `LEGAT_BACKUP_INTERVAL_MS`
+(default **24 h**). The newest `LEGAT_BACKUP_RETENTION` automatic backups are
 kept (default **12**). Manual and pre-restore backups are not pruned by that
 automatic retention job.
 
@@ -59,11 +59,11 @@ commands. Do not point them at the operating-system disk by mistake.
 BLOCK_DEVICE=/dev/disk/by-id/<exact-dedicated-device>
 sudo cryptsetup luksFormat --type luks2 --cipher aes-xts-plain64 \
   --key-size 512 --hash sha256 "$BLOCK_DEVICE"
-sudo cryptsetup open "$BLOCK_DEVICE" astree-crypt
-sudo mkfs.ext4 /dev/mapper/astree-crypt
-sudo install -d -m 0700 /srv/astree
-sudo mount /dev/mapper/astree-crypt /srv/astree
-sudo install -d -m 0700 -o 65532 -g 65532 /srv/astree /srv/astree/app
+sudo cryptsetup open "$BLOCK_DEVICE" legat-crypt
+sudo mkfs.ext4 /dev/mapper/legat-crypt
+sudo install -d -m 0700 /srv/legat
+sudo mount /dev/mapper/legat-crypt /srv/legat
+sudo install -d -m 0700 -o 65532 -g 65532 /srv/legat /srv/legat/app
 ```
 
 For the supplied non-root image, UID/GID `65532` must be able to write `/data`
@@ -75,9 +75,9 @@ Use a bind mount instead of the named volume:
 
 ```yaml
 services:
-  astree:
+  legat:
     volumes:
-      - /srv/astree:/data
+      - /srv/legat:/data
 ```
 
 ### Key management
@@ -101,7 +101,7 @@ services:
    curl -fsS -X POST http://127.0.0.1:4318/api/v1/backups \
      -H 'Host: 127.0.0.1:4318' \
      -H 'Origin: http://127.0.0.1:4318' \
-     -H 'X-Astree-Request: 1' \
+     -H 'X-Legat-Request: 1' \
      -H 'Content-Type: application/json' \
      --data '{}'
    ```
@@ -109,7 +109,7 @@ services:
 2. Confirm that the manifest exists and that the file hash and size match:
 
    ```sh
-   DATA_DIR=/srv/astree/app
+   DATA_DIR=/srv/legat/app
    BACKUP_ID=<backup-uuid>
    cat "${DATA_DIR}/backups/${BACKUP_ID}.json"
    sha256sum "${DATA_DIR}/backups/${BACKUP_ID}.sqlite"
@@ -139,7 +139,7 @@ curl -fsS -X POST \
   "http://127.0.0.1:4318/api/v1/backups/${BACKUP_ID}/restore" \
   -H 'Host: 127.0.0.1:4318' \
   -H 'Origin: http://127.0.0.1:4318' \
-  -H 'X-Astree-Request: 1' \
+  -H 'X-Legat-Request: 1' \
   -H 'Content-Type: application/json' \
   -H "If-Match: \"${REVISION}\"" \
   --data '{}'

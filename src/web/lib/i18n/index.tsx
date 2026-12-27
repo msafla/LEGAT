@@ -24,7 +24,7 @@ type I18nValue = {
 
 const I18nContext = createContext<I18nValue | null>(null);
 
-const STORAGE_KEY = 'astree.lang';
+const STORAGE_KEY = 'legat.lang';
 
 function initialLang(): Lang {
   try {

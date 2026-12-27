@@ -7,7 +7,7 @@ import { runWithRequestContext } from '../context';
 import { AppError } from '../http/errors';
 import {
   approveProposal,
-  fallbackProposalToAstree,
+  fallbackProposalToLegat,
   getProposal,
   getProposalClientName,
   listProposals,
@@ -80,7 +80,7 @@ export function registerMcpRoutes(app: FastifyInstance, runtime: Runtime): void 
     const clientName = getProposalClientName(runtime, id);
     const mcpIdentity = { ...identity, kind: 'mcp' as const, mcpClient: clientName };
     return runWithRequestContext({ source: 'mcp', identity: mcpIdentity }, () =>
-      fallbackProposalToAstree(runtime, id, mcpIdentity),
+      fallbackProposalToLegat(runtime, id, mcpIdentity),
     );
   });
 

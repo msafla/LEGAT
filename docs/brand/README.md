@@ -1,10 +1,10 @@
 # Marque LEGAT — Brand
 
-Signe retenu : **piste A — la constellation d'Astrée**, symbole historique conservé à l'identique. Cinq étoiles disposées
+Signe retenu : **piste A — la constellation de la Vierge**, symbole historique conservé à l'identique. Cinq étoiles disposées
 en arc sur la grille 64×64 : **Spica** (α Virginis, l'étoile la plus brillante
 de la Vierge) au sommet, deux étincelles à quatre branches à mi-arc, deux
-points à la base, le tout relié par des lignes de constellation. Astrée,
-déesse de la justice, est devenue la constellation de la Vierge : l'arc figure
+points à la base, le tout relié par des lignes de constellation. Dans la
+mythologie, la Vierge est la déesse de la justice : l'arc figure
 la voûte céleste et l'équilibre de la justice, les lignes les liens que
 l'outil trace entre fiches, articles et obligations, et Spica l'étoile guide de
 sa pédagogie. Le logotype « LEGAT » est vectorisé en Poppins Light (300),
@@ -19,10 +19,10 @@ jusqu'à la release, puis supprimées (méthode de la charte).
 
 | Fichier | Usage |
 | --- | --- |
-| `astree-mark.svg` | Symbole seul, carré (viewBox 64×64), fond clair |
-| `astree-mark-dark.svg` | Symbole seul, fond sombre (étoiles et lignes blanches, Spica verte) |
-| `astree-logo.svg` | Symbole + logotype (viewBox 300×128), fond clair |
-| `astree-logo-dark.svg` | Symbole + logotype, fond sombre (Spica en accent vert) |
+| `legat-mark.svg` | Symbole seul, carré (viewBox 64×64), fond clair |
+| `legat-mark-dark.svg` | Symbole seul, fond sombre (étoiles et lignes blanches, Spica verte) |
+| `legat-logo.svg` | Symbole + logotype (viewBox 300×128), fond clair |
+| `legat-logo-dark.svg` | Symbole + logotype, fond sombre (Spica en accent vert) |
 | `favicon.svg` | Version redessinée sur grille 16×16 (Spica et ses deux étoiles de base), lisible à 16 px ; variante `prefers-color-scheme: dark` intégrée (Spica verte, points blancs) — pas une réduction du grand symbole |
 | `../public/favicon.svg` | Copie identique servie par l'application |
 | `explorations/` | Pistes B et C (claires et sombres), documentées puis supprimées à la release |
@@ -58,12 +58,12 @@ déclinaisons — mesures (`npm run check:contrast`) : `#451DC7`/`#FFFFFF` 9,32:
 
 ## Usages
 
-- En-tête du dépôt (README) et profil GitHub : `astree-logo.svg` sur fond
-  clair, `astree-logo-dark.svg` sur fond sombre (bascule via
+- En-tête du dépôt (README) et profil GitHub : `legat-logo.svg` sur fond
+  clair, `legat-logo-dark.svg` sur fond sombre (bascule via
   `prefers-color-scheme` quand le rendu le permet).
 - Application web : `public/favicon.svg` en favicon, composant `BrandMark`
   (`src/web/components/BrandMark.tsx`, SVG inline `currentColor`, géométrie
-  identique à `astree-mark.svg`) dans l'en-tête à côté du nom « LEGAT ».
+  identique à `legat-mark.svg`) dans l'en-tête à côté du nom « LEGAT ».
   `BrandMark` est monochrome : l'accent vert de Spica n'existe que dans les
   fichiers SVG de la déclinaison sombre.
 - Couvertures PDF : déclinaison sombre sur fond `#360058` (SPEC §19.3).
@@ -73,11 +73,11 @@ déclinaisons — mesures (`npm run check:contrast`) : `#451DC7`/`#FFFFFF` 9,32:
 
 ## English version
 
-Retained sign: **track A — the Astraea constellation**, with the historical symbol unchanged. Five stars arranged in
+Retained sign: **track A — the Virgo constellation**, with the historical symbol unchanged. Five stars arranged in
 an arc on the 64×64 grid: **Spica** (α Virginis, the brightest star of Virgo)
 at the apex, two four-point sparkles mid-arc, two dots at the base, all joined
-by constellation lines. Astraea, goddess of justice, became the constellation
-Virgo: the arc stands for the celestial vault and the balance of justice, the
+by constellation lines. In mythology, Virgo is the goddess of justice:
+the arc stands for the celestial vault and the balance of justice, the
 lines for the links the tool draws between records, articles and obligations,
 and Spica for the guiding star of its didactics. The “LEGAT” wordmark is vectorized in Poppins Light (300), capitals,
 slightly open tracking (+0.06 em); no external font is embedded in the SVGs.
@@ -91,10 +91,10 @@ method).
 
 | File | Use |
 | --- | --- |
-| `astree-mark.svg` | Symbol alone, square (viewBox 64×64), light background |
-| `astree-mark-dark.svg` | Symbol alone, dark background (white stars and lines, green Spica) |
-| `astree-logo.svg` | Symbol + wordmark (viewBox 300×128), light background |
-| `astree-logo-dark.svg` | Symbol + wordmark, dark background (Spica in accent green) |
+| `legat-mark.svg` | Symbol alone, square (viewBox 64×64), light background |
+| `legat-mark-dark.svg` | Symbol alone, dark background (white stars and lines, green Spica) |
+| `legat-logo.svg` | Symbol + wordmark (viewBox 300×128), light background |
+| `legat-logo-dark.svg` | Symbol + wordmark, dark background (Spica in accent green) |
 | `favicon.svg` | Redrawn on a 16×16 grid (Spica and its two base stars), legible at 16 px; integrated `prefers-color-scheme: dark` variant (green Spica, white dots) — not a shrink of the large symbol |
 | `../public/favicon.svg` | Identical copy served by the app |
 | `explorations/` | Tracks B and C (light and dark), documented then removed at release |
@@ -129,12 +129,12 @@ measured (`npm run check:contrast`): `#451DC7`/`#FFFFFF` 9.32:1,
 
 ### Usages
 
-- Repository header (README) and GitHub profile: `astree-logo.svg` on light,
-  `astree-logo-dark.svg` on dark (switch via `prefers-color-scheme` where the
+- Repository header (README) and GitHub profile: `legat-logo.svg` on light,
+  `legat-logo-dark.svg` on dark (switch via `prefers-color-scheme` where the
   renderer allows it).
 - Web app: `public/favicon.svg` as favicon, `BrandMark` component
   (`src/web/components/BrandMark.tsx`, inline `currentColor` SVG, geometry
-  identical to `astree-mark.svg`) in the header next to the “LEGAT” name.
+  identical to `legat-mark.svg`) in the header next to the “LEGAT” name.
   `BrandMark` is monochrome: Spica's green accent exists only in the dark
   SVG files.
 - PDF covers: dark variant on a `#360058` background (SPEC §19.3).

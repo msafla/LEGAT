@@ -28,11 +28,11 @@ afterEach(async () => {
 
 describe('wired session authentication', () => {
   it('resolves the cookie in buildApp and enforces each organisation role', async () => {
-    dir = mkdtempSync(join(tmpdir(), 'astree-auth-app-'));
+    dir = mkdtempSync(join(tmpdir(), 'legat-auth-app-'));
     const config = loadConfig({
-      ASTREE_DATA_DIR: dir,
-      ASTREE_AUTH_PROVIDERS: 'ldap',
-      ASTREE_LDAP_URL: 'ldaps://ldap.example.test/dc=example,dc=test?uid',
+      LEGAT_DATA_DIR: dir,
+      LEGAT_AUTH_PROVIDERS: 'ldap',
+      LEGAT_LDAP_URL: 'ldaps://ldap.example.test/dc=example,dc=test?uid',
     });
     runtime = createRuntime(config, fixedClock(TEST_NOW));
     const service = createAuthService(runtime, {

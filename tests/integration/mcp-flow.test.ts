@@ -44,7 +44,7 @@ describe('MCP direct and approved writes', () => {
     expect(dispatched.json().kind).toBe('proposal');
     const proposal = dispatched.json().proposal;
     expect(proposal.state).toBe('pending');
-    expect(proposal.location).toBe('astree');
+    expect(proposal.location).toBe('legat');
 
     const approved = await app.inject({
       method: 'POST',

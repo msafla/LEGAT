@@ -20,6 +20,6 @@ export function newId(clock?: Clock): string {
 }
 
 export function demoUuid(key: string): string {
-  const digest = createHash('sha256').update(`astree-demo:${key}`).digest();
+  const digest = createHash('sha256').update(`legat-demo:${key}`).digest();
   return uuidv7(Date.parse('2028-04-15T10:00:00Z'), digest.subarray(0, 10));
 }

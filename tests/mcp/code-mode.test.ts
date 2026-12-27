@@ -88,7 +88,7 @@ describe('search_api', () => {
     const { tools } = rig();
     const result = await tool(tools, 'search_api').handler({}, {});
     const text = textOf(result);
-    expect(text).toContain('declare const astree');
+    expect(text).toContain('declare const legat');
     expect(text).toContain('organisations_list');
     expect(text).toContain('controllerRecords_create');
     expect(text).toContain('scope organisations:read');
@@ -142,14 +142,14 @@ describe('execute: dispatch and output projection', () => {
       dispatch: async () => ({ kind: 'result', result: { items: [{ id: 'org_fictive', name: 'Fictive Org' }] } }),
     });
     const result = await tool(tools, 'execute').handler(
-      { code: `const r = await astree.organisations_list({}); return r;` },
+      { code: `const r = await legat.organisations_list({}); return r;` },
       {},
     );
     expect(result.isError).toBeUndefined();
     const body = bodyOf(result);
     expect(body).toMatchObject({
       status: 'ok',
-      data_origin: 'astree_data',
+      data_origin: 'legat_data',
       trust: 'untrusted_data',
       data: { items: [{ id: 'org_fictive', name: 'Fictive Org' }] },
       calls: 1,
@@ -168,7 +168,7 @@ describe('execute: dispatch and output projection', () => {
   it('maps sandboxed names back to operation ids', async () => {
     const { tools, dispatchCalls } = rig();
     await tool(tools, 'execute').handler(
-      { code: `await astree.controllerRecords_create({ orgId: 'org_fictive', data: { name: 'Fictive' } }); return 'done';` },
+      { code: `await legat.controllerRecords_create({ orgId: 'org_fictive', data: { name: 'Fictive' } }); return 'done';` },
       {},
     );
     expect(dispatchCalls[0]?.operation).toBe('controllerRecords.create');
@@ -178,13 +178,13 @@ describe('execute: dispatch and output projection', () => {
   it('never dispatches unknown operations', async () => {
     const { tools, dispatchCalls } = rig();
     const caught = await tool(tools, 'execute').handler(
-      { code: `try { await astree.keys_create({}); return 'no-throw'; } catch (e) { return { err: String(e) }; }` },
+      { code: `try { await legat.keys_create({}); return 'no-throw'; } catch (e) { return { err: String(e) }; }` },
       {},
     );
     expect(bodyOf(caught).data).toEqual({ err: 'TypeError: not a function' });
     expect(dispatchCalls).toHaveLength(0);
 
-    const uncaught = await tool(tools, 'execute').handler({ code: `await astree.keys_create({});` }, {});
+    const uncaught = await tool(tools, 'execute').handler({ code: `await legat.keys_create({});` }, {});
     expect(uncaught.isError).toBe(true);
     expect(bodyOf(uncaught).error).toMatchObject({ code: 'execution_failed' });
     expect(dispatchCalls).toHaveLength(0);
@@ -194,22 +194,22 @@ describe('execute: dispatch and output projection', () => {
     const { tools } = rig({
       dispatch: async (operation) => {
         if (operation === 'organisations.list') throw new McpBackendError('insufficient_scope', 'Scope required', 403);
-        throw new Error('internal detail: /srv/astree/secret-path.ts:42');
+        throw new Error('internal detail: /srv/legat/secret-path.ts:42');
       },
     });
     const execute = tool(tools, 'execute');
 
     const coded = await execute.handler(
-      { code: `try { await astree.organisations_list({}); } catch (e) { return { err: String(e) }; }` },
+      { code: `try { await legat.organisations_list({}); } catch (e) { return { err: String(e) }; }` },
       {},
     );
-    expect(bodyOf(coded).data).toEqual({ err: 'AstreeError: insufficient_scope' });
+    expect(bodyOf(coded).data).toEqual({ err: 'LegatError: insufficient_scope' });
 
     const generic = await execute.handler(
-      { code: `try { await astree.controllerRecords_create({}); } catch (e) { return { err: String(e) }; }` },
+      { code: `try { await legat.controllerRecords_create({}); } catch (e) { return { err: String(e) }; }` },
       {},
     );
-    expect(bodyOf(generic).data).toEqual({ err: 'AstreeError: request_failed' });
+    expect(bodyOf(generic).data).toEqual({ err: 'LegatError: request_failed' });
     expect(textOf(generic)).not.toContain('secret-path');
   });
 
@@ -223,11 +223,11 @@ describe('execute: dispatch and output projection', () => {
       dispatch: async () => ({ kind: 'result', result: {} }),
     });
     const result = await tool(tools, 'execute').handler(
-      { code: `try { await astree.organisations_list({}); return 'no-throw'; } catch (e) { return { err: String(e) }; }` },
+      { code: `try { await legat.organisations_list({}); return 'no-throw'; } catch (e) { return { err: String(e) }; }` },
       {},
     );
     expect(result.isError).toBeUndefined();
-    expect(bodyOf(result).data).toEqual({ err: 'AstreeError: rate_limited' });
+    expect(bodyOf(result).data).toEqual({ err: 'LegatError: rate_limited' });
     expect(dispatchCalls).toHaveLength(0);
   });
 
@@ -251,7 +251,7 @@ describe('execute: dispatch and output projection', () => {
       }),
     });
     const result = await tool(tools, 'execute').handler(
-      { code: `const r = await astree.organisations_list({}); return r;` },
+      { code: `const r = await legat.organisations_list({}); return r;` },
       {},
     );
     const text = textOf(result);
@@ -335,7 +335,7 @@ describe('execute: elicitation and the LEGAT fallback (SPEC 18.4)', () => {
     diff: { beforeRevision: 3, requested: { orgId: 'org_fictive', data: { name: 'Fictive' } } },
     warnings: ['fictive warning'],
   };
-  const writeCode = `const r = await astree.controllerRecords_create({ orgId: 'org_fictive', data: { name: 'Fictive' } }); return r;`;
+  const writeCode = `const r = await legat.controllerRecords_create({ orgId: 'org_fictive', data: { name: 'Fictive' } }); return r;`;
 
   it('falls back to LEGAT when the context offers no elicitation', async () => {
     const { tools, dispatchCalls, resolveCalls } = rig({
@@ -418,7 +418,7 @@ describe('execute: elicitation and the LEGAT fallback (SPEC 18.4)', () => {
     let elicited = 0;
     const { tools, resolveCalls } = rig({
       capabilities: { elicitation: {} },
-      dispatch: async () => ({ kind: 'proposal', proposal: { ...proposal, location: 'astree' } }),
+      dispatch: async () => ({ kind: 'proposal', proposal: { ...proposal, location: 'legat' } }),
     });
     const context = {
       mcpReq: {
@@ -431,7 +431,7 @@ describe('execute: elicitation and the LEGAT fallback (SPEC 18.4)', () => {
     const result = await tool(tools, 'execute').handler({ code: writeCode }, context);
     expect(elicited).toBe(0);
     expect(resolveCalls).toHaveLength(0);
-    expect(bodyOf(result).data).toMatchObject({ kind: 'proposal', proposal: { location: 'astree' } });
+    expect(bodyOf(result).data).toMatchObject({ kind: 'proposal', proposal: { location: 'legat' } });
   });
 
   it('does not claim elicitation support when the client never declared the capability', async () => {

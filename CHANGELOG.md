@@ -12,11 +12,16 @@ first public release will be `1.0.0`.
 
 ### Changed — repository and source deployment (2026-12-27)
 
-- The repository is `github.com/msafla/LEGAT`; links and metadata point to it. The
-  package and image names are unchanged.
+- The repository is `github.com/msafla/LEGAT`; links and metadata point to it.
+- **Breaking, before any release:** every technical identifier now uses `legat`:
+  package `legat`, image `ghcr.io/msafla/legat`, `LEGAT_*` variables, `X-Legat-*`
+  headers, `legat_k1_` keys, cookies, browser storage, `legat.*` schemas and MCP
+  namespace, `legat.sqlite`, Docker service, container and volume. Migrations 001,
+  004 and 005 were edited, which is acceptable only because nothing was released.
+  An instance installed from an earlier source tree cannot be reused: reinstall it.
 - `deploy/compose.public.build.yaml` serves a team over HTTPS from a local build,
   while no image is published.
-- `deploy/astree.env`, which holds the real sign-in secrets, is now ignored by Git and
+- `deploy/legat.env`, which holds the real sign-in secrets, is now ignored by Git and
   Docker.
 
 ### Changed — full review before publication (2026-12-22)
@@ -58,57 +63,13 @@ Added:
 
 Evidence: `docs/VERIFICATION.md` §20.
 
-### Changed — LEGAT display rename (2026-12-20)
+### Changed — product name (2026-12-19 to 2026-12-20)
 
-- The owner selected **LEGAT** alone: **L**ocal-first **E**ngagements, **G**DPR,
-  **A**ccountability & **T**racking. Current FR/EN UI, API, PDF, MCP, content
-  JSON, documentation and test display copy was updated.
-- The visible MCP server name is now **`legat`**, pinned by the stdio handshake
-  test. Tool names, the `astree.*` sandbox namespace, proposal location
-  `astree`, `AstreeError` and versioned schemas are unchanged. `ASTREE_*` variables,
-  `X-Astree-*` headers, cookie/key/storage names, package/repository/image names,
-  data paths, demo marker, published migrations and port 4318 are preserved.
-- The constellation symbol is byte-identical. The local-Poppins vector wordmark
-  now reads LEGAT on one line (300×128 viewBox); SVG labels and the favicon label
-  were updated without changing favicon geometry or technical filenames.
-- Content version is **`2026.12.20-brand.1`**. Offline source files, source-entry
-  versions, legal citations and verification statuses were not changed; this is
-  not legal counter-verification. `SPEC.md` remains unchanged pending separate
-  owner confirmation.
-- Regenerated **17 PDF fixtures / 67 pages** and the deliberate **86-PNG UI
-  reference set**, including the four README selections. Contrast controls,
-  PDF visual tests (**21/21**), UI integrity tests (**3/3**), `npm run check`
-  (**252/252 tests in 29 files**), `npm run test:e2e` (**10/10**) and the
-  production build are green. Evidence: `docs/VERIFICATION.md` §19.
-- No package/bin/CLI alias was added under the display-only scope. The gitignored
-  LinkedIn draft in `post/` was regenerated from the forge YAML sources: five
-  updated FR 2x captures, 9 reviewed PNG slides at 1080×1350, a 9-page
-  `legat-carrousel.pdf`, a 1280×640 social preview and FR **2 219** / EN **2 015**
-  posts. Promoted files are byte-identical to the reviewed forge outputs and the
-  old-name PDFs were removed. It remains a non-publishable draft. No commit,
-  push, remote, tag, release or publication was made for this rename.
-
-### Changed — ASTRÉE MS CONSULTING rename and local launch kit (2026-12-19)
-
-- The owner selected **`astree_ms_consulting`**, displayed as **ASTRÉE MS
-  CONSULTING** with **ASTRÉE MS** as the short header form. Package, repository,
-  GHCR and user-visible product mentions were updated; preliminary name checks
-  are not legal clearance and stop-A name/logo validation remains mandatory.
-- Technical contracts remain unchanged: `ASTREE_*` variables, `X-Astree-*`
-  headers, cookie/key/storage names, MCP values, `AstreeError`, versioned
-  `astree.*` schemas, data directory and demo marker. Published migrations are
-  byte-identical to their pre-rename versions.
-- Content version is **`2026.12.19-brand.1`**. Offline legal sources,
-  source-entry versions and verification statuses were not changed; this is not
-  legal counter-verification.
-- Regenerated the local-Poppins vector wordmark, **17 PDF fixtures / 67 pages**
-  and the deliberate **86-PNG UI reference set** (18 screens, FR/EN, 1x/2x,
-  long-page tiles). UI integrity is **86/86**, with sampled FR/EN visual review
-  and 3/3 reference-integrity tests; not every tile was manually reviewed.
-- Added a local forge-generated LinkedIn draft under gitignored/dockerignored
-  `post/`: 9-page 1080×1350 PDF/PNG carousel, 1280×640 preview, FR/EN posts,
-  first comments and 9 alt texts. It is **not publication authorization** and
-  remains blocked by stop points A/B, remote CI and release approval.
+- The product took its final display name, **LEGAT**: **L**ocal-first
+  **E**ngagements, **G**DPR, **A**ccountability & **T**racking. It replaced two
+  earlier working names. The constellation symbol did not change.
+- PDF fixtures (17 / 67 pages) and UI references were regenerated.
+- Legal sources, citations and verification statuses did not change.
 
 ### Verification status (2026-12-19, main agent)
 
@@ -126,7 +87,7 @@ Evidence: `docs/VERIFICATION.md` §20.
 - Local `gitleaks detect --no-git` **clean** (2026-12-19) after removing generated
   E2E databases and marking one deliberately fictive test fixture `gitleaks:allow`.
 - Post-rename local Docker build and hardened-container checks **passed** on
-  `astree_ms_consulting:ci-local` (linux/amd64). Trivy **0.76.2**
+  `legat:ci-local` (linux/amd64). Trivy **0.76.2**
   (`vuln,secret`, HIGH/CRITICAL, `ignore-unfixed`) reports **0 fixable
   HIGH/CRITICAL and 0 secrets**; CycloneDX 1.7 SBOM has **362 components**.
   UI captures are **86/86** with validated manifests. The post-rename
@@ -209,7 +170,7 @@ Evidence: `docs/VERIFICATION.md` §20.
 - Added internal `proposals.client_name` persistence with deterministic backfill
   from the original proposal audit; the public `ProposalDto` and approval guards
   are unchanged. Elicitation, fallback and business-mutation audits now preserve
-  the declared client, while human ASTRÉE MS approvals retain the human UI actor.
+  the declared client, while human LEGAT approvals retain the human UI actor.
 - Added three end-to-end audit tests and a migration backfill test. Auto-acceptance
   remains the accepted SPEC §18.4 risk: it is not detected, is indistinguishable
   from a human answer, and the client label remains self-declared. Owner selected
@@ -238,20 +199,20 @@ Evidence: `docs/VERIFICATION.md` §20.
 - **API keys**: integration or Assistant IA type, granular `domain:action` scopes
   restricted per organisation, shown once (SHA-256 fingerprint stored), expiry
   default and maximum 1 year, immediate revocation, no escalation, per-write-scope
-  **direct / with-approval** mode and approval location (`assistant_or_astree` /
-  `astree_only`, selectable in the key creation UI).
+  **direct / with-approval** mode and approval location (`assistant_or_legat` /
+  `legat_only`, selectable in the key creation UI).
 - **Append-only audit journal** (before/after snapshots capped at 64 KiB, actor,
   channel, key, MCP client, written in the same transaction) and an **event stream**
   (`GET /api/v1/events?since=…`); no webhooks.
 - **AI proposals** with human approval: TTL 7 days, max 20 pending per key, revision
-  check, approval in the assistant (MCP elicitation) or in ASTRÉE MS with automatic
+  check, approval in the assistant (MCP elicitation) or in LEGAT with automatic
   fallback; **lists isolated per Assistant IA key**; instance-level proposals
   supported (`proposals.org_id` nullable, schema 004).
 - **OpenAPI 3.1** generated from the zod schemas (`GET /api/v1/openapi.json`,
   100 operations); `/api/v1` versioning with deprecation headers on the unversioned
   alias; problem+json errors (RFC 9457) in FR/EN; `ETag`/`If-Match` (428/412);
   `Idempotency-Key`; cursor pagination; rate limiting (120 req/min, configurable via
-  `ASTREE_RATE_LIMIT_*`).
+  `LEGAT_RATE_LIMIT_*`).
 - **Guidance object** (missing fields, warnings with blocking flag, next question,
   terms) served by every write and `GET …/guidance` — shared by UI, API and MCP.
 - **MCP stdio server** with Code Mode (`search_api` + `execute` in a QuickJS/Wasm
@@ -272,10 +233,10 @@ Evidence: `docs/VERIFICATION.md` §20.
 - **OIDC sign-in** (openid-client v6): PKCE S256 + state + nonce, single-use
   10-minute hashed transactions, endpoints outside `/api` (`/auth/oidc/start`,
   `/auth/oidc/callback`) so no guard is weakened.
-- **Sessions**: opaque 256-bit tokens in the `astree_session` cookie (HttpOnly,
+- **Sessions**: opaque 256-bit tokens in the `legat_session` cookie (HttpOnly,
   SameSite=Lax, Secure on HTTPS), SHA-256 hash only at rest, sliding idle expiry
-  (`ASTREE_SESSION_IDLE_MS`, default 8 h) capped by an absolute lifetime
-  (`ASTREE_SESSION_ABSOLUTE_MS`, default 12 h), touch throttled to 1/min. The
+  (`LEGAT_SESSION_IDLE_MS`, default 8 h) capped by an absolute lifetime
+  (`LEGAT_SESSION_ABSOLUTE_MS`, default 12 h), touch throttled to 1/min. The
   cookie is re-issued on idle slides with Max-Age bounded by the remaining
   effective lifetime; migration 005 backfills existing sessions.
 - **Members routes + UI** (`GET/POST/PATCH/DELETE /api/v1/orgs/{orgId}/members`
@@ -283,7 +244,7 @@ Evidence: `docs/VERIFICATION.md` §20.
   identity rebuilt from memberships on every request, per-org
   `orgRoles`/`orgScopes` maps, cross-org escalation regression test, last-org-admin
   lockout guard (`422 last_org_admin`), role revision and confirmed removal.
-- **Instance admins** designated by the `ASTREE_INSTANCE_ADMINS` subject allowlist;
+- **Instance admins** designated by the `LEGAT_INSTANCE_ADMINS` subject allowlist;
   no implicit bootstrap.
 - Schema migrations `003_auth.sql` (session/OIDC tables),
   `004_instance_proposals.sql` (nullable `proposals.org_id`) and
@@ -299,7 +260,7 @@ Evidence: `docs/VERIFICATION.md` §20.
 - **Processor register (art. 30.2)**: records per client and processing category,
   art. 28.3 contract clauses, sub-processors, contractual alert delay.
 - **DPIA screening indicator (art. 35)**: CNIL mandatory list → art. 35.3 →
-  exemption list → nine WP248 criteria, with displayed trace; ASTRÉE MS does not carry
+  exemption list → nine WP248 criteria, with displayed trace; LEGAT does not carry
   out DPIAs; art. 36 prior-consultation reminder on high residual risk.
 - **Obligations diagnosis**: DPO (art. 37.1 + 37.7 declaration), EU representative
   (art. 27), registers, DPIA, prior consultation, contracts (art. 28.3), joint
@@ -316,7 +277,7 @@ Evidence: `docs/VERIFICATION.md` §20.
   chained complementary notifications, sent-record registration. **Nothing is
   sent.**
 - **Processor alert packages**: one per client with that client's data only, PDF in
-  the client's language + JSON `astree.processor-alert/v1`; **import on the
+  the client's language + JSON `legat.processor-alert/v1`; **import on the
   controller side** creates a pre-filled breach whose 72 h start at reception —
   wired in the breaches UI (`ImportAlertPanel`) and covered by E2E.
 - **Exports**: records PDF/CSV/XLSX (CNIL register model), single-record and
@@ -334,11 +295,11 @@ Evidence: `docs/VERIFICATION.md` §20.
   checks, maintenance mode during restore, API keys preserved, pre-restore copy;
   creation via synchronous SQLite `serialize()` (no temp sidecars); restore forbidden
   through MCP. **Automatic backups** at startup then every
-  `ASTREE_BACKUP_INTERVAL_MS` (default 24 h), pruned to `ASTREE_BACKUP_RETENTION`
+  `LEGAT_BACKUP_INTERVAL_MS` (default 24 h), pruned to `LEGAT_BACKUP_RETENTION`
   (default 12).
 - **Copy-paste AI mode**: « Préparer pour mon IA » / « Coller la réponse de mon IA ».
-- **Injectable clock in the browser**: `X-Astree-Server-Time` and
-  `X-Astree-Clock-Frozen` keep normal countdowns ticking while demo countdowns
+- **Injectable clock in the browser**: `X-Legat-Server-Time` and
+  `X-Legat-Clock-Frozen` keep normal countdowns ticking while demo countdowns
   stay at the frozen 2028 instant; regression-tested for both clock modes.
 
 ### Added — developer experience and demo
@@ -362,7 +323,7 @@ Evidence: `docs/VERIFICATION.md` §20.
 
 ### Security
 
-- HTTP guards (Host allow-list, Origin allow-list, `X-Astree-Request: 1`,
+- HTTP guards (Host allow-list, Origin allow-list, `X-Legat-Request: 1`,
   cross-site refusal, content-type enforcement); security headers (CSP,
   `X-Frame-Options: DENY`, `nosniff`, `no-referrer`, `Permissions-Policy`, HSTS on
   HTTPS, `no-store` on API routes).
@@ -392,12 +353,12 @@ Evidence: `docs/VERIFICATION.md` §20.
 - **No tag, release, remote CI or image publication is claimed**. Any explicitly
   authorized local Git commit is local only and does not satisfy stop points A/B.
 - Instance-account list/disable/enable/session revocation is implemented;
-  **password reset remains with the LDAP/OIDC directory** and is not an ASTRÉE MS
+  **password reset remains with the LDAP/OIDC directory** and is not a LEGAT
   operation. Absolute session lifetime is implemented (migration 005; current
   schema v6).
 - Directory group/email role mapping and the other legacy variables in
   [docs/AUTH.md](docs/AUTH.md) §4.2 are **not implemented**; they are explicitly
-  marked unsupported in `deploy/astree.env.example`, not active configuration.
+  marked unsupported in `deploy/legat.env.example`, not active configuration.
 - **Accepted MCP instance limits:** the owner-aligned `instance.get`,
   `instance.update` and `organisations.create` operations use existing
   organisation scopes and key modes. Direct mode or elicitation auto-acceptance

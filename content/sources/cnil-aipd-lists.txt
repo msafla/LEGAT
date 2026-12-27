@@ -6,7 +6,7 @@ Sources :
 - Consulté le : 2026-12-19.
 
 ATTENTION : le contenu exact des deux délibérations n’a PAS été retranscrit hors ligne.
-Les questions ci-dessous sont des formulations de travail ASTRÉE marquées « unverified » dans content/aipd.json ;
+Les questions ci-dessous sont des formulations de travail LEGAT marquées « unverified » dans content/aipd.json ;
 elles ne doivent pas être présentées comme le texte des délibérations.
 Action requise avant release : retranscription humaine des types de traitement des deux listes,
 puis passage des statuts en « pending_human_review » puis « verified » (SPEC § 11.1, § 22.2).

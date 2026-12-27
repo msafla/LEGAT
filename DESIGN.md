@@ -1,16 +1,13 @@
 # LEGAT — direction artistique
 
-État : charte proposée pour le lot 0. Le symbole et le logotype sont soumis à
-validation au point d'arrêt A (SPEC §30.4) avant toute publication ; rien n'est
-publié ni tagué sans cette validation.
+État : charte en vigueur. Le dépôt est public depuis le 2026-12-27 ; la vérification
+du nom et du logo (marques, domaines) reste à faire.
 
 Renommage d'affichage décidé le 2026-12-20 : **LEGAT** — **L**ocal-first
-**E**ngagements, **G**DPR, **A**ccountability & **T**racking — sans forme
-« MS CONSULTING ». L'identifiant technique `astree_ms_consulting`, les
-identifiants `ASTREE_*` et les contrats existants restent inchangés pour
-compatibilité. Le symbole constellation historique est conservé ; le logotype
-LEGAT est vectorisé sur une ligne. Les conflits préliminaires et la validation
-du nom restent au point A, documentés dans `docs/DECISIONS.md`.
+**E**ngagements, **G**DPR, **A**ccountability & **T**racking.
+Depuis le 2026-12-27, les identifiants techniques suivent (`legat`, `LEGAT_*`).
+Le symbole constellation historique est conservé ; le logotype LEGAT est vectorisé sur une ligne. Les conflits préliminaires et la validation
+du nom restent à traiter, voir `docs/DECISIONS.md`.
 
 ## Référence
 
@@ -86,12 +83,11 @@ icône lucide et d'un libellé — jamais la couleur seule (SPEC §23).
 
 ## Le symbole
 
-Le symbole historique est conservé à l'identique ; « Astrée » ci-dessous
-désigne la figure mythologique, pas le nom du produit. « La constellation d'Astrée » : cinq étoiles disposées en arc — **Spica**
+Le symbole historique est conservé à l'identique. « La constellation de la Vierge » : cinq étoiles disposées en arc — **Spica**
 (α Virginis, l'étoile la plus brillante de la Vierge) au sommet, deux
 étincelles à quatre branches à mi-arc, deux points à la base — reliées par des
-lignes de constellation. Astrée, déesse de la justice, est devenue la
-constellation de la Vierge : l'arc figure la voûte céleste et l'équilibre, les
+lignes de constellation. Dans la mythologie, la Vierge est la déesse de la
+justice : l'arc figure la voûte céleste et l'équilibre, les
 lignes les liens que l'outil trace entre fiches, articles et obligations, et
 Spica l'étoile guide de la pédagogie LEGAT (SPEC §1). Déclinaisons : claire
 (tout en `brand-primary`), sombre (étoiles et lignes blanches, Spica en
@@ -101,7 +97,7 @@ grand symbole. Géométrie exacte, zone de protection et tailles minimales :
 
 Dans l'en-tête de l'application, le symbole est le composant `BrandMark`
 (SVG inline en `currentColor`, géométrie identique à
-`docs/brand/astree-mark.svg`) — jamais une lettre dans un rond. L'accent vert
+`docs/brand/legat-mark.svg`) — jamais une lettre dans un rond. L'accent vert
 de Spica n'existe que dans les fichiers SVG de la déclinaison sombre ;
 `BrandMark` reste monochrome et hérite de la couleur du texte.
 
@@ -162,8 +158,8 @@ mention « ne constitue pas un conseil juridique ».
 
 ## Livrables visuels
 
-- `docs/brand/` : `astree-mark.svg`, `astree-mark-dark.svg`, `astree-logo.svg`,
-  `astree-logo-dark.svg`, `favicon.svg` (copié dans `public/favicon.svg`),
+- `docs/brand/` : `legat-mark.svg`, `legat-mark-dark.svg`, `legat-logo.svg`,
+  `legat-logo-dark.svg`, `favicon.svg` (copié dans `public/favicon.svg`),
   `explorations/` (pistes B et C documentées, à supprimer à la release).
 - `src/web/components/BrandMark.tsx` : symbole inline `currentColor`.
 - Les captures du README montreront l'application exécutée sur le jeu de
@@ -177,4 +173,4 @@ mention « ne constitue pas un conseil juridique ».
 - [ ] Accent vif jamais en texte sur fond clair.
 - [ ] Favicon net à 16 px, clair et sombre.
 - [ ] Le symbole de l'en-tête = `BrandMark`, géométrie identique à
-      `docs/brand/astree-mark.svg`.
+      `docs/brand/legat-mark.svg`.

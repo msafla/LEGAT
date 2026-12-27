@@ -4,17 +4,17 @@ All screens use the fictitious demo dataset; no real personal data is present.
 
 - The four PNG files at this level are the selections embedded in `README.md`.
 - `reference/` contains the complete stop-point-A review set regenerated on
-  2026-12-22 for **LEGAT**: **88 PNG files** covering **19 screens** in French
+  2026-12-27 for **LEGAT**: **88 PNG files** covering **19 screens** in French
   and English at 1x and 2x, with ordered tiles for long pages. This includes the
   organisation members, audit journal and instance accounts.
 - Its portable `manifest.json` records the capture time
-  (`2026-12-22T00:51:43.308Z`), Chromium engine version (`153.0.8010.12`), byte
+  (`2026-12-27T17:02:00.192Z`), Chromium engine version (`153.0.8010.12`), byte
   sizes, SHA-256 hashes and PNG dimensions. The output path is the
   repository-relative `docs/screenshots/reference`.
-- Promotion was deliberate: captured into gitignored `tmp-captures/20261222-legat/`
-  (**88/88**), then checked for hashes and dimensions. The French 1x set was reviewed
-  on contact sheets; not every tile was inspected at full size. See
-  `docs/VERIFICATION.md` §20.
+- Promotion was deliberate: captured into a gitignored directory
+  (**88/88**), then checked for hashes and dimensions. The French and English 1x sets
+  were reviewed on contact sheets; not every tile was inspected at full size. See
+  `docs/VERIFICATION.md` §21.
 - `tmp-captures/` remains gitignored and holds diagnostics only. Partial Obscura
   and Chromium campaigns are not reference sets and must not be copied here
   indiscriminately.

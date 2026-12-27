@@ -12,7 +12,7 @@
  *
  * - `credentials: 'same-origin'` (session cookie, mono-user default),
  * - `Accept-Language` driven by the interface language (FR/EN problem+json),
- * - `X-Astree-Request: 1` and a JSON content type on every mutation,
+ * - `X-Legat-Request: 1` and a JSON content type on every mutation,
  * - `If-Match: "<revision>"` optimistic concurrency on updates (428/412),
  * - `Idempotency-Key` on creations,
  * - RFC 9457 `application/problem+json` error parsing into `ApiError`.
@@ -145,7 +145,7 @@ let lastServerOffset: number | null = null;
 let serverClockFrozen = false;
 
 /**
- * Best-effort server clock, read from the `X-Astree-Server-Time` response
+ * Best-effort server clock, read from the `X-Legat-Server-Time` response
  * header (with `Date` as a compatibility fallback). A normal clock is stored
  * as an offset so countdowns keep ticking; an explicitly frozen injectable
  * clock is stored as an absolute instant so demo countdowns stay frozen.
@@ -164,7 +164,7 @@ type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
 type CatalogEntry = {
   readonly method: HttpMethod;
   readonly path: string;
-  /** Mutation: sends X-Astree-Request: 1 + JSON content type. */
+  /** Mutation: sends X-Legat-Request: 1 + JSON content type. */
   readonly mutation?: boolean;
   /** Creation: accepts an Idempotency-Key. */
   readonly create?: boolean;
@@ -372,7 +372,7 @@ async function request<T>(entry: CatalogEntry, options: CallOptions = {}): Promi
     'Accept-Language': currentLang,
   };
   if (entry.mutation) {
-    headers['X-Astree-Request'] = '1';
+    headers['X-Legat-Request'] = '1';
     if (options.body !== undefined || entry.method !== 'DELETE') {
       headers['Content-Type'] = 'application/json';
     }
@@ -398,12 +398,12 @@ async function request<T>(entry: CatalogEntry, options: CallOptions = {}): Promi
     throw new ApiError(0, 'network_error', 'Network error — is the LEGAT server running?');
   }
 
-  const serverTimeHeader = response.headers.get('x-astree-server-time');
+  const serverTimeHeader = response.headers.get('x-legat-server-time');
   const timeHeader = serverTimeHeader ?? response.headers.get('date');
   if (timeHeader) {
     const parsed = Date.parse(timeHeader);
     if (!Number.isNaN(parsed)) {
-      if (serverTimeHeader && response.headers.get('x-astree-clock-frozen') === '1') {
+      if (serverTimeHeader && response.headers.get('x-legat-clock-frozen') === '1') {
         lastServerTime = parsed;
         lastServerOffset = null;
         serverClockFrozen = true;

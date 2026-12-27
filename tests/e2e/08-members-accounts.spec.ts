@@ -13,7 +13,7 @@ const ORIGIN = 'http://127.0.0.1:4318';
 const API = `${ORIGIN}/api/v1`;
 const HEADERS = {
   Origin: ORIGIN,
-  'X-Astree-Request': '1',
+  'X-Legat-Request': '1',
   'Content-Type': 'application/json',
   'Accept-Language': 'fr',
 };
@@ -79,8 +79,8 @@ async function ensureOrg(request: APIRequestContext, name: string): Promise<Json
 async function selectOrg(page: Page, orgId: string): Promise<void> {
   await page.addInitScript((id) => {
     try {
-      localStorage.setItem('astree.orgId', id);
-      localStorage.setItem('astree.lang', 'fr');
+      localStorage.setItem('legat.orgId', id);
+      localStorage.setItem('legat.lang', 'fr');
     } catch {
       /* ignore */
     }

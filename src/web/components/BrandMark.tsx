@@ -2,17 +2,17 @@ type BrandMarkProps = {
   className?: string;
 };
 
-// Geometry identical to docs/brand/astree-mark.svg: a constellation arc of five
+// Geometry identical to docs/brand/legat-mark.svg: a constellation arc of five
 // stars — Spica (alpha Virginis, the brightest star of Virgo) at the apex, two
 // mid-arc sparkles and two base dots — joined by constellation lines.
-// Astraea, goddess of justice, became the constellation Virgo; the arc is the
+// In mythology Virgo is the goddess of justice; the arc is the
 // vault of heaven and the lines are the links LEGAT draws between records,
 // articles and obligations. Rendered in currentColor so the header controls
 // the ink (brand-primary on light surfaces, white on dark bands).
 //
 // Four-point stars are quadratic curves whose control points sit on the
 // diagonals at 15% of the radius — the same formula used to generate the SVG
-// assets, so this component and docs/brand/astree-mark.svg never drift apart.
+// assets, so this component and docs/brand/legat-mark.svg never drift apart.
 const SPARKLE_CONTROL = 0.15;
 const LINE_WIDTH = 2;
 

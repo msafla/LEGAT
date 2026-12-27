@@ -18,7 +18,7 @@
       "consultedAt": "2026-12-19",
       "version": "2026.12.19",
       "fr": "Nature de la violation, catégories et nombre approximatif de personnes concernées, catégories et nombre approximatif d’enregistrements",
-      "astreeFields": [
+      "legatFields": [
         "nature",
         "peopleCategories",
         "peopleCount",
@@ -36,7 +36,7 @@
       "consultedAt": "2026-12-19",
       "version": "2026.12.19",
       "fr": "Nom et coordonnées du DPO ou d’un autre point de contact",
-      "astreeFields": [
+      "legatFields": [
         "contactName",
         "contactDetails"
       ],
@@ -51,7 +51,7 @@
       "consultedAt": "2026-12-19",
       "version": "2026.12.19",
       "fr": "Conséquences probables",
-      "astreeFields": [
+      "legatFields": [
         "likelyConsequences"
       ],
       "verificationStatus": "pending_human_review",
@@ -65,7 +65,7 @@
       "consultedAt": "2026-12-19",
       "version": "2026.12.19",
       "fr": "Mesures prises ou envisagées, y compris pour atténuer les effets",
-      "astreeFields": [
+      "legatFields": [
         "measures"
       ],
       "verificationStatus": "pending_human_review",
@@ -74,7 +74,7 @@
   ],
   "fields": [
     {
-      "astreeField": "type",
+      "legatField": "type",
       "cnilFormField": "Type de notification : initiale, complémentaire (art. 33.4) ou complète en une fois",
       "article": "33.4",
       "required": false,
@@ -87,7 +87,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "organizationIdentity",
+      "legatField": "organizationIdentity",
       "cnilFormField": "Identité de l’organisme",
       "article": "33.3",
       "required": true,
@@ -100,7 +100,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "sector",
+      "legatField": "sector",
       "cnilFormField": "Secteur d’activité",
       "article": "33.3",
       "required": false,
@@ -113,7 +113,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "nature",
+      "legatField": "nature",
       "cnilFormField": "Nature de la violation (socle art. 33.3.a)",
       "article": "33.3.a",
       "required": true,
@@ -126,7 +126,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "peopleCategories",
+      "legatField": "peopleCategories",
       "cnilFormField": "Catégories de personnes concernées (socle art. 33.3.a)",
       "article": "33.3.a",
       "required": true,
@@ -139,7 +139,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "peopleCount",
+      "legatField": "peopleCount",
       "cnilFormField": "Nombre approximatif de personnes concernées (socle art. 33.3.a)",
       "article": "33.3.a",
       "required": true,
@@ -152,7 +152,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "recordCategories",
+      "legatField": "recordCategories",
       "cnilFormField": "Catégories d’enregistrements concernés (socle art. 33.3.a)",
       "article": "33.3.a",
       "required": true,
@@ -165,7 +165,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "recordCount",
+      "legatField": "recordCount",
       "cnilFormField": "Nombre approximatif d’enregistrements concernés (socle art. 33.3.a)",
       "article": "33.3.a",
       "required": true,
@@ -178,7 +178,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "contactName",
+      "legatField": "contactName",
       "cnilFormField": "Nom du DPO ou d’un autre point de contact (socle art. 33.3.b)",
       "article": "33.3.b",
       "required": true,
@@ -191,7 +191,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "contactDetails",
+      "legatField": "contactDetails",
       "cnilFormField": "Coordonnées du DPO ou d’un autre point de contact (socle art. 33.3.b)",
       "article": "33.3.b",
       "required": true,
@@ -204,7 +204,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "likelyConsequences",
+      "legatField": "likelyConsequences",
       "cnilFormField": "Conséquences probables (socle art. 33.3.c)",
       "article": "33.3.c",
       "required": true,
@@ -217,7 +217,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "measures",
+      "legatField": "measures",
       "cnilFormField": "Mesures prises ou envisagées, y compris pour atténuer les effets (socle art. 33.3.d)",
       "article": "33.3.d",
       "required": true,
@@ -230,7 +230,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "startedAt",
+      "legatField": "startedAt",
       "cnilFormField": "Date de début de la violation",
       "article": "33.3",
       "required": false,
@@ -243,7 +243,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "endedAt",
+      "legatField": "endedAt",
       "cnilFormField": "Date de fin de la violation",
       "article": "33.3",
       "required": false,
@@ -256,7 +256,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "awarenessAt",
+      "legatField": "awarenessAt",
       "cnilFormField": "Date et heure de prise de connaissance",
       "article": "33.1",
       "required": true,
@@ -269,7 +269,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "circumstances",
+      "legatField": "circumstances",
       "cnilFormField": "Circonstances de la violation",
       "article": "33.3",
       "required": false,
@@ -282,7 +282,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "origin",
+      "legatField": "origin",
       "cnilFormField": "Origine de la violation",
       "article": "33.3",
       "required": false,
@@ -295,7 +295,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "processorInvolved",
+      "legatField": "processorInvolved",
       "cnilFormField": "Sous-traitant impliqué",
       "article": "33.3",
       "required": false,
@@ -308,7 +308,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "otherMemberStatesExplanation",
+      "legatField": "otherMemberStatesExplanation",
       "cnilFormField": "Personnes situées dans d’autres États membres — guichet unique et autorité chef de file",
       "article": "56",
       "required": false,
@@ -321,7 +321,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "communicationStatus",
+      "legatField": "communicationStatus",
       "cnilFormField": "Communication aux personnes concernées : faite, prévue, non faite",
       "article": "34",
       "required": false,
@@ -334,7 +334,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "communicationJustification",
+      "legatField": "communicationJustification",
       "cnilFormField": "Justification de la communication ou de son absence",
       "article": "34",
       "required": false,
@@ -347,7 +347,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "lateReason",
+      "legatField": "lateReason",
       "cnilFormField": "Motif du retard si notification après 72 h",
       "article": "33.1",
       "required": false,
@@ -360,7 +360,7 @@
       "verificationNote": "Intitulé exact du champ à confirmer sur le téléservice CNIL en vigueur à chaque release (SPEC § 9, § 22.2) ; le dossier de notification reste toujours en français."
     },
     {
-      "astreeField": "sentAt",
+      "legatField": "sentAt",
       "cnilFormField": "Date et heure d’envoi",
       "article": "33.1",
       "required": false,
@@ -373,7 +373,7 @@
       "verificationNote": "Champ de suivi interne LEGAT, sans correspondant dans le formulaire CNIL."
     },
     {
-      "astreeField": "cnilNumber",
+      "legatField": "cnilNumber",
       "cnilFormField": "Numéro de notification CNIL",
       "article": "33.1",
       "required": false,
@@ -386,7 +386,7 @@
       "verificationNote": "Champ de suivi interne LEGAT, sans correspondant dans le formulaire CNIL."
     },
     {
-      "astreeField": "parentId",
+      "legatField": "parentId",
       "cnilFormField": "Notification initiale parente pour les notifications complémentaires",
       "article": "33.4",
       "required": false,

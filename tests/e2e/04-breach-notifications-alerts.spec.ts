@@ -19,7 +19,7 @@ const ORIGIN = 'http://127.0.0.1:4318';
 const API = `${ORIGIN}/api/v1`;
 const HEADERS = {
   Origin: ORIGIN,
-  'X-Astree-Request': '1',
+  'X-Legat-Request': '1',
   'Content-Type': 'application/json',
   'Accept-Language': 'fr',
 };
@@ -207,8 +207,8 @@ test.describe('breach, CNIL notification and client alert', () => {
 
     await page.addInitScript((id) => {
       try {
-        localStorage.setItem('astree.orgId', id);
-        localStorage.setItem('astree.lang', 'fr');
+        localStorage.setItem('legat.orgId', id);
+        localStorage.setItem('legat.lang', 'fr');
       } catch {
         /* ignore */
       }
@@ -255,8 +255,8 @@ test.describe('breach, CNIL notification and client alert', () => {
 
     // Open the versioned package and load its JSON.
     await page.getByRole('button', { name: /Client E2E Breach \(fictif\) · v1/ }).click();
-    await page.getByRole('button', { name: /Paquet JSON \(astree\.processor-alert\/v1\)/ }).click();
-    await expect(page.locator('pre', { hasText: 'astree.processor-alert/v1' })).toBeVisible();
+    await page.getByRole('button', { name: /Paquet JSON \(legat\.processor-alert\/v1\)/ }).click();
+    await expect(page.locator('pre', { hasText: 'legat.processor-alert/v1' })).toBeVisible();
     const alerts = await call(request, 'GET', `/orgs/${orgId}/breaches/${breachId}/alerts`);
     const alertList = (alerts.json.items as Array<{ status: string; clientId: string }>) ?? [];
     expect(alertList).toHaveLength(1);

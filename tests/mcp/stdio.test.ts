@@ -63,7 +63,7 @@ function startBackend(): Promise<{ server: Server; url: string }> {
             kind: 'proposal',
             proposal: {
               id: 'prop_fictive_stdio',
-              location: body.supportsElicitation ? 'assistant' : 'astree',
+              location: body.supportsElicitation ? 'assistant' : 'legat',
               summary: 'Fictive draft creation',
               diff: { requested: body.arguments },
               warnings: [],
@@ -107,15 +107,15 @@ beforeAll(async () => {
     env: {
       PATH: process.env.PATH ?? '',
       HOME: process.env.HOME ?? '',
-      ASTREE_MCP_BACKEND_URL: started.url,
-      ASTREE_MCP_API_KEY: API_KEY,
+      LEGAT_MCP_BACKEND_URL: started.url,
+      LEGAT_MCP_API_KEY: API_KEY,
     },
     stderr: 'pipe',
   });
   transport.stderr?.on('data', (chunk: Buffer) => {
     childStderr += String(chunk);
   });
-  client = new Client({ name: 'astree-stdio-test', version: '0.1.0' }, { capabilities: {} });
+  client = new Client({ name: 'legat-stdio-test', version: '0.1.0' }, { capabilities: {} });
   await client.connect(transport);
 }, 60_000);
 
@@ -157,14 +157,14 @@ describe('MCP stdio wiring (real server process, fictive loopback backend)', () 
   it('answers search_api with TypeScript declarations', async () => {
     const result = await mcp().callTool({ name: 'search_api', arguments: { query: 'organisations' } });
     const text = toolText(result);
-    expect(text).toContain('declare const astree');
+    expect(text).toContain('declare const legat');
     expect(text).toContain('organisations_list');
   });
 
   it('runs execute through the real QuickJS sandbox and the loopback backend', async () => {
     const result = await mcp().callTool({
       name: 'execute',
-      arguments: { code: `const r = await astree.organisations_list({}); return r;` },
+      arguments: { code: `const r = await legat.organisations_list({}); return r;` },
     });
     const body = JSON.parse(toolText(result)) as Record<string, unknown>;
     expect(body.status).toBe('ok');
@@ -185,12 +185,12 @@ describe('MCP stdio wiring (real server process, fictive loopback backend)', () 
   it('falls back to a LEGAT-located proposal when the client has no elicitation capability', async () => {
     const result = await mcp().callTool({
       name: 'execute',
-      arguments: { code: `const r = await astree.controllerRecords_create({ orgId: 'org_fictive', data: { name: 'Fictive' } }); return r;` },
+      arguments: { code: `const r = await legat.controllerRecords_create({ orgId: 'org_fictive', data: { name: 'Fictive' } }); return r;` },
     });
     const body = JSON.parse(toolText(result)) as { data: { kind: string; proposal: { id: string; location: string } } };
     expect(body.data.kind).toBe('proposal');
     expect(body.data.proposal.id).toBe('prop_fictive_stdio');
-    expect(body.data.proposal.location).toBe('astree');
+    expect(body.data.proposal.location).toBe('legat');
     const dispatch = seen.dispatch.find((call) => call.operation === 'controllerRecords.create');
     expect(dispatch?.supportsElicitation).toBe(false);
   });
@@ -220,7 +220,7 @@ describe('MCP stdio wiring (real server process, fictive loopback backend)', () 
     // the client would fail to parse subsequent messages. Round-trip once more
     // after all the executions above.
     const result = await mcp().callTool({ name: 'search_api', arguments: {} });
-    expect(toolText(result)).toContain('declare const astree');
+    expect(toolText(result)).toContain('declare const legat');
     expect(childStderr).not.toContain('SyntaxError');
   });
 });

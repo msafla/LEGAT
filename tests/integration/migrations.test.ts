@@ -17,7 +17,7 @@ afterEach(() => {
 
 describe('schema migrations', () => {
   it('upgrades v3 proposals and backfills the MCP client trace without losing rows', () => {
-    directory = mkdtempSync(join(tmpdir(), 'astree-migration-'));
+    directory = mkdtempSync(join(tmpdir(), 'legat-migration-'));
     database = new Database(join(directory, 'v3.sqlite'));
     database.pragma('foreign_keys = ON');
     for (const file of ['001_initial.sql', '002_mcp_payload.sql', '003_auth.sql']) {
@@ -39,7 +39,7 @@ describe('schema migrations', () => {
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     ).run(
       'proposal_v3', 'org_v3', 'key_v3', 'controller_records:write', 'controllerRecords.create', 'Fictive v3 proposal',
-      '{}', '[]', 1, 'astree', 'pending', '2028-04-22T10:00:00.000Z', 'hash', '{}', 1, now, now,
+      '{}', '[]', 1, 'legat', 'pending', '2028-04-22T10:00:00.000Z', 'hash', '{}', 1, now, now,
     );
     database.prepare(
       `INSERT INTO audit_events

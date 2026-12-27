@@ -1,26 +1,26 @@
 # LEGAT — Maintenance guide
 
 Architecture, tests, Docker, CI, releases, backups and content updates. The
-definitive `ASTREE_*` variable list is shared with [AUTH.md](AUTH.md).
+definitive `LEGAT_*` variable list is shared with [AUTH.md](AUTH.md).
 
 > **State verified 2026-12-22 by the main agent** under Node **24.21.0**:
 > `npm run check` green (283 tests, 33 files), `npm run test:e2e` green (15
 > Playwright tests), `npm run build` green, clean `npm ci` succeeded (606 packages).
 > The separate **fresh-copy preflight** also passed install/check/build/E2E,
-> audits and gitleaks (§18; not a Git clone or remote CI). OpenAPI declares
+> audits and gitleaks (§18). OpenAPI declares
 > **100 operations**. Full/production npm
 > audits report **0 vulnerabilities** and local `gitleaks detect --no-git` is
 > **clean**. The post-rename local linux/amd64 image passed hardening checks;
 > Trivy **0.76.2** reports **0 fixable HIGH/CRITICAL and 0 secrets** under the
 > dated policy. Docker, Trivy, preflight and capture evidence is centralized in
-> [VERIFICATION.md](VERIFICATION.md); no remote CI or publication is claimed.
+> [VERIFICATION.md](VERIFICATION.md). Section 21 covers the full `legat` rename.
 
 ## 1. Architecture
 
 ```
 Browser (React 19 + Vite + Tailwind v4, src/web/)
-   │  HTTPS/HTTP, same origin; anti-CSRF guards (Host, Origin, X-Astree-Request: 1)
-   │  team mode: session cookie (astree_session) or OIDC redirect
+   │  HTTPS/HTTP, same origin; anti-CSRF guards (Host, Origin, X-Legat-Request: 1)
+   │  team mode: session cookie (legat_session) or OIDC redirect
    ▼
 Fastify 5 server (src/server/)  ── port 4318, loopback by default
    ├── http/      guards, security headers, problem+json errors, /api/v1 rewriting
@@ -42,7 +42,7 @@ MCP stdio adapter (src/mcp/)  ── search_api + execute (QuickJS/Wasm sandbox)
 - **Runtime** (`src/server/runtime.ts`): opens the database, creates `backups/`,
   `imports/`, `exports/`, `restores/` under the data dir, seeds `instance_settings`
   and `content_versions`, and selects the clock — **system clock**, or the **fixed
-  demo clock** (`2028-04-15T10:00:00Z`) when `ASTREE_DEMO=1`. The clock is injectable
+  demo clock** (`2028-04-15T10:00:00Z`) when `LEGAT_DEMO=1`. The clock is injectable
   for tests.
 - **Instance lock** (`src/server/storage/instance-lock.ts`): a single instance may
   use a data directory; the lock file is a **sibling** of the data dir
@@ -101,10 +101,10 @@ Implemented in `src/server/core/backups.ts`, exposed by `src/server/routes/backu
   SHA-256, size, schema version, reason and timestamp. **No temp sidecar files.**
   Audited (`backup.create`) with a `backup.created` event.
 - **Automatic backups** (`src/server/index.ts`): one backup runs **at startup**, then
-  every `ASTREE_BACKUP_INTERVAL_MS` (default **24 h**). The timer skips when a backup
+  every `LEGAT_BACKUP_INTERVAL_MS` (default **24 h**). The timer skips when a backup
   is already running, during maintenance, or while stopping; failures are logged, not
   fatal. After each automatic backup, `pruneAutomaticBackups` keeps the newest
-  `ASTREE_BACKUP_RETENTION` (default **12**) automatic backups. Manual backups are
+  `LEGAT_BACKUP_RETENTION` (default **12**) automatic backups. Manual backups are
   not pruned by this step.
 - **MCP**: `backups.create` supports **direct MCP writes and human approval** with
   `orgId` null and **instance revision checks** (schema 004); `backups.restore`
@@ -256,16 +256,16 @@ exceptions only (see [DECISIONS.md](DECISIONS.md)).
   prunes; runtime is **distroless** `nodejs24-debian13:nonroot`, user `65532`, no
   shell, no package manager. Healthcheck: `scripts/healthcheck.mjs` (GET `/health`
   on loopback with the canonical Host header).
-- **compose.yaml** (release): image `ghcr.io/msafla/astree_ms_consulting:${ASTREE_VERSION:-latest}`
+- **compose.yaml** (release): image `ghcr.io/msafla/legat:${LEGAT_VERSION:-latest}`
   — the release asset pins version **and digest**; published on `127.0.0.1:4318`
   only; `read_only`, `cap_drop: [ALL]`, `no-new-privileges`, `pids_limit: 128`,
-  `mem_limit: 512m`, tmpfs `/tmp`, named volume `astree-data` → `/data`.
+  `mem_limit: 512m`, tmpfs `/tmp`, named volume `legat-data` → `/data`.
 - **compose.build.yaml**: builds from sources.
 - **deploy/compose.public.build.yaml**: same override for the HTTPS deployment below,
   to use while no image is published.
 - **deploy/compose.public.yaml**: LEGAT + Caddy (automatic TLS) for team mode with
-  `deploy/astree.env` (see [AUTH.md](AUTH.md)).
-- **Local image `astree_ms_consulting:ci-local` built and verified; no image
+  `deploy/legat.env` (see [AUTH.md](AUTH.md)).
+- **Local image `legat:ci-local` built and verified; no image
   published.** linux/amd64 OCI ID
   `sha256:7eb012029f2e2a7c78547fe7178380eab9d5528e058c2248bae6e095c368be77`.
   Trivy **0.76.2** (`vuln,secret`, HIGH/CRITICAL, `ignore-unfixed`) reports
@@ -276,8 +276,8 @@ exceptions only (see [DECISIONS.md](DECISIONS.md)).
 
 ## 8. CI and releases
 
-Workflow files exist in `.github/workflows/`. **No GitHub Actions run is claimed**:
-nothing was pushed in this environment. The corresponding local build, test, Trivy,
+Workflow files are in `.github/workflows/`; results are on the
+[Actions page](https://github.com/msafla/LEGAT/actions). The corresponding local build, test, Trivy,
 gitleaks and container checks are recorded in [VERIFICATION.md](VERIFICATION.md).
 
 - **On every push / PR** (`check.yml`, as configured): `npm ci`, brand contrast,
@@ -286,7 +286,7 @@ gitleaks and container checks are recorded in [VERIFICATION.md](VERIFICATION.md)
   history), Docker build + **Trivy**, hardening assertions and MCP stdio handshake.
 - **On tag `vX.Y.Z`** (`release.yml`, as configured): verifies the tag matches
   `package.json`, re-runs the gate, builds and scans the image, pushes the
-  **multi-arch** image (`linux/amd64`, `linux/arm64`) to `ghcr.io/msafla/astree_ms_consulting`,
+  **multi-arch** image (`linux/amd64`, `linux/arm64`) to `ghcr.io/msafla/legat`,
   signs it **keyless with cosign** (GitHub OIDC), attaches **SBOM** and **SLSA**
   provenance, and creates the GitHub release with notes from `CHANGELOG.md`, the
   digest-pinned `compose.yaml` and the cosign verification command.
@@ -297,14 +297,7 @@ gitleaks and container checks are recorded in [VERIFICATION.md](VERIFICATION.md)
   content version. Nothing is tagged or published otherwise. First public release:
   `1.0.0`; no release before the end of lot 5. **No tag or release exists at doc
   time.**
-- **Repository state**: no remote, push, tag, release or GitHub Actions run is
-  claimed. A local commit, when explicitly authorized, does not change that
-  boundary. Fresh-**copy** preflight (without Git metadata) and a literal clone of
-  committed HEAD are different evidence and are labelled separately in
-  [VERIFICATION.md](VERIFICATION.md). The script passed `bash -n`, both workflows
-  passed `actionlint`, and its clone mechanics passed against an existing Git
-  fixture with no-op build steps (§14). Remote CI still requires the private
-  repository and explicit push authorization.
+- **Repository**: `github.com/msafla/LEGAT`, public since 2026-12-27.
 
 ## 9. Updating legal content
 
@@ -336,7 +329,7 @@ double check (agent + person) recorded at release.
   guarantee; continue to run audits and Dependabot.
 - `gitleaks`: local `detect --no-git` **clean** (2026-12-19) after removing
   generated E2E databases and marking one deliberately fictive test fixture with
-  `gitleaks:allow` (`tests/mcp/code-mode.test.ts`); gitleaks is also configured in
+  `gitleaks:allow` (`tests/mcp/code-mode.test.ts`, `tests/mcp/sanitize.test.ts`); gitleaks is also configured in
   CI on the full history. Never commit secrets; test and demo data are fictional.
 
 ## 11. Known limitations at doc time (2026-12-19)
@@ -350,14 +343,13 @@ double check (agent + person) recorded at release.
    Follow [BACKUPS.md](BACKUPS.md) for whole-volume and off-machine encryption.
    The local restore drill passed (§12 of VERIFICATION.md); encrypted off-site
    restore remains an infrastructure acceptance test.
-3. **No tag, release, remote CI or image publication is claimed**. Any explicitly
-   authorized local Git commit is local only and does not satisfy stop point A/B.
+3. **No tag, release or image is published.**
 4. Instance-account list/disable/enable/session revocation **is implemented**;
    password reset remains with LDAP/OIDC. Absolute session lifetime **is implemented**
    (migration 005, default 12 h; current schema v7) and covered by `tests/integration/auth-absolute.test.ts`.
 5. Directory group/email role mapping and the other legacy variables in
    [AUTH.md](AUTH.md) §4.2 are **not implemented**; they are explicitly marked
-   unsupported in `deploy/astree.env.example`, not active configuration.
+   unsupported in `deploy/legat.env.example`, not active configuration.
 6. **Accepted MCP instance limits:** the owner-aligned instance operations use
    existing organisation scopes and key modes. Direct mode or elicitation
    auto-acceptance can reach global writes through `organisations:write`, and MCP

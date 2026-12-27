@@ -22,11 +22,11 @@ afterEach(() => {
 
 describe('per-organisation session roles', () => {
   it('does not leak an org_admin grant into an organisation where the user is a reader', async () => {
-    dir = mkdtempSync(join(tmpdir(), 'astree-org-roles-'));
+    dir = mkdtempSync(join(tmpdir(), 'legat-org-roles-'));
     const config = loadConfig({
-      ASTREE_DATA_DIR: dir,
-      ASTREE_AUTH_PROVIDERS: 'ldap',
-      ASTREE_LDAP_URL: 'ldaps://ldap.example.test/dc=example,dc=test?uid',
+      LEGAT_DATA_DIR: dir,
+      LEGAT_AUTH_PROVIDERS: 'ldap',
+      LEGAT_LDAP_URL: 'ldaps://ldap.example.test/dc=example,dc=test?uid',
     });
     runtime = createRuntime(config, fixedClock(TEST_NOW));
     const service = createAuthService(runtime, {

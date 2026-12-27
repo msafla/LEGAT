@@ -1,4 +1,4 @@
-# ASTRÉE MS CONSULTING — Spécification fonctionnelle et technique
+# LEGAT — Spécification fonctionnelle et technique
 
 **A**ide au **S**uivi des **T**raitements, des **R**egistres **E**t des **E**ngagements
 *EN : **A**ccountability **S**upport: **T**racking **R**ecords, **E**ngagements & **E**vents*
@@ -11,7 +11,7 @@
 | Projet de référence | CENTURION (`/mnt/c/Workspace/CENTURION`) |
 
 > **Pour l'agent de code.** Lire d'abord `/mnt/c/Workspace/CENTURION/AGENTS.md`,
-> `DESIGN.md` et `docs/MAINTENANCE.md` : ASTRÉE MS reprend son socle technique, ses
+> `DESIGN.md` et `docs/MAINTENANCE.md` : LEGAT reprend son socle technique, ses
 > règles et sa charte. Cette spécification dit **quoi** construire ; CENTURION
 > montre **comment** le projet est construit. En cas de conflit, cette
 > spécification l'emporte sur CENTURION. L'agent travaille de bout en bout
@@ -61,12 +61,12 @@
 
 ### Vision
 
-ASTRÉE MS CONSULTING tient les registres RGPD d'une ou plusieurs organisations et dit quelles
+LEGAT tient les registres RGPD d'une ou plusieurs organisations et dit quelles
 obligations s'appliquent, en expliquant chaque réponse. Il est **extrêmement
 didactique sans jamais masquer la technique** : le terme juridique exact et son
 article sont toujours visibles à côté de l'explication simple.
 
-ASTRÉE MS est **API-first** (tout est une opération d'API, l'interface en est un
+LEGAT est **API-first** (tout est une opération d'API, l'interface en est un
 client) et **IA-first avec l'IA de la personne** (aucun modèle embarqué :
 l'utilisateur branche Claude, Codex, Mistral Vibe ou un modèle local par MCP).
 
@@ -82,7 +82,7 @@ l'utilisateur branche Claude, Codex, Mistral Vibe ou un modèle local par MCP).
 - Registre du sous-traitant (art. 30.2).
 - Registre des violations (art. 33.5), avec préparation de la notification CNIL
   (responsable) et de l'alerte au responsable (sous-traitant).
-- Indicateur « AIPD nécessaire ? » (art. 35). ASTRÉE MS **ne réalise pas** d'AIPD.
+- Indicateur « AIPD nécessaire ? » (art. 35). LEGAT **ne réalise pas** d'AIPD.
 - Diagnostic des obligations (DPO, représentant, contrats, etc.).
 - Définitions.
 - Mono ou multi-organisation, FR et EN.
@@ -427,7 +427,7 @@ traitements touchés :
      justification. La méthode elle-même précise que ses scores ne valent que
      dans sa formule et n'ont pas de portée juridique.
    - Les seuils de suggestion de l'étape 4 (Moyen, Élevé) sont un choix
-     d'ASTRÉE MS, pas de l'ENISA ; l'outil le dit.
+     de LEGAT, pas de l'ENISA ; l'outil le dit.
    - Barème versionné dans `content/` avec cette source (§ 22).
 4. **Décisions** (volet responsable), chacune avec suggestion et justification
    obligatoire :
@@ -493,7 +493,7 @@ champ. Toujours **en français** (formulaire de la CNIL).
   dossier versionné.
 - La correspondance champ par champ avec le formulaire en vigueur est
   contre-vérifiée à chaque release (§ 22).
-- ASTRÉE MS **n'envoie rien** : il prépare, la personne notifie.
+- LEGAT **n'envoie rien** : il prépare, la personne notifie.
 
 ---
 
@@ -523,8 +523,8 @@ Compte à rebours sur le délai contractuel du client ; à défaut, rappel
 ### 10.4 Formats et suivi
 
 - PDF dans la langue du client (FR ou EN).
-- JSON structuré, schéma public versionné (`astree.processor-alert/v1`),
-  importable par un responsable qui utilise ASTRÉE MS.
+- JSON structuré, schéma public versionné (`legat.processor-alert/v1`),
+  importable par un responsable qui utilise LEGAT.
 - Suivi par client : date d'envoi, moyen, accusé de réception, compléments
   versionnés.
 
@@ -540,7 +540,7 @@ son sous-traitant l'en informe.
 
 ## 11. Indicateur AIPD (art. 35)
 
-ASTRÉE MS ne réalise pas d'AIPD. Pour chaque fiche RT, il calcule une conclusion
+LEGAT ne réalise pas d'AIPD. Pour chaque fiche RT, il calcule une conclusion
 avec sa trace.
 
 ### 11.1 Règles, dans cet ordre
@@ -623,7 +623,7 @@ Chaque entrée :
 - explication simple ;
 - exemple et contre-exemple (fictifs) ;
 - termes voisins (ex. pseudonymisation / anonymisation) ;
-- champs d'ASTRÉE MS qui utilisent le terme.
+- champs de LEGAT qui utilisent le terme.
 
 Noyau : définitions de l'art. 4 (donnée à caractère personnel, traitement,
 limitation, profilage, pseudonymisation, fichier, responsable, sous-traitant,
@@ -711,7 +711,7 @@ l'entretien à la place de l'assistant à étapes, avec la même pédagogie.
 9. Guidage dans chaque réponse d'écriture (§ 15.2).
 10. **Flux d'événements** `GET /api/v1/events?since=<curseur>` (fiche validée,
     violation ouverte, échéance proche, clé expirant…). Les intégrations
-    interrogent ce flux. **Pas de webhook** : ASTRÉE MS n'envoie rien sur le réseau.
+    interrogent ce flux. **Pas de webhook** : LEGAT n'envoie rien sur le réseau.
 
 ### 16.2 Exceptions à la parité
 
@@ -745,7 +745,7 @@ Le test de parité liste ces exceptions et échoue sur toute autre différence.
 
 - La clé est **affichée une seule fois** à la création, avec bouton « Copier »
   et avertissement explicite. Ensuite seuls le préfixe et les 4 derniers
-  caractères restent visibles (ex. `astree_k1_7Fq…9xQ2`).
+  caractères restent visibles (ex. `legat_k1_7Fq…9xQ2`).
 - Le serveur ne stocke qu'une empreinte (SHA-256 d'une clé à forte entropie,
   ≥ 256 bits aléatoires).
 - **Révocation immédiate** (interface ou API).
@@ -820,10 +820,10 @@ branche son assistant : Claude, Codex, Mistral Vibe, ou un modèle local
 - **Dans l'assistant** par **élicitation MCP** : le serveur demande au client
   d'afficher le formulaire d'approbation (résumé, diff, avertissements) ;
   la personne répond Approuver / Refuser.
-- **Dans ASTRÉE MS** : écran « À approuver ».
-- Si le client ne gère pas l'élicitation, repli automatique dans ASTRÉE MS.
-- Réglage par clé : « dans l'assistant ou dans ASTRÉE MS » (défaut) ou
-  « dans ASTRÉE MS uniquement ».
+- **Dans LEGAT** : écran « À approuver ».
+- Si le client ne gère pas l'élicitation, repli automatique dans LEGAT.
+- Réglage par clé : « dans l'assistant ou dans LEGAT » (défaut) ou
+  « dans LEGAT uniquement ».
 - L'audit enregistre le lieu (interface, assistant + nom du client, API).
 - **Risque accepté** : un client MCP réglé pour accepter automatiquement les
   élicitations rend l'approbation équivalente au mode direct ; la trace d'audit
@@ -859,7 +859,7 @@ Pour une IA utilisée dans un navigateur :
 | Registre complet RT, ST | PDF (prêt pour un contrôle, art. 30.4), CSV, XLSX au format du modèle de registre de la CNIL |
 | Fiche de violation | PDF |
 | Dossier de notification CNIL | PDF (FR) |
-| Paquet d'alerte client | PDF (langue du client), JSON `astree.processor-alert/v1` |
+| Paquet d'alerte client | PDF (langue du client), JSON `legat.processor-alert/v1` |
 | Rapport d'obligations | PDF |
 | Procès-verbal d'effacement | PDF |
 | Organisation complète | JSON (schéma versionné) |
@@ -970,10 +970,10 @@ Reprise de la charte de CENTURION (`DESIGN.md`, `src/web/styles.css`).
   panneaux, transitions 150–200 ms, respect du mouvement réduit.
 - Verre dépoli réservé aux couches flottantes (en-tête, bandeau, dialogues).
 - Statuts : couleur + libellé + icône, jamais la couleur seule.
-- Navigation : ASTRÉE MS · Tableau de bord · Registres (Responsable,
+- Navigation : LEGAT · Tableau de bord · Registres (Responsable,
   Sous-traitant) · Violations · Obligations · Définitions · sélecteur
   d'organisation · FR/EN · profil.
-- Symbole : étoile stylisée (Astrée devenue constellation de la Vierge), dans
+- Symbole : étoile stylisée (constellation de la Vierge), dans
   la palette CENTURION ; déclinaisons claire et sombre, favicon.
 - Accessibilité : contraste AA vérifié, navigation clavier, libellés ARIA,
   tableaux larges défilants avec indication visible.
@@ -1015,7 +1015,7 @@ Les obligations ne sont pas stockées : elles sont calculées. Seuls les forçag
 ## 25. Sécurité
 
 - Gardes HTTP de CENTURION : écritures navigateur avec `Origin` correct et
-  en-tête `X-Astree-Request: 1`, hôte vérifié, CSRF, rôle minimal par route.
+  en-tête `X-Legat-Request: 1`, hôte vérifié, CSRF, rôle minimal par route.
   On n'affaiblit jamais une garde pour faire passer un test.
 - Écoute sur `127.0.0.1` par défaut ; HTTPS derrière un proxy en mode équipe.
 - Clés : affichage unique, empreinte seule, expiration ≤ 1 an, révocation
@@ -1119,8 +1119,8 @@ docs et ligne de `CHANGELOG.md`.
 
 ### 30.1 Dépôt
 
-- `github.com/msafla/astree_ms_consulting`, licence MIT.
-- Créé **privé** ; rendu public seulement au point d'arrêt A (§ 30.4).
+- `github.com/msafla/LEGAT`, licence MIT.
+- **Public** depuis le 27/12/2026, sur décision du propriétaire (point d'arrêt A, § 30.4).
 - Travail sur des branches, commits Conventional Commits, fusion dans `main`
   uniquement après CI verte.
 - **Git : passer par `git.exe`** (Git pour Windows,
@@ -1129,11 +1129,8 @@ docs et ligne de `CHANGELOG.md`.
   dans cet environnement : ne pas les utiliser pour `clone`, `fetch`, `pull`
   ou `push`.
 - Suivi de la CI sans `gh` : API REST GitHub
-  (`https://api.github.com/repos/msafla/astree_ms_consulting/actions/runs?head_sha=<sha>`),
-  appelée avec un jeton : le dépôt est **privé**. La personne fournit, avant
-  le premier push, un jeton GitHub *fine-grained* limité au dépôt `astree_ms_consulting`
-  (permissions en lecture : *Actions*, *Contents*, *Metadata*) dans la
-  variable d'environnement `GH_TOKEN`, ou connecte `gh` (`gh auth login`).
+  (`https://api.github.com/repos/msafla/LEGAT/actions/runs?head_sha=<sha>`),
+  lisible sans jeton : le dépôt est public.
   L'agent n'extrait jamais d'identifiant de Git Credential Manager.
 - Versions SemVer. Aucune release avant la fin du lot 5 ; première release
   publique : `1.0.0`.
@@ -1143,17 +1140,17 @@ docs et ligne de `CHANGELOG.md`.
 Comme CENTURION : une image Docker que chacun lance chez soi. **Aucune
 instance hébergée**, aucune démo en ligne.
 
-- Image `ghcr.io/msafla/astree_ms_consulting`, multi-architecture (`linux/amd64`,
+- Image `ghcr.io/msafla/legat`, multi-architecture (`linux/amd64`,
   `linux/arm64`), distroless, utilisateur non root, healthcheck.
 - Port **`4318`**, publié sur `127.0.0.1` uniquement par défaut (CENTURION
   utilise `4317` : les deux outils cohabitent sur un même poste).
 - Données dans un volume (`/data`) : base, sauvegardes, verrou d'instance.
-- Variables d'environnement préfixées **`ASTREE_`**, calquées sur celles de
+- Variables d'environnement préfixées **`LEGAT_`**, calquées sur celles de
   CENTURION (hôte, port, origine publique, répertoire de données, mode
   d'authentification, LDAP, OIDC, démo). Liste définitive dans `docs/AUTH.md`
   et `docs/MAINTENANCE.md`.
 - `compose.yaml` de release : image épinglée par empreinte
-  (`ghcr.io/msafla/astree_ms_consulting:x.y.z@sha256:…`), options durcies (lecture seule,
+  (`ghcr.io/msafla/legat:x.y.z@sha256:…`), options durcies (lecture seule,
   `no-new-privileges`, capacités retirées). `compose.build.yaml` pour
   construire depuis les sources.
 - Démarrage documenté en trois commandes, comme le README de CENTURION.
@@ -1210,7 +1207,7 @@ de la personne à ces points.
 ## 31. Hors périmètre (première version)
 
 - Réaliser une AIPD.
-- Envoyer une notification (CNIL, personnes, clients) : ASTRÉE MS prépare.
+- Envoyer une notification (CNIL, personnes, clients) : LEGAT prépare.
 - Gestion des demandes d'exercice des droits (ticketing).
 - Bandeau cookies, politique de confidentialité.
 - Conseil juridique.
@@ -1224,7 +1221,7 @@ de la personne à ces points.
 
 | Décision | Choix |
 | --- | --- |
-| Nom | ASTRÉE MS CONSULTING ; forme courte ASTRÉE MS ; identifiant `astree_ms_consulting` |
+| Nom | LEGAT ; identifiant `legat` |
 | Registres | Responsable, sous-traitant, violations |
 | AIPD | Indiquer quand elle est nécessaire, ne pas la réaliser |
 | Didactique | Quatre couches, technique jamais masquée, section Définitions |
@@ -1239,7 +1236,7 @@ de la personne à ces points.
 | Référentiels de durées CNIL | Inclus |
 | Principe | API-first, IA-first avec l'IA de la personne |
 | Écritures IA | Direct ou avec approbation, par portée |
-| Approbation | Dans l'assistant (élicitation) ou dans ASTRÉE MS ; risque d'acceptation automatique accepté |
+| Approbation | Dans l'assistant (élicitation) ou dans LEGAT ; risque d'acceptation automatique accepté |
 | Interdits MCP | Permissions MCP, comptes et clés, restauration (+ purge, suppression d'organisation) |
 | Clés d'API | Granulaires, révocables, affichées une fois, expiration 1 an par défaut et au maximum |
 | Webhooks | Non ; flux d'événements en lecture |
@@ -1248,6 +1245,6 @@ de la personne à ces points.
 | Charte et PDF | Ceux de CENTURION |
 | Périmètre réglementaire | RGPD d'abord ; DORA, CRA, NIS2 ensuite |
 | Licence | MIT, open source |
-| Dépôt | `github.com/msafla/astree_ms_consulting`, privé puis public au point A |
-| Distribution | Image `ghcr.io/msafla/astree_ms_consulting`, port `4318`, variables `ASTREE_`, compose épinglé ; aucune instance hébergée |
+| Dépôt | `github.com/msafla/LEGAT`, public (point A validé le 27/12/2026) |
+| Distribution | Image `ghcr.io/msafla/legat`, port `4318`, variables `LEGAT_`, compose épinglé ; aucune instance hébergée |
 | Autonomie de l'agent | De bout en bout sans arrêt, sauf avant la mise en public et avant chaque release |

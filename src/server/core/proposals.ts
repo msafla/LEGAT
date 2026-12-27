@@ -32,7 +32,7 @@ export type ProposalRow = {
   diff_json: string;
   warnings_json: string;
   base_revision: number;
-  location: 'assistant' | 'astree';
+  location: 'assistant' | 'legat';
   state: 'pending' | 'applied' | 'rejected' | 'expired';
   expires_at: string;
   arguments_hash: string;
@@ -55,7 +55,7 @@ export type ProposalInput = {
   diff: unknown;
   warnings?: string[];
   baseRevision?: number;
-  location?: 'assistant' | 'astree';
+  location?: 'assistant' | 'legat';
   payload: unknown;
 };
 
@@ -142,7 +142,7 @@ export function createProposal(deps: MutationDeps, input: ProposalInput): Propos
     diff_json: serializedDiff,
     warnings_json: JSON.stringify(input.warnings ?? []),
     base_revision: currentRevision,
-    location: input.location ?? 'astree',
+    location: input.location ?? 'legat',
     state: 'pending',
     expires_at: expiresAt,
     arguments_hash: hashPayload(input.payload),
@@ -223,7 +223,7 @@ export function getProposal(deps: MutationDeps, id: string, identity: IdentityCo
 }
 
 /** Move a pending assistant proposal to the LEGAT approval queue after elicitation fails. */
-export function fallbackProposalToAstree(
+export function fallbackProposalToLegat(
   deps: MutationDeps,
   id: string,
   identity: IdentityContext,
@@ -238,11 +238,11 @@ export function fallbackProposalToAstree(
     if (Date.parse(row.expires_at) <= Date.parse(now)) throw new AppError(409, 'proposal_expired', 'Proposal expired');
     const before = toProposalDto(row, now);
     deps.db.db
-      .prepare("UPDATE proposals SET location = 'astree', revision = revision + 1, updated_at = ? WHERE id = ?")
+      .prepare("UPDATE proposals SET location = 'legat', revision = revision + 1, updated_at = ? WHERE id = ?")
       .run(now, id);
     const after = toProposalDto(getRow(deps, id), now);
     insertAudit(deps.db.db, { orgId: row.org_id, entityType: 'proposal', entityId: id, action: 'fallback', before, after }, now);
-    insertEvent(deps.db.db, { orgId: row.org_id, type: 'proposal.fallback', subjectId: id, payload: { from: row.location, to: 'astree' } }, now);
+    insertEvent(deps.db.db, { orgId: row.org_id, type: 'proposal.fallback', subjectId: id, payload: { from: row.location, to: 'legat' } }, now);
     return after;
   })();
 }

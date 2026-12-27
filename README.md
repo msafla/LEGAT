@@ -27,7 +27,7 @@ to the plain-language explanation.
 
 ## Status
 
-Verified locally on 2026-12-22 ([docs/VERIFICATION.md](docs/VERIFICATION.md) §20):
+Verified locally on 2026-12-27 ([docs/VERIFICATION.md](docs/VERIFICATION.md) §21):
 
 | | |
 | --- | --- |
@@ -35,15 +35,15 @@ Verified locally on 2026-12-22 ([docs/VERIFICATION.md](docs/VERIFICATION.md) §2
 | Gate | `npm run check` **green** — typecheck + Biome + **283 tests in 33 files** (unit, integration, security, mcp, content) |
 | E2E | `npm run test:e2e` **green** — **15 Playwright tests** (onboarding, org/records, DPIA/obligations, breaches/notifications/alerts, keys/FR-EN, multi-org + UI alert import, human MCP approval, UI-only retention purge, members CRUD + account administration, forms without JSON, register import, phone width) |
 | Build | `npm run build` **green** |
-| Dependencies | Clean `npm ci`; full + production audits **0 vulnerabilities** (2026-12-22); exact `glob`/`uuid` overrides covered by `npm run smoke` **2/2** |
+| Dependencies | Clean `npm ci`; full + production audits **0 vulnerabilities** (2026-12-27); exact `glob`/`uuid` overrides covered by `npm run smoke` **2/2** |
 | PDF references | **9 templates, 17 deterministic fixtures, 67 PNG**; visual/content/determinism/negative controls and HTTP/MCP byte parity **green** |
 | UI references | **88 PNG + portable manifest** versioned in `docs/screenshots/reference/`; **3 integrity tests** green (not a current-UI pixel comparison) |
 | Schema | SQLite schema **version 7** (migrations `001`–`007`) |
 | Team auth | LDAP/OIDC sign-in, sliding idle + absolute session lifetimes, renewable session cookie, members UI/routes and per-organisation roles **wired and tested**; instance-account UI/API with disable/enable and session revocation |
 | Repository | [`github.com/msafla/LEGAT`](https://github.com/msafla/LEGAT) — **no tag or release yet** |
-| Image | `ghcr.io/msafla/astree_ms_consulting` — **no tag, no release, no image published yet** |
-| Local image | linux/amd64, built from a fresh copy — hardening checks green; Trivy **0.76.2**: **0 fixable HIGH/CRITICAL, 0 secrets** (2026-12-22); local only |
-| Fresh-copy preflight | **Green** on Node 24.21.0 — 283 tests, build, 15/15 E2E, 0 vulnerabilities, clean gitleaks; **not remote CI** |
+| Image | `ghcr.io/msafla/legat` — **no tag, no release, no image published yet** |
+| Local image | linux/amd64, built from a fresh copy — hardening checks green; Trivy **0.76.2**: **0 fixable HIGH/CRITICAL, 0 secrets** (2026-12-27); local only |
+| Fresh-copy preflight | **Green** on Node 24.21.0 — 283 tests, build, 15/15 E2E, 0 vulnerabilities, clean gitleaks |
 | Licence | MIT |
 | Legal content | version `2026.12.20-brand.1`; counter-verification **in progress** (see [docs/CONTENT.md](docs/CONTENT.md)) |
 
@@ -88,7 +88,7 @@ docker compose up -d
 The release asset pins the exact version and image digest. The container is hardened
 (read-only root filesystem, all capabilities dropped, `no-new-privileges`, non-root
 user) and publishes **port 4318 on `127.0.0.1` only** by default. Data lives in the
-`astree-data` volume (`/data`).
+`legat-data` volume (`/data`).
 
 ### From source (current way, pre-release)
 
@@ -110,9 +110,9 @@ docker compose -f compose.yaml -f compose.build.yaml up -d --build
 To serve a team over HTTPS with sign-in, still from source:
 
 ```sh
-cp deploy/astree.env.example deploy/astree.env   # fill it in, see docs/AUTH.md
-chmod 600 deploy/astree.env
-export ASTREE_DOMAIN=astree.example.com          # DNS must point to this machine
+cp deploy/legat.env.example deploy/legat.env   # fill it in, see docs/AUTH.md
+chmod 600 deploy/legat.env
+export LEGAT_DOMAIN=legat.example.com          # DNS must point to this machine
 docker compose -f deploy/compose.public.yaml -f deploy/compose.public.build.yaml up -d --build
 ```
 
@@ -124,7 +124,7 @@ npm run dev:demo     # development server with the demo clock frozen
 npm run demo:reset   # resets a demo database (protected by the demo-seed.json marker)
 ```
 
-The demo clock is frozen at `2028-04-15T10:00:00Z` (`ASTREE_DEMO=1`). The
+The demo clock is frozen at `2028-04-15T10:00:00Z` (`LEGAT_DEMO=1`). The
 **demo-v2** dataset contains two fictitious organisations (a town hall and a
 consultancy, one acting as both controller and processor), four memberships
 across three unique users, a two-facet breach, a record needing a DPIA and a
@@ -145,7 +145,7 @@ Selected reference screens (fictitious demo data, French interface):
 | --- | --- |
 | ![Breach client alerts](docs/screenshots/breach-alerts-fr.png) | ![API keys](docs/screenshots/keys-fr.png) |
 
-The complete LEGAT reference set was regenerated on 2026-12-20 and is versioned
+The complete LEGAT reference set was regenerated on 2026-12-27 and is versioned
 in `docs/screenshots/reference/`: 88 PNG files covering 19 screens × FR/EN ×
 1x/2x, with long pages tiled and a
 portable SHA-256 `manifest.json` that also records dimensions and the Chromium
@@ -158,37 +158,30 @@ default engine; diagnostics in `tmp-captures/` remain gitignored. The explicit
 Chromium fallback and the matched rendering check are documented in
 [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
-The local **pre-release LinkedIn draft** in `post/` was regenerated for LEGAT on
-2026-12-20: 9 PNG slides at 1080×1350, a 9-page PDF, a 1280×640 social preview,
-FR/EN posts and five real FR 2x captures. The generated files were visually
-reviewed and copied byte-for-byte from the forge outputs. It remains a
-non-publishable draft: `post/` is gitignored and dockerignored. **Do not publish
-it before stop points A/B, remote CI and release approval**; see `post/README.md`.
-
-Useful environment variables (all prefixed `ASTREE_`, full list in
+Useful environment variables (all prefixed `LEGAT_`, full list in
 [docs/AUTH.md](docs/AUTH.md) and [docs/MAINTENANCE.md](docs/MAINTENANCE.md)):
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `ASTREE_DATA_DIR` | `~/.local/share/astree` | Data directory (SQLite base, backups, instance lock) |
-| `ASTREE_LISTEN_HOST` | `127.0.0.1` | `127.0.0.1` or `0.0.0.0` (container default: `0.0.0.0`) |
-| `ASTREE_PUBLIC_URL` | `http://127.0.0.1:4318` | Public origin; non-loopback requires HTTPS **and** auth |
-| `ASTREE_AUTH_PROVIDERS` | unset | `ldap`, `oidc` or `ldap,oidc` — enables team sign-in |
-| `ASTREE_INSTANCE_ADMINS` | empty | Comma-separated `<provider>:<subject>` instance-admin allowlist |
-| `ASTREE_SESSION_IDLE_MS` | `28800000` (8 h) | Sliding idle session expiry |
-| `ASTREE_SESSION_ABSOLUTE_MS` | `43200000` (12 h) | Absolute session lifetime; expiry is min(idle, absolute) |
-| `ASTREE_DEMO` | unset | `1` freezes the clock at `2028-04-15T10:00:00Z` (demo) |
-| `ASTREE_BACKUP_INTERVAL_MS` | `86400000` (24 h) | Automatic backup interval (runs at startup, then periodically) |
-| `ASTREE_BACKUP_RETENTION` | `12` | Number of automatic backups kept |
-| `ASTREE_MCP_API_KEY` | — | Assistant IA key used by the MCP stdio adapter |
-| `ASTREE_MCP_BACKEND_URL` | `http://127.0.0.1:4318` | Loopback-only backend URL for the MCP adapter |
+| `LEGAT_DATA_DIR` | `~/.local/share/legat` | Data directory (SQLite base, backups, instance lock) |
+| `LEGAT_LISTEN_HOST` | `127.0.0.1` | `127.0.0.1` or `0.0.0.0` (container default: `0.0.0.0`) |
+| `LEGAT_PUBLIC_URL` | `http://127.0.0.1:4318` | Public origin; non-loopback requires HTTPS **and** auth |
+| `LEGAT_AUTH_PROVIDERS` | unset | `ldap`, `oidc` or `ldap,oidc` — enables team sign-in |
+| `LEGAT_INSTANCE_ADMINS` | empty | Comma-separated `<provider>:<subject>` instance-admin allowlist |
+| `LEGAT_SESSION_IDLE_MS` | `28800000` (8 h) | Sliding idle session expiry |
+| `LEGAT_SESSION_ABSOLUTE_MS` | `43200000` (12 h) | Absolute session lifetime; expiry is min(idle, absolute) |
+| `LEGAT_DEMO` | unset | `1` freezes the clock at `2028-04-15T10:00:00Z` (demo) |
+| `LEGAT_BACKUP_INTERVAL_MS` | `86400000` (24 h) | Automatic backup interval (runs at startup, then periodically) |
+| `LEGAT_BACKUP_RETENTION` | `12` | Number of automatic backups kept |
+| `LEGAT_MCP_API_KEY` | — | Assistant IA key used by the MCP stdio adapter |
+| `LEGAT_MCP_BACKEND_URL` | `http://127.0.0.1:4318` | Loopback-only backend URL for the MCP adapter |
 
 ## What LEGAT does — and does not do
 
 **Does:** controller register (art. 30.1), processor register (art. 30.2), breach
 register (art. 33–34) with the ENISA severity method, CNIL notification **preparation**
 (always in French), processor alert packages per client (PDF + JSON
-`astree.processor-alert/v1`, importable through the breaches UI), DPIA **screening**
+`legat.processor-alert/v1`, importable through the breaches UI), DPIA **screening**
 indicator (art. 35), obligations diagnosis (DPO, representative, contracts…),
 definitions glossary, exports (PDF/CSV/XLSX/JSON), organisation export/import for
 migration between instances, retention with **manual-only** purge, full audit
@@ -207,7 +200,7 @@ encryption.
 | [docs/NOTICE.md](docs/NOTICE.md) · [notice.html](docs/notice.html) | Tour of the screens, everyday usage |
 | [docs/API.md](docs/API.md) | API rules, keys, scopes, examples, OpenAPI reference |
 | [docs/MCP.md](docs/MCP.md) | Connect Claude / Codex / Vibe / a local model, approvals, warnings |
-| [docs/AUTH.md](docs/AUTH.md) | HTTPS, LDAP, OIDC, roles, every `ASTREE_*` variable |
+| [docs/AUTH.md](docs/AUTH.md) | HTTPS, LDAP, OIDC, roles, every `LEGAT_*` variable |
 | [docs/MAINTENANCE.md](docs/MAINTENANCE.md) | Architecture, tests, Docker, CI, releases |
 | [docs/BACKUPS.md](docs/BACKUPS.md) | Disk/volume encryption, key management and restore runbook |
 | [docs/CONTENT.md](docs/CONTENT.md) | Legal content format, sources, counter-verification |
@@ -220,10 +213,10 @@ encryption.
 ## Security
 
 Default listen address is `127.0.0.1`; browser writes require a correct `Origin` and
-the `X-Astree-Request: 1` header; API keys are shown once, stored as SHA-256
+the `X-Legat-Request: 1` header; API keys are shown once, stored as SHA-256
 fingerprints, expire within one year and can be revoked instantly; team sessions use
 opaque 256-bit tokens stored as SHA-256 hashes with sliding idle expiry capped by
-an absolute lifetime (`ASTREE_SESSION_ABSOLUTE_MS`, default 12 h). See
+an absolute lifetime (`LEGAT_SESSION_ABSOLUTE_MS`, default 12 h). See
 [SECURITY.md](SECURITY.md) for the threat model and private vulnerability reporting.
 
 ## Licence

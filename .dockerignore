@@ -16,7 +16,7 @@ post
 CLAUDE-SECURITY-*
 *.log
 .env*
-deploy/astree.env
+deploy/legat.env
 .DS_Store
 Thumbs.db
 *.swp

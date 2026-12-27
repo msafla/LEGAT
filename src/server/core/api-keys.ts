@@ -21,7 +21,7 @@ export type ApiKeyDto = {
   lastFour: string;
   scopes: string[];
   orgIds: string[];
-  modes: Array<{ scope: string; mode: 'direct' | 'approval'; location?: 'assistant_or_astree' | 'astree_only' }>;
+  modes: Array<{ scope: string; mode: 'direct' | 'approval'; location?: 'assistant_or_legat' | 'legat_only' }>;
   expiresAt: string;
   revokedAt: string | null;
   lastUsedAt: string | null;
@@ -54,7 +54,7 @@ export function hashApiKey(secret: string): string {
 }
 
 export function generateApiKey(): string {
-  return `astree_k1_${randomBytes(32).toString('base64url')}`;
+  return `legat_k1_${randomBytes(32).toString('base64url')}`;
 }
 
 function oneYearAfter(iso: string): string {
@@ -134,7 +134,7 @@ export function createApiKey(
   const id = newId(deps.clock);
   const modes = (input.modes ?? []).map((mode) => ({
     ...mode,
-    location: mode.location ?? 'assistant_or_astree',
+    location: mode.location ?? 'assistant_or_legat',
   }));
   return withOrgMutation(deps, primaryOrg, (tx) => {
     for (const orgId of input.orgIds) {
@@ -145,7 +145,7 @@ export function createApiKey(
       id,
       label: input.label,
       type: input.type,
-      prefix: secret.slice(0, 16),
+      prefix: secret.slice(0, 15),
       lastFour: secret.slice(-4),
       scopes: input.scopes,
       orgIds: input.orgIds,
@@ -286,13 +286,13 @@ export function identityFromKeyRow(row: KeyRow): IdentityContext {
 
 export function keyApprovalDetails(row: KeyRow, scope: string): {
   mode: 'direct' | 'approval';
-  location: 'assistant_or_astree' | 'astree_only';
+  location: 'assistant_or_legat' | 'legat_only';
 } {
-  const modes = parseArray<{ scope: string; mode: 'direct' | 'approval'; location?: 'assistant_or_astree' | 'astree_only' }>(row.modes_json);
+  const modes = parseArray<{ scope: string; mode: 'direct' | 'approval'; location?: 'assistant_or_legat' | 'legat_only' }>(row.modes_json);
   const selected = modes.find((mode) => mode.scope === scope);
   return {
     mode: selected?.mode ?? (row.type === 'assistant_ai' ? 'approval' : 'direct'),
-    location: selected?.location ?? 'assistant_or_astree',
+    location: selected?.location ?? 'assistant_or_legat',
   };
 }
 

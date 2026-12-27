@@ -59,8 +59,8 @@ export function registerGuards(app: FastifyInstance, config: Config): void {
       if (!config.allowedOrigins.includes(origin)) {
         throw new AppError(403, 'origin_not_allowed', 'Origin not allowed');
       }
-      if (request.headers['x-astree-request'] !== '1') {
-        throw new AppError(403, 'request_header_required', 'Missing X-Astree-Request header');
+      if (request.headers['x-legat-request'] !== '1') {
+        throw new AppError(403, 'request_header_required', 'Missing X-Legat-Request header');
       }
       if (request.method !== 'DELETE') {
         const contentType = request.headers['content-type'] ?? '';

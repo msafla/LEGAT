@@ -1,7 +1,7 @@
 Extrait hors ligne de référence pour la contre-vérification des contenus ; relecture humaine en attente.
 Source : Règlement (UE) 2016/679 (RGPD), articles 33 à 35, version française — https://eur-lex.europa.eu/eli/reg/2016/679/oj
 Consulté le : 2026-12-19. Version : 2016/679.
-ATTENTION : les trois citations ci-dessous sont des formulations de travail ASTRÉE, PAS des citations mot pour mot vérifiées du texte officiel.
+ATTENTION : les trois citations ci-dessous sont des formulations de travail LEGAT, PAS des citations mot pour mot vérifiées du texte officiel.
 Action requise avant release : un relecteur humain remplace chaque span par le texte exact des articles 33.1, 34.1 et 35.1 sur EUR-Lex, puis passe le statut en « verified ».
 
 [33] le responsable du traitement notifie la violation à l’autorité de contrôle compétente conformément à l’article 33

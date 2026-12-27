@@ -1,7 +1,7 @@
 Offline reference extract for content verification; human review pending.
 Source: Regulation (EU) 2016/679 (GDPR), Articles 33 to 35, English version — https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng
 Consulted on: 2026-12-19. Version: 2016/679.
-WARNING: the three citations below are ASTRÉE working wordings, NOT verified word-for-word quotes of the official text.
+WARNING: the three citations below are LEGAT working wordings, NOT verified word-for-word quotes of the official text.
 Action required before release: a human reviewer replaces each span with the exact text of Articles 33.1, 34.1 and 35.1 on EUR-Lex, then sets the status to "verified".
 
 [33] the controller shall notify the personal data breach to the supervisory authority competent in accordance with Article 33

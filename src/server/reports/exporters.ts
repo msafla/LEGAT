@@ -83,7 +83,7 @@ export function organisationExport(deps: MutationDeps, orgId: string, lang: Lang
   const organisation = getOrganisation(deps, orgId);
   const breaches = allBreaches(deps, orgId, lang);
   const payload = {
-    schema: 'astree.organisation/v1',
+    schema: 'legat.organisation/v1',
     exportedAt: deps.clock.nowUtc(),
     contentVersion: contentVersion(),
     organisation,

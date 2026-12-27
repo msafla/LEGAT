@@ -94,7 +94,7 @@ function CreateKeyDialog({
   const [orgIds, setOrgIds] = useState<string[]>(orgs.map((org) => org.id));
   const [expiresAt, setExpiresAt] = useState<string | undefined>(undefined);
   const [modes, setModes] = useState<Record<string, 'direct' | 'approval'>>({});
-  const [locations, setLocations] = useState<Record<string, 'assistant_or_astree' | 'astree_only'>>({});
+  const [locations, setLocations] = useState<Record<string, 'assistant_or_legat' | 'legat_only'>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<Error | null>(null);
   const [created, setCreated] = useState<ApiKeyCreated | null>(null);
@@ -123,7 +123,7 @@ function CreateKeyDialog({
           ? selectedWriteScopes.map((scope) => ({
               scope,
               mode: modes[scope] ?? 'approval',
-              location: locations[scope] ?? 'assistant_or_astree',
+              location: locations[scope] ?? 'assistant_or_legat',
             }))
           : undefined,
     };
@@ -276,19 +276,19 @@ function CreateKeyDialog({
                           <input
                             type="radio"
                             name={`location-${scope}`}
-                            checked={(locations[scope] ?? 'assistant_or_astree') === 'assistant_or_astree'}
-                            onChange={() => setLocations((previous) => ({ ...previous, [scope]: 'assistant_or_astree' }))}
+                            checked={(locations[scope] ?? 'assistant_or_legat') === 'assistant_or_legat'}
+                            onChange={() => setLocations((previous) => ({ ...previous, [scope]: 'assistant_or_legat' }))}
                           />
-                          {t('keys.location.assistant_or_astree')}
+                          {t('keys.location.assistant_or_legat')}
                         </label>
                         <label className="flex items-center gap-1 text-xs">
                           <input
                             type="radio"
                             name={`location-${scope}`}
-                            checked={locations[scope] === 'astree_only'}
-                            onChange={() => setLocations((previous) => ({ ...previous, [scope]: 'astree_only' }))}
+                            checked={locations[scope] === 'legat_only'}
+                            onChange={() => setLocations((previous) => ({ ...previous, [scope]: 'legat_only' }))}
                           />
-                          {t('keys.location.astree_only')}
+                          {t('keys.location.legat_only')}
                         </label>
                       </div>
                     ))}

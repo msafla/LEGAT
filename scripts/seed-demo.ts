@@ -13,7 +13,7 @@
  *
  * Usage:
  *   tsx scripts/seed-demo.ts [--data-dir <path>] [--force]
- * Env: ASTREE_DATA_DIR is honoured when --data-dir is absent.
+ * Env: LEGAT_DATA_DIR is honoured when --data-dir is absent.
  */
 import { rmSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -41,7 +41,7 @@ const ORIGIN = 'http://127.0.0.1:4318';
 const BASE_HEADERS: Record<string, string> = {
   host: '127.0.0.1:4318',
   origin: ORIGIN,
-  'x-astree-request': '1',
+  'x-legat-request': '1',
   'content-type': 'application/json',
   'accept-language': 'fr',
 };
@@ -89,7 +89,7 @@ Seeds the fictitious 2028 demo dataset (clock frozen at ${DEMO_CLOCK}) through
 the real API. Refuses to touch a database without a demo marker unless --force.
 
 Options:
-  --data-dir <path>  Data directory (default: ASTREE_DATA_DIR or the OS default)
+  --data-dir <path>  Data directory (default: LEGAT_DATA_DIR or the OS default)
   --force            Replace an existing database (loud, explicit override)
   -h, --help         Show this help`;
 
@@ -104,7 +104,7 @@ export async function seedDemo(options: SeedOptions): Promise<SeedResult> {
     if (!existingMarker && !force) {
       throw new SeedError(
         `refusing to seed over an existing database without a demo marker: ${dataDir}\n` +
-          'This looks like a real (non-demo) database. Use a dedicated ASTREE_DATA_DIR for the demo,\n' +
+          'This looks like a real (non-demo) database. Use a dedicated LEGAT_DATA_DIR for the demo,\n' +
           'or pass --force to replace it explicitly.',
       );
     }
@@ -125,7 +125,7 @@ export async function seedDemo(options: SeedOptions): Promise<SeedResult> {
     removeDemoMarker(dataDir);
   }
 
-  const config = loadConfig({ ASTREE_DATA_DIR: dataDir, ASTREE_DEMO: '1' });
+  const config = loadConfig({ LEGAT_DATA_DIR: dataDir, LEGAT_DEMO: '1' });
   const runtime = createRuntime(config, fixedClock(DEMO_CLOCK));
   const app = await buildApp({ config, runtime });
 
@@ -216,7 +216,7 @@ export async function seedDemo(options: SeedOptions): Promise<SeedResult> {
 
   log('');
   log(`Demo dataset "${DEMO_DATASET_ID}" seeded in ${dataDir}`);
-  log(`Clock frozen at ${DEMO_CLOCK} (Europe/Paris) — start the server with ASTREE_DEMO=1.`);
+  log(`Clock frozen at ${DEMO_CLOCK} (Europe/Paris) — start the server with LEGAT_DEMO=1.`);
   for (const line of summary) log(`  ${line}`);
   log(`Marker written: ${dataDir}/demo-seed.json (proof required by reset-demo.ts)`);
   return { marker, summary };
@@ -356,7 +356,7 @@ export async function seedDemo(options: SeedOptions): Promise<SeedResult> {
       });
       const alertId = alert.json.id as string;
       const pkg = await call('GET', `/api/v1/orgs/${org.id}/alerts/${alertId}/package`, { expected: [200] });
-      if (pkg.json.schema !== 'astree.processor-alert/v1') {
+      if (pkg.json.schema !== 'legat.processor-alert/v1') {
         throw new SeedError(`alert package schema mismatch: ${String(pkg.json.schema)}`);
       }
       summary.push(
@@ -410,7 +410,7 @@ async function main(): Promise<void> {
     console.log(USAGE);
     return;
   }
-  const dataDir = args.dataDir ?? process.env.ASTREE_DATA_DIR ?? defaultDataDir(process.env);
+  const dataDir = args.dataDir ?? process.env.LEGAT_DATA_DIR ?? defaultDataDir(process.env);
   await seedDemo({ dataDir, force: args.force });
 }
 

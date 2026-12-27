@@ -45,7 +45,7 @@ type RetentionEntry = {
   verificationNote: string;
 };
 type MapField = {
-  astreeField: string;
+  legatField: string;
   cnilFormField: string;
   source: string;
   consultedAt: string;
@@ -57,7 +57,7 @@ type RegisterColumn = {
   id: string;
   column: string;
   columnEn: string;
-  astreeField: string;
+  legatField: string;
   scope: string;
   source: string;
   consultedAt: string;
@@ -227,7 +227,7 @@ describe('corpus completing SPEC § 22.1', () => {
 
   it('maps every CNIL notification input field to the form correspondence', () => {
     const schemaKeys = Object.keys(CnilNotificationInputSchema.shape).sort();
-    const mapped = notificationMap.fields.map((f) => f.astreeField).sort();
+    const mapped = notificationMap.fields.map((f) => f.legatField).sort();
     expect(mapped).toEqual(schemaKeys);
     for (const f of notificationMap.fields) {
       expect(f.cnilFormField).toBeTruthy();
@@ -258,15 +258,15 @@ describe('corpus completing SPEC § 22.1', () => {
         expect(column.verificationNote).toBeTruthy();
         if (column.scope === 'organisation') {
           expect(
-            orgShape[column.astreeField],
-            `${column.id} -> organisation.${column.astreeField}`,
+            orgShape[column.legatField],
+            `${column.id} -> organisation.${column.legatField}`,
           ).toBeTruthy();
         } else {
           const shape = shapes[register.id];
           if (!shape) throw new Error(`unknown register ${register.id}`);
           expect(
-            shape[column.astreeField],
-            `${column.id} -> ${register.id}.${column.astreeField}`,
+            shape[column.legatField],
+            `${column.id} -> ${register.id}.${column.legatField}`,
           ).toBeTruthy();
         }
       }
@@ -331,7 +331,7 @@ describe('offline validation fixtures (SPEC § 22.2)', () => {
     }
     const formFixture = readText('content/sources/cnil-notification-form.txt');
     for (const f of notificationMap.fields) {
-      expect(formFixture.includes(f.cnilFormField), `form label missing for ${f.astreeField}`).toBe(
+      expect(formFixture.includes(f.cnilFormField), `form label missing for ${f.legatField}`).toBe(
         true,
       );
     }

@@ -13,7 +13,7 @@ import {
 import { MAX_IMPORT_ROWS } from './limits';
 
 /**
- * Versioned `astree.organisation/v1` transfer document (SPEC §19.1/§19.2).
+ * Versioned `legat.organisation/v1` transfer document (SPEC §19.1/§19.2).
  *
  * This schema describes exactly what `organisationExport` (src/server/reports/exporters.ts)
  * produces and what the organisation import accepts. It is intentionally strict:
@@ -36,7 +36,7 @@ import { MAX_IMPORT_ROWS } from './limits';
  * - `obligations` and `retentionCandidates` are computed sections (SPEC §24):
  *   they are validated for format but never imported, they are recomputed.
  */
-export const ORGANISATION_TRANSFER_SCHEMA = 'astree.organisation/v1' as const;
+export const ORGANISATION_TRANSFER_SCHEMA = 'legat.organisation/v1' as const;
 
 export const OrganisationTransferBreachEventSchema = z
   .object({

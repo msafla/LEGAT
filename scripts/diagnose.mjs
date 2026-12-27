@@ -3,7 +3,7 @@
  * LEGAT environment diagnostics (`npm run diagnose`).
  *
  * Read-only by design: checks the local toolchain, repository layout, build
- * outputs, port 4318, data directory, ASTREE_* environment and Playwright
+ * outputs, port 4318, data directory, LEGAT_* environment and Playwright
  * browsers, then prints a report. Exit code 0 when no critical check fails,
  * 1 otherwise. Never sends anything off the machine: the only network probe
  * is a loopback GET on http://127.0.0.1:4318/health.
@@ -46,10 +46,10 @@ function readJson(path) {
 }
 
 function defaultDataDir(env) {
-  if (env.ASTREE_DATA_DIR?.trim()) return env.ASTREE_DATA_DIR;
-  if (platform() === 'win32') return join(env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local'), 'Astree');
-  if (platform() === 'darwin') return join(homedir(), 'Library', 'Application Support', 'Astree');
-  return join(env.XDG_DATA_HOME?.trim() || join(homedir(), '.local', 'share'), 'astree');
+  if (env.LEGAT_DATA_DIR?.trim()) return env.LEGAT_DATA_DIR;
+  if (platform() === 'win32') return join(env.LOCALAPPDATA ?? join(homedir(), 'AppData', 'Local'), 'Legat');
+  if (platform() === 'darwin') return join(homedir(), 'Library', 'Application Support', 'Legat');
+  return join(env.XDG_DATA_HOME?.trim() || join(homedir(), '.local', 'share'), 'legat');
 }
 
 /* ------------------------------------------------------------------------- */
@@ -190,17 +190,17 @@ if (existsSync(dataDir)) {
   } catch {
     check('data', 'data directory readable/writable', 'FAIL');
   }
-  const dbPath = join(dataDir, 'astree.sqlite');
+  const dbPath = join(dataDir, 'legat.sqlite');
   if (existsSync(dbPath)) {
     const size = statSync(dbPath).size;
-    check('data', 'astree.sqlite present', 'INFO', `${size} bytes`);
+    check('data', 'legat.sqlite present', 'INFO', `${size} bytes`);
   } else {
-    check('data', 'astree.sqlite present', 'INFO', 'no database yet (first launch)');
+    check('data', 'legat.sqlite present', 'INFO', 'no database yet (first launch)');
   }
   const markerPath = join(dataDir, 'demo-seed.json');
   if (existsSync(markerPath)) {
     const marker = readJson(markerPath);
-    const valid = marker?.marker === 'astree-demo-seed';
+    const valid = marker?.marker === 'legat-demo-seed';
     check(
       'data',
       'demo marker demo-seed.json',
@@ -227,13 +227,13 @@ if (existsSync(dataDir)) {
 }
 
 /* ------------------------------------------------------------------------- */
-/* 8. ASTREE_* environment (values redacted when sensitive)                  */
+/* 8. LEGAT_* environment (values redacted when sensitive)                  */
 /* ------------------------------------------------------------------------- */
 
-const SAFE_VALUES = new Set(['ASTREE_DATA_DIR', 'ASTREE_LISTEN_HOST', 'ASTREE_DEMO', 'ASTREE_DEV', 'ASTREE_PUBLIC_URL', 'ASTREE_TRUST_PROXY', 'ASTREE_AUTH_PROVIDERS', 'ASTREE_SESSION_IDLE_MS', 'ASTREE_BACKUP_INTERVAL_MS', 'ASTREE_BACKUP_RETENTION']);
-const envKeys = Object.keys(process.env).filter((key) => key.startsWith('ASTREE_')).sort();
+const SAFE_VALUES = new Set(['LEGAT_DATA_DIR', 'LEGAT_LISTEN_HOST', 'LEGAT_DEMO', 'LEGAT_DEV', 'LEGAT_PUBLIC_URL', 'LEGAT_TRUST_PROXY', 'LEGAT_AUTH_PROVIDERS', 'LEGAT_SESSION_IDLE_MS', 'LEGAT_BACKUP_INTERVAL_MS', 'LEGAT_BACKUP_RETENTION']);
+const envKeys = Object.keys(process.env).filter((key) => key.startsWith('LEGAT_')).sort();
 if (envKeys.length === 0) {
-  check('environment', 'no ASTREE_* variable set', 'INFO', 'defaults apply (127.0.0.1:4318, OS data dir, auth none)');
+  check('environment', 'no LEGAT_* variable set', 'INFO', 'defaults apply (127.0.0.1:4318, OS data dir, auth none)');
 }
 for (const key of envKeys) {
   const value = SAFE_VALUES.has(key) ? process.env[key] : '••• (redacted)';

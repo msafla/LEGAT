@@ -1,6 +1,6 @@
 # Override for local builds from the source tree:
 #   docker compose -f compose.yaml -f compose.build.yaml up -d --build
 services:
-  astree:
+  legat:
     build: .
-    image: astree:local
+    image: legat:local

@@ -13,7 +13,7 @@ const ORIGIN = 'http://127.0.0.1:4318';
 const API = `${ORIGIN}/api/v1`;
 const HEADERS = {
   Origin: ORIGIN,
-  'X-Astree-Request': '1',
+  'X-Legat-Request': '1',
   'Content-Type': 'application/json',
   'Accept-Language': 'fr',
 };
@@ -105,7 +105,7 @@ test.describe('human approval and retention', () => {
       type: 'assistant_ai',
       scopes: ['organisations:read', 'controller_records:read', 'controller_records:write', 'proposals:read'],
       orgIds: [orgId],
-      modes: [{ scope: 'controller_records:write', mode: 'approval', location: 'astree_only' }],
+      modes: [{ scope: 'controller_records:write', mode: 'approval', location: 'legat_only' }],
     });
     expect(key.status).toBe(201);
     const secret = key.json.secret as string;
@@ -125,7 +125,7 @@ test.describe('human approval and retention', () => {
     expect(dispatched.json.kind).toBe('proposal');
     const proposal = dispatched.json.proposal as { id: string; state: string; location: string };
     expect(proposal.state).toBe('pending');
-    expect(proposal.location).toBe('astree');
+    expect(proposal.location).toBe('legat');
 
     const before = await call(request, 'GET', `/orgs/${orgId}/controller-records?limit=100`);
     expect(before.status).toBe(200);
@@ -178,9 +178,9 @@ test.describe('human approval and retention', () => {
 
     // Time-travel fixture only: the real close action above used the real clock.
     // Backdate closedAt so the configured one-year retention is elapsed.
-    const dataDir = process.env.ASTREE_E2E_DIR;
+    const dataDir = process.env.LEGAT_E2E_DIR;
     expect(dataDir).toBeTruthy();
-    const database = new Database(resolve(process.cwd(), dataDir as string, 'astree.sqlite'));
+    const database = new Database(resolve(process.cwd(), dataDir as string, 'legat.sqlite'));
     try {
       database.pragma('busy_timeout = 5000');
       const row = database.prepare('SELECT data_json FROM controller_records WHERE id = ? AND org_id = ?').get(recordId, orgId) as {

@@ -3,7 +3,7 @@ import { defineConfig } from '@playwright/test';
 // Fixed and dedicated so the server and every Playwright worker see the same
 // directory. prepare-e2e.mjs removes only this disposable directory per run.
 const e2eDataDir = './data/e2e';
-process.env.ASTREE_E2E_DIR = e2eDataDir;
+process.env.LEGAT_E2E_DIR = e2eDataDir;
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -23,11 +23,11 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 120_000,
     env: {
-      ASTREE_DATA_DIR: e2eDataDir,
+      LEGAT_DATA_DIR: e2eDataDir,
       // Dedicated E2E instance: keep production defaults unchanged while
       // allowing the complete multi-journey suite to run in one minute.
-      ASTREE_RATE_LIMIT_MAX_REQUESTS: '1000',
-      ASTREE_RATE_LIMIT_WINDOW_MS: '60000',
+      LEGAT_RATE_LIMIT_MAX_REQUESTS: '1000',
+      LEGAT_RATE_LIMIT_WINDOW_MS: '60000',
     },
   },
 });

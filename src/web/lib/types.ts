@@ -123,7 +123,7 @@ export type ApiKeyDto = {
   lastFour: string;
   scopes: string[];
   orgIds: string[];
-  modes: Array<{ scope: string; mode: 'direct' | 'approval'; location?: 'assistant_or_astree' | 'astree_only' }>;
+  modes: Array<{ scope: string; mode: 'direct' | 'approval'; location?: 'assistant_or_legat' | 'legat_only' }>;
   expiresAt: string;
   revokedAt: string | null;
   lastUsedAt: string | null;

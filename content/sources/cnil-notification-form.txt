@@ -9,12 +9,12 @@ Socle légal obligatoire (art. 33.3), repris de SPEC § 9 :
 - [33.3.c] Conséquences probables
 - [33.3.d] Mesures prises ou envisagées, y compris pour atténuer les effets
 
-ATTENTION : les intitulés de champs ci-dessous sont des correspondances de travail ASTRÉE
+ATTENTION : les intitulés de champs ci-dessous sont des correspondances de travail LEGAT
 (content/cnil-notification-map.json, statut pending_human_review), pas une retranscription du téléservice.
 Action requise à chaque release : ouvrir le formulaire CNIL en vigueur et confirmer chaque intitulé,
 puis mettre à jour la correspondance (SPEC § 9, § 22.2).
 
-Correspondances de travail (champ ASTRÉE -> intitulé formulaire de travail) :
+Correspondances de travail (champ LEGAT -> intitulé formulaire de travail) :
 - type -> Type de notification : initiale, complémentaire (art. 33.4) ou complète en une fois
 - organizationIdentity -> Identité de l’organisme
 - sector -> Secteur d’activité

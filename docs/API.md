@@ -20,11 +20,11 @@ OpenAPI catalog declares **101 operations** (`src/server/openapi/catalog.ts`).
 | **Optimistic concurrency** | Reads return an `ETag` (the resource `revision`); writes require `If-Match`. Absent → `428 Precondition Required`; mismatch → `412 Precondition Failed` |
 | **Idempotency** | `Idempotency-Key` header on creations; records kept 24 h (`IDEMPOTENCY_TTL_MS`) |
 | **Pagination** | Cursor-based: `?cursor=…&limit=…`, default page size **50**, maximum **100**; responses carry `nextCursor` |
-| **Rate limiting** | **120 requests / 60 s** per API key (or per IP when anonymous), configurable via `ASTREE_RATE_LIMIT_MAX_REQUESTS` / `ASTREE_RATE_LIMIT_WINDOW_MS`; login additionally limited to **10/min/IP**; `429` beyond |
+| **Rate limiting** | **120 requests / 60 s** per API key (or per IP when anonymous), configurable via `LEGAT_RATE_LIMIT_MAX_REQUESTS` / `LEGAT_RATE_LIMIT_WINDOW_MS`; login additionally limited to **10/min/IP**; `429` beyond |
 | **Body / upload limits** | JSON body **10 MiB**; multipart upload **10 MiB**, 1 file |
 | **Guidance** | Every write response and `GET …/guidance` returns the didactic object (SPEC §15.2): `missing`, `warnings` (with `blocking` flag), `next`, `terms` |
 | **Events, not webhooks** | `GET /api/v1/events?since=<cursor>` streams events (record validated, breach opened, deadline near, key expiring…). **LEGAT never calls out** |
-| **Injectable server clock** | Responses carry `X-Astree-Server-Time` from the server clock and `X-Astree-Clock-Frozen` (`1` / `0`). The web client uses an offset for a normal ticking clock and an absolute instant for a frozen demo/test clock; `Date` remains a compatibility fallback |
+| **Injectable server clock** | Responses carry `X-Legat-Server-Time` from the server clock and `X-Legat-Clock-Frozen` (`1` / `0`). The web client uses an offset for a normal ticking clock and an absolute instant for a frozen demo/test clock; `Date` remains a compatibility fallback |
 
 ### Guidance object
 
@@ -48,17 +48,17 @@ Three credential types (see [AUTH.md](AUTH.md) for configuration):
   instance administrator. No credential needed.
 - **Session cookie** (team mode): sign in via `POST /api/v1/auth/login` (LDAP) or
   the OIDC redirect flow (`/auth/oidc/start` → `/auth/oidc/callback`). The
-  `astree_session` cookie carries an opaque 256-bit token; only its SHA-256 hash is
+  `legat_session` cookie carries an opaque 256-bit token; only its SHA-256 hash is
   stored. Identity is rebuilt from memberships on every request, with
   **per-organisation roles**.
-- **API keys**: `Authorization: Bearer astree_k1_…`. The key's **scopes are its
+- **API keys**: `Authorization: Bearer legat_k1_…`. The key's **scopes are its
   permissions**, restricted to its organisations. Keys are shown **once** at
   creation; the server stores only a SHA-256 fingerprint. Expiry: **default 1 year,
   maximum 1 year**; immediate revocation; no escalation (a key cannot hold more
   rights than its creator or create a more powerful key).
 
 Browser-reachable writes additionally require a correct `Origin` header and
-`X-Astree-Request: 1` (anti-CSRF guards, SPEC §25); `Host` is verified against the
+`X-Legat-Request: 1` (anti-CSRF guards, SPEC §25); `Host` is verified against the
 allowed hosts. Cross-site requests are refused except top-level page navigation
 (which is what the OIDC callback relies on — no guard was weakened).
 
@@ -95,7 +95,7 @@ Format `domain:action`, restricted per organisation. The scopes
 `breaches:read` is unticked by default at
 creation (confidentiality warning, SPEC §18.5). For each write scope, the key carries
 a mode: **direct** or **approval**, and an approval location
-(`assistant_or_astree` default, or `astree_only` — both selectable in the key
+(`assistant_or_legat` default, or `legat_only` — both selectable in the key
 creation UI).
 
 **Roles** (team mode) map to scope sets: *reader* (organisation reads, exports,
@@ -183,7 +183,7 @@ Prefixes: `/api/v1/orgs/{orgId}/controller-records` and `…/processor-records`
 | GET | `…/notifications/{notificationId}/export` | `exports:*` — French CNIL dossier PDF |
 | GET / POST | `…/breaches/{id}/alerts` | `processor_alerts:prepare` |
 | GET | `/api/v1/orgs/{orgId}/alerts/{alertId}` | `processor_alerts:prepare` |
-| GET | `…/alerts/{alertId}/package` | `processor_alerts:prepare` — JSON `astree.processor-alert/v1` |
+| GET | `…/alerts/{alertId}/package` | `processor_alerts:prepare` — JSON `legat.processor-alert/v1` |
 | POST | `…/alerts/{alertId}/send` | `processor_alerts:record` |
 | GET | `…/alerts/{alertId}/export` | `exports:*` — alert PDF |
 
@@ -277,9 +277,9 @@ From `src/shared/limits.ts` and `src/server/config.ts`:
 | Audit snapshot | 64 KiB (capped before/after snapshots) |
 | Proposal TTL / pending per key | 7 days / 20 |
 | Idempotency record TTL | 24 h |
-| Rate limit | 120 requests / 60 s (configurable via `ASTREE_RATE_LIMIT_*`); login 10/min/IP |
+| Rate limit | 120 requests / 60 s (configurable via `LEGAT_RATE_LIMIT_*`); login 10/min/IP |
 | Export / import rows | 10 000 / 5 000 |
-| Demo clock | `2028-04-15T10:00:00Z` (`ASTREE_DEMO=1`) |
+| Demo clock | `2028-04-15T10:00:00Z` (`LEGAT_DEMO=1`) |
 | Content version | `2026.12.20-brand.1` |
 | Schema version | 6 (migrations `001`–`006`; next free migration `007`) |
 
@@ -291,33 +291,33 @@ curl -s http://127.0.0.1:4318/health
 curl -s http://127.0.0.1:4318/api/v1/meta
 
 # List organisations with an API key
-curl -s -H "Authorization: Bearer $ASTREE_KEY" \
+curl -s -H "Authorization: Bearer $LEGAT_KEY" \
   http://127.0.0.1:4318/api/v1/orgs
 
 # Team mode: sign in with LDAP, then use the session cookie
 curl -s -X POST -H "Content-Type: application/json" \
-  -H "Origin: https://astree.example.com" -H "X-Astree-Request: 1" \
+  -H "Origin: https://legat.example.com" -H "X-Legat-Request: 1" \
   -d '{"provider":"ldap","username":"jdupont","password":"…"}' \
-  -c cookies.txt https://astree.example.com/api/v1/auth/login
-curl -s -b cookies.txt https://astree.example.com/api/v1/auth/me
+  -c cookies.txt https://legat.example.com/api/v1/auth/login
+curl -s -b cookies.txt https://legat.example.com/api/v1/auth/me
 
 # Create a party (idempotent), then read it back with its ETag
-curl -s -X POST -H "Authorization: Bearer $ASTREE_KEY" \
+curl -s -X POST -H "Authorization: Bearer $LEGAT_KEY" \
   -H "Content-Type: application/json" -H "Idempotency-Key: $(uuidgen)" \
   -d '{"name":"Acme Hosting","types":["processor"],"country":"FR"}' \
   http://127.0.0.1:4318/api/v1/orgs/$ORG/parties
 
 # Update with optimistic concurrency
-curl -s -X PATCH -H "Authorization: Bearer $ASTREE_KEY" \
+curl -s -X PATCH -H "Authorization: Bearer $LEGAT_KEY" \
   -H "Content-Type: application/json" -H "If-Match: \"3\"" \
   -d '{"country":"BE"}' \
   http://127.0.0.1:4318/api/v1/orgs/$ORG/parties/$PARTY
 
 # Event stream for integrations (polling; there are no webhooks)
-curl -s -H "Authorization: Bearer $ASTREE_KEY" \
+curl -s -H "Authorization: Bearer $LEGAT_KEY" \
   "http://127.0.0.1:4318/api/v1/events?since=$CURSOR"
 ```
 
 Browser-originated writes additionally need `Origin` (allowed origin) and
-`X-Astree-Request: 1`; script clients using a Bearer key are exempt from the
+`X-Legat-Request: 1`; script clients using a Bearer key are exempt from the
 anti-CSRF header check.

@@ -13,7 +13,7 @@ const PROMPTS = [
   ['create-processor-record', 'Créer une fiche sous-traitant (art. 30.2)', 'Guide la création d’un brouillon ST par client et catégorie de traitement, avec contrat et clauses art. 28.3.'],
   ['declare-breach', 'Déclarer une violation', 'Guide la prise de connaissance, la qualification, le calcul ENISA, les décisions et la chronologie. Ne saisis aucune identité de victime.'],
   ['prepare-cnil-notification', 'Préparer la notification CNIL', 'Prépare un dossier toujours en français, avec les champs art. 33.3 et les éléments manquants. LEGAT n’envoie rien.'],
-  ['alert-controller', 'Alerter un responsable', 'Prépare un paquet par client avec uniquement les données de ce client, en PDF et JSON astree.processor-alert/v1.'],
+  ['alert-controller', 'Alerter un responsable', 'Prépare un paquet par client avec uniquement les données de ce client, en PDF et JSON legat.processor-alert/v1.'],
   ['diagnose-obligations', 'Diagnostiquer mes obligations', 'Explique les obligations calculées, leurs sources, leurs alertes et les critères WP248 confirmés.'],
   ['screen-dpia', 'Cribler un traitement pour l’AIPD', 'Applique dans l’ordre liste CNIL obligatoire, art. 35.3, liste d’exemption puis critères WP248. Ne réalise pas l’AIPD.'],
   ['explain-term', 'Expliquer un terme', 'Donne la définition légale, l’article, la source, l’explication simple, un exemple et un contre-exemple.'],

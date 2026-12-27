@@ -143,7 +143,7 @@ export function RegisterImportPanel({ orgId, onImported }: { orgId: string; onIm
 
 const COUNT_KEYS = ['parties', 'controllerRecords', 'processorRecords', 'breaches', 'notifications', 'processorAlerts'] as const;
 
-/** Import of a complete LEGAT organisation export (schema astree.organisation/v1). */
+/** Import of a complete LEGAT organisation export (schema legat.organisation/v1). */
 export function OrganisationImportPanel({ orgId, onImported }: { orgId: string; onImported: () => void }) {
   const { t, lang } = useI18n();
   const [content, setContent] = useState<string | null>(null);

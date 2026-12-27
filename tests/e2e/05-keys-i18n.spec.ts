@@ -12,7 +12,7 @@ const ORIGIN = 'http://127.0.0.1:4318';
 const API = `${ORIGIN}/api/v1`;
 const HEADERS = {
   Origin: ORIGIN,
-  'X-Astree-Request': '1',
+  'X-Legat-Request': '1',
   'Content-Type': 'application/json',
   'Accept-Language': 'fr',
 };
@@ -99,10 +99,10 @@ test.describe('API keys and bilingualism', () => {
 
     // The secret is displayed exactly once.
     await expect(dialog.getByText('Clé secrète — affichée une seule fois')).toBeVisible();
-    const secretCode = dialog.locator('code', { hasText: 'astree_k1_' });
+    const secretCode = dialog.locator('code', { hasText: 'legat_k1_' });
     await expect(secretCode).toBeVisible();
     const secretText = (await secretCode.textContent()) ?? '';
-    expect(secretText.startsWith('astree_k1_')).toBe(true);
+    expect(secretText.startsWith('legat_k1_')).toBe(true);
     await expect(dialog.getByText(/Copiez-la maintenant/)).toBeVisible();
     await dialog.getByRole('button', { name: 'Fermer' }).click();
 

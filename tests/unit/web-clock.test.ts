@@ -39,8 +39,8 @@ describe('web server clock', () => {
     vi.useFakeTimers();
     vi.setSystemTime(REAL_NOW);
     const { api, getServerNow } = await loadClientWithResponse({
-      'x-astree-server-time': new Date(SERVER_NOW).toISOString(),
-      'x-astree-clock-frozen': '1',
+      'x-legat-server-time': new Date(SERVER_NOW).toISOString(),
+      'x-legat-clock-frozen': '1',
     });
     await api.getInstance();
 

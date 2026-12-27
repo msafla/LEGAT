@@ -31,7 +31,7 @@ import {
  *   resolution, so membership changes and user disabling apply immediately,
  *   without waiting for logout.
  * - Instance administrators are designated by subject allowlist
- *   (`ASTREE_INSTANCE_ADMINS`, comma-separated `<provider>:<subject>` values,
+ *   (`LEGAT_INSTANCE_ADMINS`, comma-separated `<provider>:<subject>` values,
  *   e.g. `oidc:01H...` or `ldap:uid=admin,dc=example,dc=org`), loaded into
  *   `AuthConfig.instanceAdmins`.
  */
@@ -77,7 +77,7 @@ export type MeDto = {
 export type AuthServiceOptions = {
   /** Test doubles; defaults to the production registry built from config. */
   providers?: ProviderRegistry;
-  /** Subject allowlist (`<provider>:<subject>`); defaults to ASTREE_INSTANCE_ADMINS. */
+  /** Subject allowlist (`<provider>:<subject>`); defaults to LEGAT_INSTANCE_ADMINS. */
   instanceAdmins?: string[];
 };
 

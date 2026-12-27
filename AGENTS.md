@@ -50,7 +50,7 @@ changing anything.** In case of conflict, SPEC.md wins; record minor choices in
 | `content/` | Versioned legal and didactic content + offline sources (see [docs/CONTENT.md](docs/CONTENT.md)) |
 | `tests/` | `unit`, `integration`, `security`, `mcp`, `content`, `e2e` (Playwright), `reference/pdf/` (17 fixtures / 67 PNG + manifest) |
 | `scripts/` | `dev.ts`, `demo-data.ts`, `seed-demo.ts`, `reset-demo.ts`, `diagnose.mjs`, `capture-screenshots.mjs`, `capture-pdf.ts`, `generate-api-client.ts`, `prepare-e2e.mjs`, `copy-assets.mjs`, `healthcheck.mjs`, `mcp-stdio.sh` |
-| `deploy/` | `astree.env.example`, `compose.public.yaml` (Caddy + auth) |
+| `deploy/` | `legat.env.example`, `compose.public.yaml` (Caddy + auth) |
 | `docs/brand/` | Logo/symbol SVG, favicon, brand README |
 | `docs/BACKUPS.md` | Disk/volume encryption, key management, backup and restore runbook |
 | `docs/VERIFICATION.md` | Dated local verification evidence; `docs/screenshots/` contains README selections and the complete 88-PNG reference set |
@@ -69,7 +69,7 @@ State verified 2026-12-22 on Node 24.21.0 (re-run before relying on them):
 | `npm run smoke` | **green** | **2 dependency tests**: static route discovery through glob + real XLSX write/read through archiver/uuid |
 | `npm run test:e2e` | **green** | **15 Playwright tests** in `tests/e2e/` (pretest:e2e builds first), including members CRUD and account administration |
 | `npm run build` | **green** | typecheck + Vite web build + esbuild API/MCP bundle + asset copy |
-| `npm start` | works | Serves `dist/server/index.js` on port **4318**; automatic backup at startup then every `ASTREE_BACKUP_INTERVAL_MS` |
+| `npm start` | works | Serves `dist/server/index.js` on port **4318**; automatic backup at startup then every `LEGAT_BACKUP_INTERVAL_MS` |
 | `npm run mcp` | works after build | MCP stdio server (`dist/mcp/server.js`) |
 | `npm run dev` / `dev:demo` | works | `scripts/dev.ts` (demo variant freezes the clock) |
 | `npm run seed:demo` / `demo:reset` | works, live-tested | Seed/reset/reseed the demo dataset; reset is protected by the `demo-seed.json` marker |
@@ -87,15 +87,15 @@ configured and statically validated, but its LEGAT CI run remains pending.
 
 ## Runtime facts
 
-- Port **4318**, loopback `127.0.0.1` by default; `ASTREE_LISTEN_HOST=0.0.0.0` inside
+- Port **4318**, loopback `127.0.0.1` by default; `LEGAT_LISTEN_HOST=0.0.0.0` inside
   Docker. CENTURION uses 4317; both tools must coexist on one machine.
-- All environment variables are prefixed **`ASTREE_`**. The implemented list lives in
+- All environment variables are prefixed **`LEGAT_`**. The implemented list lives in
   `src/server/config.ts`; the definitive documentation is
   [docs/AUTH.md](docs/AUTH.md) and [docs/MAINTENANCE.md](docs/MAINTENANCE.md).
-- Data directory: SQLite base `astree.sqlite`, `backups/`, instance lock
+- Data directory: SQLite base `legat.sqlite`, `backups/`, instance lock
   `<dataDir>.lock` (sibling of the data dir — keep it writable).
-- Schema version **7** (`CURRENT_SCHEMA_VERSION` in `src/server/db/migrate.ts`; next free migration **008**). Sessions have sliding idle expiry capped by `ASTREE_SESSION_ABSOLUTE_MS` (default 12 h, migration 005). Proposals preserve the self-declared MCP client label internally for audit (migration 006). Account administration needed no migration.
-- Demo mode: `ASTREE_DEMO=1` freezes the clock at `2028-04-15T10:00:00Z`
+- Schema version **7** (`CURRENT_SCHEMA_VERSION` in `src/server/db/migrate.ts`; next free migration **008**). Sessions have sliding idle expiry capped by `LEGAT_SESSION_ABSOLUTE_MS` (default 12 h, migration 005). Proposals preserve the self-declared MCP client label internally for audit (migration 006). Account administration needed no migration.
+- Demo mode: `LEGAT_DEMO=1` freezes the clock at `2028-04-15T10:00:00Z`
   (`DEMO_CLOCK` in `src/shared/limits.ts`). Dataset **demo-v2** includes four
   memberships across three fictitious users. Demo **IDs are server-generated, not
   deterministic**; data/timestamps are deterministic; `demo-seed.json` protects reset.
@@ -150,8 +150,8 @@ source URL, consultation date, version, verbatim citation where applicable, and 
 ### Work on the MCP server
 
 - The adapter (`src/mcp/`) talks to the backend **only over loopback HTTP**
-  (`ASTREE_MCP_BACKEND_URL` must be loopback) with an Assistant IA key
-  (`ASTREE_MCP_API_KEY`). The key's scopes **are** the MCP permissions.
+  (`LEGAT_MCP_BACKEND_URL` must be loopback) with an Assistant IA key
+  (`LEGAT_MCP_API_KEY`). The key's scopes **are** the MCP permissions.
 - Owner-arbitrated 2026-12-19: `instance.get` uses `organisations:read`;
   `instance.update` / `organisations.create` use `organisations:write` and the
   key's direct/approval mode. Do not invent `instance:*` scopes or change HTTP
@@ -179,9 +179,9 @@ source URL, consultation date, version, verbatim citation where applicable, and 
 
 ## Git and publication in this environment
 
-- **No remote, push, tag or release is authorized by default.** Local Git
-  initialization/commit also requires explicit task authorization; a local commit
-  is not public availability. For any Git work, use **`git.exe`** (Git for
+- Remote: **`https://github.com/msafla/LEGAT`** (`origin`), **public** since
+  2026-12-27. Anything pushed is visible to everyone at once. **No push, tag or
+  release is authorized by default**; each needs an explicit request. For any Git work, use **`git.exe`** (Git for
   Windows, `/mnt/c/Program Files/Git/cmd/git.exe`), which carries the GitHub
   authentication via Git Credential Manager; the WSL `git` and `gh` are not
   authenticated here. Never extract credentials from Git Credential Manager.

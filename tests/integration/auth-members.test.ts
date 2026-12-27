@@ -54,17 +54,17 @@ const SECOND_SUBJECT = 'uid=kdoe,dc=example,dc=test';
 const SECOND_PASSWORD = 'fictive-pass-2';
 
 const LDAP_ENV = {
-  ASTREE_AUTH_PROVIDERS: 'ldap',
-  ASTREE_LDAP_URL: 'ldaps://ldap.example.test:636/dc=example,dc=test?uid',
-  ASTREE_SESSION_IDLE_MS: '3600000',
+  LEGAT_AUTH_PROVIDERS: 'ldap',
+  LEGAT_LDAP_URL: 'ldaps://ldap.example.test:636/dc=example,dc=test?uid',
+  LEGAT_SESSION_IDLE_MS: '3600000',
 };
 
 const OIDC_ENV = {
-  ASTREE_AUTH_PROVIDERS: 'oidc',
-  ASTREE_OIDC_ISSUER: 'https://idp.example.test',
-  ASTREE_OIDC_CLIENT_ID: 'astree-fictive-client',
-  ASTREE_OIDC_CLIENT_SECRET: 'fictive-secret',
-  ASTREE_SESSION_IDLE_MS: '3600000',
+  LEGAT_AUTH_PROVIDERS: 'oidc',
+  LEGAT_OIDC_ISSUER: 'https://idp.example.test',
+  LEGAT_OIDC_CLIENT_ID: 'legat-fictive-client',
+  LEGAT_OIDC_CLIENT_SECRET: 'fictive-secret',
+  LEGAT_SESSION_IDLE_MS: '3600000',
 };
 
 type MutableClock = Clock & { advance(ms: number): void };
@@ -166,9 +166,9 @@ async function createWiredContext(
   env: Record<string, string>,
   options: { providers?: ProviderRegistry; instanceAdmins?: string[] } = {},
 ): Promise<WiredContext> {
-  const dir = mkdtempSync(join(tmpdir(), 'astree-auth-test-'));
+  const dir = mkdtempSync(join(tmpdir(), 'legat-auth-test-'));
   const clock = mutableClock(TEST_NOW);
-  const config = loadConfig({ ASTREE_DATA_DIR: dir, ...env });
+  const config = loadConfig({ LEGAT_DATA_DIR: dir, ...env });
   const runtime = createRuntime(config, clock);
   const service = createAuthService(runtime, options);
   // Real production wiring: buildApp resolves the session cookie through the
@@ -194,8 +194,8 @@ async function createLocalMemberContext(): Promise<TestContext> {
 }
 
 async function createEnabledKeyContext(): Promise<TestContext> {
-  const dir = mkdtempSync(join(tmpdir(), 'astree-test-'));
-  const config = loadConfig({ ASTREE_DATA_DIR: dir, ...LDAP_ENV });
+  const dir = mkdtempSync(join(tmpdir(), 'legat-test-'));
+  const config = loadConfig({ LEGAT_DATA_DIR: dir, ...LDAP_ENV });
   const runtime = createRuntime(config, fixedClock(TEST_NOW));
   const app = await buildApp({ config, runtime });
   return {
@@ -224,7 +224,7 @@ function track<T extends { close(): Promise<void> }>(context: T): T {
 const DELETE_HEADERS = {
   host: HEADERS.host,
   origin: HEADERS.origin,
-  'x-astree-request': '1',
+  'x-legat-request': '1',
 };
 
 afterEach(async () => {
@@ -1217,7 +1217,7 @@ describe('membership authorization with API keys (auth enabled)', () => {
     expect(anonymous.statusCode).toBe(401);
     expect(anonymous.json().code).toBe('authentication_required');
 
-    const badKey = await app.inject({ method: 'GET', url, headers: bearer('astree_k1_wrong') });
+    const badKey = await app.inject({ method: 'GET', url, headers: bearer('legat_k1_wrong') });
     expect(badKey.statusCode).toBe(401);
     expect(badKey.json().code).toBe('invalid_api_key');
 

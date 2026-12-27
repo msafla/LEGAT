@@ -43,7 +43,7 @@ describe('MCP export and backup operations', () => {
       payload: { operation: 'organisations.export', arguments: { orgId: org.id } },
     });
     expect(organisation.statusCode).toBe(200);
-    expect(organisation.json().result.schema).toBe('astree.organisation/v1');
+    expect(organisation.json().result.schema).toBe('legat.organisation/v1');
 
     const csv = await app.inject({
       method: 'POST', url: '/api/v1/mcp/dispatch', headers: bearer(secret),
@@ -131,7 +131,7 @@ describe('MCP export and backup operations', () => {
     const { app, runtime } = context;
     const org = await createOrganisation(app);
     const secret = await createKey(app, org.id, ['backups:create'], [
-      { scope: 'backups:create', mode: 'approval', location: 'astree_only' },
+      { scope: 'backups:create', mode: 'approval', location: 'legat_only' },
     ]);
     const before = await app.inject({ method: 'GET', url: '/api/v1/backups', headers: HEADERS });
     expect(before.json().items).toEqual([]);
@@ -147,7 +147,7 @@ describe('MCP export and backup operations', () => {
     const proposal = dispatched.json().proposal;
     expect(proposal.orgId).toBeNull();
     expect(proposal.state).toBe('pending');
-    expect(proposal.location).toBe('astree');
+    expect(proposal.location).toBe('legat');
     const pending = await app.inject({ method: 'GET', url: '/api/v1/backups', headers: HEADERS });
     expect(pending.json().items).toEqual([]);
 

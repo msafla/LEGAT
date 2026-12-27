@@ -47,7 +47,7 @@ const MESSAGES: Record<string, { fr: string; en: string }> = {
   host_not_allowed: { fr: 'Hôte non autorisé', en: 'Host not allowed' },
   origin_not_allowed: { fr: 'Origine non autorisée', en: 'Origin not allowed' },
   origin_required: { fr: 'Origine requise pour cette mutation', en: 'Origin required for this mutation' },
-  request_header_required: { fr: 'En-tête X-Astree-Request: 1 requis', en: 'X-Astree-Request: 1 header required' },
+  request_header_required: { fr: 'En-tête X-Legat-Request: 1 requis', en: 'X-Legat-Request: 1 header required' },
   cross_site_forbidden: { fr: 'Requête intersite refusée', en: 'Cross-site request forbidden' },
   authentication_required: { fr: 'Authentification requise', en: 'Authentication required' },
   invalid_api_key: { fr: 'Clé API invalide, expirée ou révoquée', en: 'Invalid, expired or revoked API key' },

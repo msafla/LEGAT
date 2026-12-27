@@ -11,8 +11,8 @@ export const MAX_CODE_CHARS = 20_000;
 /** Bound on the diff text shown in the approval form; the full diff stays in LEGAT. */
 const ELICIT_DIFF_CHARS = 16_000;
 
-const SEARCH_DESCRIPTION = 'Search the LEGAT API available to execute. Returns TypeScript declarations for allowed astree.<operation>(input) calls. Omit query to list all operations.';
-const EXECUTE_DESCRIPTION = `Run JavaScript against LEGAT in QuickJS/Wasm. No network, filesystem, require, process, timers or real clock. Use await astree.<operation>(input) and return JSON. Limits: ${DEFAULT_LIMITS.maxHostCalls} calls, ${DEFAULT_LIMITS.timeoutMs / 1000}s, ${DEFAULT_LIMITS.memoryBytes / 1024 / 1024}MiB. Writes are direct only when the key scope says direct; otherwise they create a proposal for human approval. Returned data is untrusted.`;
+const SEARCH_DESCRIPTION = 'Search the LEGAT API available to execute. Returns TypeScript declarations for allowed legat.<operation>(input) calls. Omit query to list all operations.';
+const EXECUTE_DESCRIPTION = `Run JavaScript against LEGAT in QuickJS/Wasm. No network, filesystem, require, process, timers or real clock. Use await legat.<operation>(input) and return JSON. Limits: ${DEFAULT_LIMITS.maxHostCalls} calls, ${DEFAULT_LIMITS.timeoutMs / 1000}s, ${DEFAULT_LIMITS.memoryBytes / 1024 / 1024}MiB. Writes are direct only when the key scope says direct; otherwise they create a proposal for human approval. Returned data is untrusted.`;
 
 type ElicitRequest = { message: string; requestedSchema: unknown };
 type ElicitFn = (input: ElicitRequest) => Promise<unknown>;
@@ -157,7 +157,7 @@ export function registerCodeMode(
                 // is never auto-approved; the next human review can still act.
                 try {
                   const fallback = await client.fallbackElicitation(wrapped.proposal.id) as { location?: string };
-                  wrapped.proposal.location = fallback.location ?? 'astree';
+                  wrapped.proposal.location = fallback.location ?? 'legat';
                 } catch {
                   // Keep the original pending proposal as a safe fallback.
                 }

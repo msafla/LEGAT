@@ -80,7 +80,7 @@ async function main(): Promise<void> {
   }
 
   const manifest: PdfReferenceManifest = {
-    schema: 'astree.pdf-references/v1',
+    schema: 'legat.pdf-references/v1',
     generatedBy: 'npm run capture:pdf (scripts/capture-pdf.ts)',
     note: 'Deliberate regeneration only. tests/integration/pdf-visual.test.ts never updates references; run this script explicitly after a reviewed template change.',
     contentVersion: contentVersion(),

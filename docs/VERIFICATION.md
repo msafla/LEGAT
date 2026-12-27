@@ -1,11 +1,17 @@
-# Local verification evidence — 2026-12-19 to 2026-12-22
+# Local verification evidence — 2026-12-19 to 2026-12-27
 
 This record covers the local, pre-release verification of LEGAT `0.1.0`.
 Sections 1–18 retain earlier dated history; section 19 records the LEGAT display
 rename and the regeneration of every launch visual.
-Section 20 is the current state: 283 tests, 15 E2E, 101 operations, schema v7.
+Section 21 is the current state, after the full `legat` rename. Section 20: 283 tests, 15 E2E, 101 operations, schema v7.
 It is **not** a GitHub Actions result, a release approval, or a publication.
-No push, tag, release, public repository, GHCR image or `GH_TOKEN` was used.
+
+> **Names.** On 2026-12-27 every identifier was renamed to `legat`. Sections 1–20
+> were recorded under earlier working names and are shown here with the current
+> ones: file names, image tags and log paths in them differ from the originals.
+> Hashes and results were not changed.
+
+No tag, release, GHCR image or `GH_TOKEN` was used.
 At the pre-commit documentation freeze in sections 17–18, the directory had not
 yet been initialized as a Git repository. The resulting HEAD and any post-commit
 clone evidence are deliberately not embedded in this file; they are reported at
@@ -41,7 +47,7 @@ handoff after they actually exist.
 | OpenAPI / schema | 97 contract operations; SQLite schema **v4** (migrations 001–004) |
 | Demo cycle | `seed → reset --seed → reset` passed with exit 0 |
 
-The final main-tree run is logged locally in `/tmp/astree-final-check-v4.log`.
+The final main-tree run is logged locally in `/tmp/legat-final-check-v4.log`.
 The tests include normal ticking and explicitly frozen browser-clock regressions,
 MCP catalog/dispatch parity, instance proposals, migration v3 → v4, security and
 content suites.
@@ -51,7 +57,7 @@ content suites.
 - Full `npm audit --json`: **7 moderate, 0 high, 0 critical**.
 - Production `npm audit --omit=dev --json`: **7 moderate, 0 high, 0 critical**.
   These are point-in-time results, not a claim that the tree is vulnerability-free.
-- `gitleaks detect --source /mnt/c/Workspace/astree --no-git --no-banner --redact
+- `gitleaks detect --source <repository> --no-git --no-banner --redact
   --exit-code 1 --max-target-megabytes 20`: **exit 0, no leaks found** after the
   final source/documentation changes. The deliberately fictitious code-mode fixture
   is marked `gitleaks:allow`.
@@ -59,12 +65,12 @@ content suites.
 
 ## 3. Docker, Trivy and hardened runtime
 
-- `docker build -t astree:ci .`: **exit 0**. Local image ID/digest:
+- `docker build -t legat:ci .`: **exit 0**. Local image ID/digest:
   `sha256:584ab4ccfa3b4d7c90875d0b087510cacf7ba65cf6f991b7061ab5ee51be00ca`.
   The image remains local and was never pushed. It was built after the final
   runtime/code changes; subsequent edits were documentation and reference PNGs only.
 - Trivy via `aquasec/trivy:latest image --scanners vuln,secret --severity
-  HIGH,CRITICAL --ignore-unfixed --exit-code 1 astree:ci`: **exit 0**. The selected
+  HIGH,CRITICAL --ignore-unfixed --exit-code 1 legat:ci`: **exit 0**. The selected
   report contains no HIGH/CRITICAL finding under the CI `ignore-unfixed` policy;
   the secret scanner is clean. This does not erase the separate npm audit moderates.
 - A public HTTPS URL without authentication was refused at startup (exit 1).
@@ -75,12 +81,12 @@ content suites.
     `no-new-privileges`, pids limit and tmpfs `/tmp`;
   - application code could not be modified by the runtime user;
   - MCP stdio `initialize` and `tools/list` both succeeded.
-- The verification container and its volume were removed afterward; `astree:ci`
+- The verification container and its volume were removed afterward; `legat:ci`
   was retained locally for review.
 
 ## 4. Fresh-copy preflight
 
-A clean copy was made at `/tmp/astree-preflight-final`, excluding `node_modules`,
+A clean copy was made at `/tmp/legat-preflight-final`, excluding `node_modules`,
 `dist`, instance data, test results, captures and Git metadata. The following all
 passed sequentially with exit 0:
 
@@ -139,16 +145,16 @@ records `engine: "chromium"` and a rendering note in the reference manifest.
 
 The first capture comparison exposed a real bug: the browser used the transport
 `Date` header, so demo countdowns followed the real 2026 clock instead of the
-frozen 2028 demo clock. The server now emits `X-Astree-Server-Time` from its
-injectable clock and `X-Astree-Clock-Frozen` (`1` / `0`). The client uses an offset
+frozen 2028 demo clock. The server now emits `X-Legat-Server-Time` from its
+injectable clock and `X-Legat-Clock-Frozen` (`1` / `0`). The client uses an offset
 for a normal clock and an absolute instant for a frozen clock.
 
 Verification includes unit regressions for both modes, an integration assertion on
 the headers, and a live demo response containing:
 
 ```text
-x-astree-server-time: 2028-04-15T10:00:00.000Z
-x-astree-clock-frozen: 1
+x-legat-server-time: 2028-04-15T10:00:00.000Z
+x-legat-clock-frozen: 1
 Date: <real transport time>
 ```
 
@@ -172,7 +178,7 @@ for the 48-hour client deadline), rather than roughly 484 days.
   MCP idempotency-channel limits are recorded in §15 and `DECISIONS.md`.
 - MCP auto-acceptance is still not detected or distinguishable from a human answer,
   and the preserved client label is self-declared. Trace persistence was fixed in
-  §13; use `astree_only` for sensitive writes.
+  §13; use `legat_only` for sensitive writes.
 - Stop points **A and B still require explicit human validation**. This document
   supplies evidence only; it does not authorize publication or release.
 
@@ -193,9 +199,9 @@ captures were **not** re-run for this update.
 | Cookie consistency | Cookie re-issue occurs only on an idle slide; Max-Age is bounded by the remaining effective lifetime; HttpOnly/SameSite=Lax/Secure attributes are preserved |
 | Revocation | `destroyUserSessions` revoked both sessions of one fictitious user and left another user's session valid |
 | Migration 005 | A real v4 database was upgraded; existing sessions were backfilled at `created_at + 12 h`, stale-session refusal and `foreign_key_check` passed |
-| Environment example | Consumed variables are documented in `docs/AUTH.md` §4.1 and added to `deploy/astree.env.example`; unsupported legacy names are comments only and listed in §4.2 |
+| Environment example | Consumed variables are documented in `docs/AUTH.md` §4.1 and added to `deploy/legat.env.example`; unsupported legacy names are comments only and listed in §4.2 |
 
-`ASTREE_SESSION_ABSOLUTE_MS` defaults to **43,200,000 ms (12 h)** and rejects
+`LEGAT_SESSION_ABSOLUTE_MS` defaults to **43,200,000 ms (12 h)** and rejects
 non-positive/non-integer values. No LDAP/OIDC group or email role mapping was
 implemented: that would change the authorisation model and remains a major human
 arbitration. No push, tag, release or publication was performed.
@@ -285,7 +291,7 @@ capture toolchain is Node **24.24.0**, `takumi-pdf` **0.15.0**, `pdfjs-dist`
 A real `dist/server/index.js` server ran under Node 24 with a disposable data
 directory and schema **v5** / content **2026.12.19**. The first container attempt
 used loopback-only listening and was unreachable through Docker's published port;
-it was discarded. The successful run used `ASTREE_LISTEN_HOST=0.0.0.0`, matching
+it was discarded. The successful run used `LEGAT_LISTEN_HOST=0.0.0.0`, matching
 the production Dockerfile, bound only to host `127.0.0.1:4318`.
 
 Scenario, using fictive data only:
@@ -331,10 +337,10 @@ without strengthening the approval guards:
   the original `proposal.create` audit. Missing labels remain NULL and are reported
   as `unknown`; the public `ProposalDto` is unchanged.
 - Elicitation approval/rejection and fallback reuse the stored label. A human
-  ASTRÉE MS approval keeps the human UI actor on `proposal.approve` and the original
+  LEGAT approval keeps the human UI actor on `proposal.approve` and the original
   MCP client on the business mutation.
 - New `tests/integration/mcp-elicitation-audit.test.ts` passed **3/3** tests:
-  auto-accepted elicitation, human ASTRÉE MS approval, and fallback. The migration
+  auto-accepted elicitation, human LEGAT approval, and fallback. The migration
   test also proved a v3 proposal retains its row and backfills `legacy-mcp-client`.
 - Focused verification passed **20 tests in 5 files**. The full `npm run check`
   then passed **241 tests in 26 files** (typecheck + Biome included), and
@@ -353,16 +359,16 @@ tag, release or publication was performed.
   negative control that changed the published ink/surface ratio from 18.88 to
   18.87 was rejected with exit 1.
 - **Ignore rules**: in a disposable clone used only as a Git fixture,
-  `git check-ignore` proved that `data/e2e/astree.sqlite` is ignored by
+  `git check-ignore` proved that `data/e2e/legat.sqlite` is ignored by
   `/data/*`, `data/.gitkeep` is not ignored, and the root-anchored rule does not
-  leak into `src/data/example.ts`. No ASTRÉE MS Git repository was initialized.
+  leak into `src/data/example.ts`. No LEGAT Git repository was initialized.
 - **Preflight**: `bash -n scripts/repo-preflight.sh` passed, and **actionlint
   1.7.12** accepted both `check.yml` and `release.yml`. The clone/checkout
   mechanics passed against the existing release-hardening-kit repository at HEAD
   `dcccb0948036f5cc1bf074d0695caa370a165baa`, with install/check/build replaced
   by no-op commands, including a second pass from a **detached HEAD** like the
   one used by `actions/checkout`. This validates the script mechanics only: it is **not** an
-  ASTRÉE MS fresh-clone preflight and not a GitHub Actions result. The new
+  LEGAT fresh-clone preflight and not a GitHub Actions result. The new
   `repo-preflight` CI job remains to be executed on the private repository.
 - **Versioned UI evidence**: the exact **78 PNGs** from the original reference
   campaign were copied to `docs/screenshots/reference/`. The portable manifest
@@ -405,10 +411,10 @@ publication, release or legal-content verification.
 | OpenAPI / schema | **100 operations** (97 + three account operations); SQLite schema remains **v6**, next migration **007** |
 | Demo seed | `demo-v2` seeded through the real API with Node **24.24.0**: two organisations, four memberships and three unique fictitious users; server-generated IDs and a valid `demo-seed.json` marker |
 
-Logs: `/tmp/astree-check-accounts-members.log` and
-`/tmp/astree-e2e-accounts-members.log`. A final
+Logs: `/tmp/legat-check-accounts-members.log` and
+`/tmp/legat-e2e-accounts-members.log`. A final
 `gitleaks detect --no-git --no-banner --redact --exit-code 1 --max-target-megabytes 20`
-also exited **0 — no leaks found** (`/tmp/astree-gitleaks-accounts-members.log`).
+also exited **0 — no leaks found** (`/tmp/legat-gitleaks-accounts-members.log`).
 The instance-update revision/ETag fix is
 covered by the MCP revision tests. The key UI now warns when an Assistant IA key
 selects `organisations:write`, and hides `accounts:*` for that key type; server
@@ -421,29 +427,24 @@ reference campaign, fresh-clone CI and stop points A/B were **not** re-run for
 this update and remain subject to their earlier stated limits. No Git
 initialization, commit, push, tag, release or publication was performed.
 
-## 16. ASTRÉE MS CONSULTING rename and 86-PNG UI references — 21:23–21:27 UTC update
+## 16. LEGAT rename and 86-PNG UI references — 21:23–21:27 UTC update
 
-The owner selected **`astree_ms_consulting`** / **ASTRÉE MS CONSULTING**, with
-**ASTRÉE MS** as the short header form. This is a local pre-release rename, not
-legal name clearance or stop-point-A approval. Technical/wire identifiers remain
-unchanged (`ASTREE_*`, `X-Astree-*`, cookie/key/storage names, MCP values,
-`AstreeError`, versioned schemas, data directory and demo marker). Every
-published migration remained byte-identical to the pre-rename backup. Content
-version is **`2026.12.19-brand.1`**; offline legal sources and verification
-statuses were not changed.
+This section records an earlier change of the product name, before LEGAT was
+chosen. Technical identifiers and migrations did not change at that time. Content
+version was **`2026.12.19-brand.1`**.
 
 | Check | Result |
 | --- | --- |
-| Typecheck / lint | Passed under Node **24.21.0** (`/opt/node24/bin`); Biome checked 177 files. Log `/tmp/astree-rename-typecheck.log` |
-| Production build | Passed under Node **24.21.0**; Vite retained its existing >500 kB chunk warning. Log `/tmp/astree-rename-build.log` |
-| PDF regeneration | **17 fixtures / 67 pages** passed. Log `/tmp/astree-rename-capture-pdf.log` |
-| Targeted PDF/MCP/content | **37/37 tests in 4 files** passed: 21 PDF-visual, 4 MCP-export and 12 content tests. Log `/tmp/astree-targeted-brand-tests.log` |
+| Typecheck / lint | Passed under Node **24.21.0** (`/opt/node24/bin`); Biome checked 177 files. Log `/tmp/legat-rename-typecheck.log` |
+| Production build | Passed under Node **24.21.0**; Vite retained its existing >500 kB chunk warning. Log `/tmp/legat-rename-build.log` |
+| PDF regeneration | **17 fixtures / 67 pages** passed. Log `/tmp/legat-rename-capture-pdf.log` |
+| Targeted PDF/MCP/content | **37/37 tests in 4 files** passed: 21 PDF-visual, 4 MCP-export and 12 content tests. Log `/tmp/legat-targeted-brand-tests.log` |
 | PDF visual sample | Controller record FR pages 1 and 4 and CNIL notification FR page 1 reviewed: new signature/content version legible, no clipping observed; not a manual review of all 67 pages |
-| UI capture | **86/86 PNGs**, Chromium **153.0.8010.12**, explicit documented fallback; 18 screens × FR/EN × 1x/2x = 72 combinations, with ordered long-page tiles. Log `/tmp/astree-rename-capture-ui.log` |
+| UI capture | **86/86 PNGs**, Chromium **153.0.8010.12**, explicit documented fallback; 18 screens × FR/EN × 1x/2x = 72 combinations, with ordered long-page tiles. Log `/tmp/legat-rename-capture-ui.log` |
 | UI independent integrity | **86/86** unique files; byte sizes, SHA-256, PNG signatures and dimensions valid; no edge above 4096 px |
 | UI visual sample | Onboarding, dashboard, controller records, first DPIA tile and keys in FR; members and accounts in FR and EN. Short brand did not overlap navigation; no clipping observed in the reviewed images. Not every tile was manually reviewed |
-| Reference promotion | The reviewed campaign deliberately replaced the old 78-PNG set (backup retained at `/tmp/astree-ui-reference-before-rename`); portable `outDir` is `docs/screenshots/reference`; four README selections updated |
-| Reference integrity tests | **3/3 passed**, including all 86 hashes/bytes/dimensions and README byte identity. Log `/tmp/astree-screenshot-references-86.log` |
+| Reference promotion | The reviewed campaign deliberately replaced the old 78-PNG set (backup retained at `/tmp/legat-ui-reference-before-rename`); portable `outDir` is `docs/screenshots/reference`; four README selections updated |
+| Reference integrity tests | **3/3 passed**, including all 86 hashes/bytes/dimensions and README byte identity. Log `/tmp/legat-screenshot-references-86.log` |
 
 The five real FR 2x images selected for the local LinkedIn draft were copied to
 `post/captures/`; `record-dpia.png` is explicitly the **first ordered tile** of
@@ -456,17 +457,17 @@ performed for this update.
 
 | Check | Result |
 | --- | --- |
-| Full source gate | `npm run check` passed under Node **24.21.0**: typecheck + Biome + **252 tests in 29 files**. Log `/tmp/astree-rename-full-check.log` |
-| E2E / build | `npm run test:e2e` passed: production build, **100 generated contract operations**, then **10/10 Playwright tests**. Log `/tmp/astree-rename-full-e2e.log` |
-| Brand contrast | `npm run check:contrast` passed all **11 published pairs**, exact DESIGN.md ratios and forbidden-combination controls. Log `/tmp/astree-rename-contrast.log` |
-| npm audits | Full and production audits both exited 0 with **0 vulnerabilities** (info/low/moderate/high/critical all 0). Logs `/tmp/astree-audit-prod-rename.log`, `/tmp/astree-audit-full-rename.json` |
-| Local image | `astree_ms_consulting:ci-local`, linux/**amd64**, OCI index ID `sha256:7eb012029f2e2a7c78547fe7178380eab9d5528e058c2248bae6e095c368be77`; clean Docker-build `npm ci` installed **606 packages** with 0 vulnerabilities. No arm64 or published image is claimed |
-| Docker hardening | Public HTTPS URL without auth refused (exit 1); health returned schema **v6** and content **`2026.12.19-brand.1`**; foreign Host **403**; UID **65532:65532**, read-only rootfs, cap-drop ALL, no-new-privileges, pids 128; code not writable; fictitious organisation persisted after restart; healthcheck healthy; MCP initialize/tools-list passed. Disposable container and volume were removed. Log `/tmp/astree-docker-rename.log` |
-| Trivy | **0.76.2**, report created `2026-12-19T21:37:06Z`: Debian 13.8 and Node results contain **0 HIGH/CRITICAL entries after `--ignore-unfixed`** and **0 secrets**. This is 0 fixable HIGH/CRITICAL under the dated policy, not proof that no unfixed/lower-severity issue exists. Report `/tmp/astree-trivy-rename.json`; summary `/tmp/astree-trivy-rename-summary.log` |
-| SBOM | CycloneDX **1.7**, **362 components**, generated locally by Trivy 0.76.2 at `2026-12-19T21:37:09Z`; serial `urn:uuid:5fef62d1-c29c-40c7-b4c7-fc1031f2465f`. File `/tmp/astree-sbom-rename.cdx.json`. Not signed and not a release attestation |
-| Secrets scan | `gitleaks detect --no-git --redact --exit-code 1 --max-target-megabytes 20` exited 0, **no leaks found** (about 8.73 MB scanned at this pass). Log `/tmp/astree-gitleaks-rename.log`; section 18 records the final preflight rerun |
-| Local LinkedIn draft | Forge brand/post/carousel/preview controls passed. `post/carousel/astree-ms-consulting-carrousel.pdf`: **9 pages**, SHA-256 `843eac4608830019f6ecaf8e0c6f449de54af9be3ea0bb31dd3097e8f4f984d1`; 9 PNG at **1080×1350**; preview **1280×640**; FR **2 234** / EN **2 024** characters; 9 alt texts. Log `/tmp/astree-forge-launch-final-local.log` |
-| Launch visual/integrity review | Cover, capture slide 3, evidence slide 8, final slide 9 and social preview reviewed after the final local regeneration; all 9 slides had also been reviewed during draft passes. Delivered files are byte-identical to the reviewed forge outputs; dimensions/PDF page count/alt count/repository URLs validated. Log `/tmp/astree-post-final-local-validation.log` |
+| Full source gate | `npm run check` passed under Node **24.21.0**: typecheck + Biome + **252 tests in 29 files**. Log `/tmp/legat-rename-full-check.log` |
+| E2E / build | `npm run test:e2e` passed: production build, **100 generated contract operations**, then **10/10 Playwright tests**. Log `/tmp/legat-rename-full-e2e.log` |
+| Brand contrast | `npm run check:contrast` passed all **11 published pairs**, exact DESIGN.md ratios and forbidden-combination controls. Log `/tmp/legat-rename-contrast.log` |
+| npm audits | Full and production audits both exited 0 with **0 vulnerabilities** (info/low/moderate/high/critical all 0). Logs `/tmp/legat-audit-prod-rename.log`, `/tmp/legat-audit-full-rename.json` |
+| Local image | `legat:ci-local`, linux/**amd64**, OCI index ID `sha256:7eb012029f2e2a7c78547fe7178380eab9d5528e058c2248bae6e095c368be77`; clean Docker-build `npm ci` installed **606 packages** with 0 vulnerabilities. No arm64 or published image is claimed |
+| Docker hardening | Public HTTPS URL without auth refused (exit 1); health returned schema **v6** and content **`2026.12.19-brand.1`**; foreign Host **403**; UID **65532:65532**, read-only rootfs, cap-drop ALL, no-new-privileges, pids 128; code not writable; fictitious organisation persisted after restart; healthcheck healthy; MCP initialize/tools-list passed. Disposable container and volume were removed. Log `/tmp/legat-docker-rename.log` |
+| Trivy | **0.76.2**, report created `2026-12-19T21:37:06Z`: Debian 13.8 and Node results contain **0 HIGH/CRITICAL entries after `--ignore-unfixed`** and **0 secrets**. This is 0 fixable HIGH/CRITICAL under the dated policy, not proof that no unfixed/lower-severity issue exists. Report `/tmp/legat-trivy-rename.json`; summary `/tmp/legat-trivy-rename-summary.log` |
+| SBOM | CycloneDX **1.7**, **362 components**, generated locally by Trivy 0.76.2 at `2026-12-19T21:37:09Z`; serial `urn:uuid:5fef62d1-c29c-40c7-b4c7-fc1031f2465f`. File `/tmp/legat-sbom-rename.cdx.json`. Not signed and not a release attestation |
+| Secrets scan | `gitleaks detect --no-git --redact --exit-code 1 --max-target-megabytes 20` exited 0, **no leaks found** (about 8.73 MB scanned at this pass). Log `/tmp/legat-gitleaks-rename.log`; section 18 records the final preflight rerun |
+| Local LinkedIn draft | Forge brand/post/carousel/preview controls passed. `post/carousel/legat-carrousel.pdf`: **9 pages**, SHA-256 `843eac4608830019f6ecaf8e0c6f449de54af9be3ea0bb31dd3097e8f4f984d1`; 9 PNG at **1080×1350**; preview **1280×640**; FR **2 234** / EN **2 024** characters; 9 alt texts. Log `/tmp/legat-forge-launch-final-local.log` |
+| Launch visual/integrity review | Cover, capture slide 3, evidence slide 8, final slide 9 and social preview reviewed after the final local regeneration; all 9 slides had also been reviewed during draft passes. Delivered files are byte-identical to the reviewed forge outputs; dimensions/PDF page count/alt count/repository URLs validated. Log `/tmp/legat-post-final-local-validation.log` |
 
 The launch files remain under gitignored/dockerignored `post/` with a prominent
 **BROUILLON PRÉ-PUBLICATION — NE PAS PUBLIER** notice. They are not stop-A/B
@@ -483,11 +484,11 @@ publication was performed for section 17.
 
 ## 18. Post-rename fresh-copy preflight — 21:48 UTC
 
-A disposable copy was created at `/tmp/astree-preflight-rename-precommit` with
+A disposable copy was created at `/tmp/legat-preflight-rename-precommit` with
 **450 files / 30,175,429 bytes**, including all 86 UI reference PNGs and
 `data/.gitkeep`, but excluding `node_modules`, `dist`, `post/`, `tmp-captures/`,
 test results and instance data. Initial SHA-256 manifests are in
-`/tmp/astree-preflight-rename-files.sha256`; an independent comparison then found
+`/tmp/legat-preflight-rename-files.sha256`; an independent comparison then found
 **450/450 files present and byte-identical** to the main tree at copy time.
 
 | Step | Result |
@@ -500,8 +501,8 @@ test results and instance data. Initial SHA-256 manifests are in
 | Audits | Production and full npm audits both reported **0 vulnerabilities** across all severities |
 | Secrets | Generated E2E data was removed, then gitleaks exited 0 with **no leaks found** (about 4.81 MB scanned) |
 
-Full log: `/tmp/astree-preflight-rename-precommit.log`; full audit JSON:
-`/tmp/astree-preflight-rename-audit-full.json`. An initial harness invocation was
+Full log: `/tmp/legat-preflight-rename-precommit.log`; full audit JSON:
+`/tmp/legat-preflight-rename-audit-full.json`. An initial harness invocation was
 stopped before producing evidence because its `tee` wrapped only the final echo;
 the disposable copy was recreated cleanly and the complete script was rerun.
 No product test failed in that harness correction.
@@ -513,7 +514,7 @@ reported separately at handoff rather than retroactively embedded here. No push,
 tag, release, public repository, GHCR image or GitHub Actions run is claimed.
 
 A final main-tree `npm run check` after the documentation freeze also passed
-**252/252 tests in 29/29 files** (`/tmp/astree-final-precommit-check.log`). The
+**252/252 tests in 29/29 files** (`/tmp/legat-final-precommit-check.log`). The
 hash comparison against the fresh copy showed changes only in the six intended
 post-preflight documents (`README.md`, `AGENTS.md`, `CHANGELOG.md`,
 `SECURITY.md`, `docs/MAINTENANCE.md`, `docs/VERIFICATION.md`), with no source or
@@ -522,7 +523,7 @@ results are reported at handoff after they run.
 
 ## 19. LEGAT display rename — 2026-12-20
 
-This section records the owner-requested display rename from ASTRÉE MS CONSULTING
+This section records the owner-requested change of display name
 to **LEGAT**. Work started from HEAD `eb71298bcbaa31a813cd5a77e0ae587305a0e8d2`
 with only the untracked owner brief present. All rename changes remain uncommitted;
 no push, remote, tag, release or publication was made.
@@ -532,12 +533,10 @@ no push, remote, tag, release or publication was made.
 - Current FR/EN display copy uses **LEGAT** alone. The README acronym is
   **L**ocal-first **E**ngagements, **G**DPR, **A**ccountability & **T**racking.
 - The visible MCP server name is **`legat`**, asserted through the real stdio
-  `initialize` handshake. Tool names, the `astree.*` Code Mode namespace,
-  proposal location `astree`, `AstreeError` and versioned `astree.*` schemas are
+  `initialize` handshake. Tool names, the `legat.*` Code Mode namespace,
+  proposal location `legat`, `LegatError` and versioned `legat.*` schemas are
   unchanged.
-- `SPEC.md` has an empty diff pending separate owner confirmation. Historical
-  sections above are preserved. `Astrée` / `Astraea` remains only in the retained
-  symbol's mythological explanation, not as the current product name.
+- `SPEC.md` was not changed at that time.
 - Content version is **`2026.12.20-brand.1`** in `src/shared/limits.ts` and
   `content/manifest.json`, with existing runtime copies synchronized. Files in
   `content/sources/`, source-entry versions, legal citations and verification
@@ -545,7 +544,7 @@ no push, remote, tag, release or publication was made.
 - The light/dark logo symbol groups are byte-identical to their pre-rename
   versions. The LEGAT wordmark was regenerated from local Poppins Light glyphs
   as vector paths on one line, with a 300×128 viewBox. Favicon geometry and all
-  technical `astree-*.svg` filenames are unchanged.
+  technical `legat-*.svg` filenames are unchanged.
 - No package/bin/CLI alias was added under the display-only scope. The gitignored
   LinkedIn kit in `post/` **was regenerated** from the forge `brand.yaml` /
   `launch.yaml` sources after replacing its five captures from
@@ -567,7 +566,7 @@ no push, remote, tag, release or publication was made.
 | Visual review and promotion | Sampled onboarding FR/EN, dashboard FR, controller records FR, first DPIA tile FR, members EN, accounts FR, breach alerts FR, breach notification EN and keys EN; not every tile was manually reviewed. The validated set and four README selections were promoted deliberately |
 | Required source gate | `npm run check` passed: typecheck + Biome + **252/252 tests in 29/29 files**, including PDF **21/21** and UI-reference **3/3** tests |
 | Required E2E gate | `npm run test:e2e` passed after its pretest build: **10/10 Playwright tests** in **22.3 s** |
-| Forge launch regeneration | From `/mnt/c/Workspace/forge`, `bin/forge brand projects/astree && bin/forge carousel projects/astree && bin/forge preview projects/astree && bin/forge post projects/astree` exited 0. Contrast/token, font/image/overflow and FR/EN length controls passed. The aggregate `all` command was deliberately not used because this project has no deck configuration and unrelated deck/drift work was present |
+| Forge launch regeneration | From `/mnt/c/Workspace/forge`, `bin/forge brand projects/legat && bin/forge carousel projects/legat && bin/forge preview projects/legat && bin/forge post projects/legat` exited 0. Contrast/token, font/image/overflow and FR/EN length controls passed. The aggregate `all` command was deliberately not used because this project has no deck configuration and unrelated deck/drift work was present |
 | Launch output validation | **9 PNG at 1080×1350**, social preview **1280×640**, PDF **9 pages / 1,651,800 bytes**, SHA-256 `4a99fca53dbe1737ccb4df494c21c7fad09583e4feec9aa81209c4bcc1730988`; `POST.md` FR **2,219** / EN **2,015** characters. Generated HTML/MD/CSS contained no previous display forms |
 | Launch visual review and promotion | A 3×3 contact sheet covered all 9 slides; cover (1), capture slide (3), evidence slide (8), last slide (9) and social preview were also read at full size. No clipping or overflow was observed. `POST.md`, 9 slides, PDF and preview were copied with `cmp` byte-identity checks; the two stale old-name PDFs were removed |
 
@@ -575,7 +574,7 @@ no push, remote, tag, release or publication was made.
 
 - Migrations `001`–`006`, `src/server/config.ts`, `src/server/auth/cookies.ts`,
   `src/server/core/api-keys.ts`, `src/server/db/migrate.ts`, `package-lock.json`
-  and `deploy/astree.env.example` were compared byte-for-byte with HEAD and are
+  and `deploy/legat.env.example` were compared byte-for-byte with HEAD and are
   unchanged. Port **4318**, package/repository/image identities and data paths
   remain intact. No server was left listening on port 4318 after capture/E2E.
 - Docker/Trivy, npm audits, gitleaks and fresh-copy/clone preflights were **not
@@ -622,3 +621,23 @@ Linux ext4, Node **24.21.0**:
 - **PDF references** were not regenerated; the visual tests pass against them.
 - **Launch kit.** 8 slides (1080×1350), PDF, social preview, FR 1 818 and EN 1 692
   characters, reviewed as rendered.
+
+## 21. Full `legat` rename and first push — 2026-12-27
+
+Scope: every remaining identifier under an earlier working name (see
+[DECISIONS.md](DECISIONS.md)). Node **24.21.0**, Linux ext4 copy.
+
+| Gate | Result |
+| --- | --- |
+| `npm run check` | **283 tests in 33 files**, typecheck and Biome green |
+| `npm run test:e2e` | **15/15** |
+| `npm run build`, `smoke`, `check:contrast` | green |
+| `npm audit` | 0 vulnerabilities, after `postcss-selector-parser` 7.1.6 → 7.2.1 (development only, GHSA-67xj-gfww-g738) |
+| Container | UID 65532, read-only root, all capabilities dropped, code not writable, foreign Host 403, public URL without authentication refused, `healthy`, MCP handshake returns `legat` |
+| Trivy 0.76.2 | 0 fixable HIGH/CRITICAL, 0 secret |
+| gitleaks | no leak in the full history |
+| UI references | 88/88 regenerated, Chromium 153.0.8010.12; FR and EN 1x sets reviewed on contact sheets, not every tile at full size |
+| PDF references | not regenerated; the visual tests pass against them |
+
+Remote CI results are on the
+[Actions page](https://github.com/msafla/LEGAT/actions).

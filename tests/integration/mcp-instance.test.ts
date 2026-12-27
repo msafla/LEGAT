@@ -134,7 +134,7 @@ describe('MCP instance operations', () => {
     const { app, runtime } = context;
     const org = await createOrganisation(app);
     const key = await createAiKey(app, org.id, ['organisations:read', 'organisations:write'], [
-      { scope: 'organisations:write', mode: 'approval', location: 'astree_only' },
+      { scope: 'organisations:write', mode: 'approval', location: 'legat_only' },
     ]);
     const before = await instance(app);
     const proposed = await dispatch(
@@ -147,7 +147,7 @@ describe('MCP instance operations', () => {
     expect(proposed.statusCode).toBe(200);
     expect(proposed.json().kind).toBe('proposal');
     const proposal = proposed.json().proposal;
-    expect(proposal).toMatchObject({ orgId: null, state: 'pending', location: 'astree', baseRevision: before.revision });
+    expect(proposal).toMatchObject({ orgId: null, state: 'pending', location: 'legat', baseRevision: before.revision });
     expect((await instance(app)).mode).toBe(before.mode);
 
     const approved = await app.inject({
@@ -179,7 +179,7 @@ describe('MCP instance operations', () => {
     const { app } = context;
     const org = await createOrganisation(app);
     const key = await createAiKey(app, org.id, ['organisations:read', 'organisations:write'], [
-      { scope: 'organisations:write', mode: 'approval', location: 'astree_only' },
+      { scope: 'organisations:write', mode: 'approval', location: 'legat_only' },
     ]);
 
     const first = await dispatch(app, key.secret, 'organisations.create', {
@@ -220,7 +220,7 @@ describe('MCP instance operations', () => {
     const { app, runtime } = context;
     const org = await createOrganisation(app);
     const key = await createAiKey(app, org.id, ['organisations:read', 'organisations:write'], [
-      { scope: 'organisations:write', mode: 'approval', location: 'assistant_or_astree' },
+      { scope: 'organisations:write', mode: 'approval', location: 'assistant_or_legat' },
     ]);
     const before = await instance(app);
     const proposed = await dispatch(

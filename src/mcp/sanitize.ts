@@ -26,7 +26,7 @@ export function sanitizeText(value: string): string {
     return forbidden ? '' : character;
   }).join('');
   return filtered
-    .replace(/astree_k1_[A-Za-z0-9_-]+/gi, 'astree_k1_[redacted]')
+    .replace(/legat_k1_[A-Za-z0-9_-]+/gi, 'legat_k1_[redacted]')
     .replace(/\bBearer\s+[A-Za-z0-9._~+/-]+/gi, 'Bearer [redacted]')
     .slice(0, 100_000);
 }

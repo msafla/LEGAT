@@ -26,7 +26,7 @@ import { body, query } from './helpers';
  * `/api/auth/logout` in `routes/system.ts` must be removed before calling
  * `registerAuthRoutes` (this function refuses to shadow existing routes).
  *
- * The Origin / Host / X-Astree-Request guards apply unchanged to every route
+ * The Origin / Host / X-Legat-Request guards apply unchanged to every route
  * here: `/api/auth/*` mutations are `/api` mutations, and the OIDC endpoints
  * are top-level GET page navigations outside `/api`, which is exactly the
  * case the existing guards already allow.

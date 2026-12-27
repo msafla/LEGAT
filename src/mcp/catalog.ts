@@ -31,5 +31,5 @@ export function declarationFor(def: ToolDef): string {
 }
 
 export function declarations(defs: ToolDef[]): string {
-  return `declare const astree: {\n${defs.map((def) => `  /** ${def.description} */\n  ${def.name}(input?: unknown): Promise<unknown>;`).join('\n')}\n};`;
+  return `declare const legat: {\n${defs.map((def) => `  /** ${def.description} */\n  ${def.name}(input?: unknown): Promise<unknown>;`).join('\n')}\n};`;
 }

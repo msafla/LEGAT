@@ -26,7 +26,7 @@ import { createParty } from '../modules/gdpr/parties';
 import { createRecord } from '../modules/gdpr/records';
 
 /**
- * Organisation transfer import (SPEC §19.2, schema `astree.organisation/v1`).
+ * Organisation transfer import (SPEC §19.2, schema `legat.organisation/v1`).
  *
  * Guarantees enforced here:
  * - strict zod validation of the versioned document (unknown keys rejected);
@@ -192,7 +192,7 @@ export function parseOrganisationTransfer(content: string): OrganisationTransfer
     throw new AppError(
       422,
       'validation_error',
-      'Import does not match the astree.organisation/v1 schema',
+      'Import does not match the legat.organisation/v1 schema',
       transferFields(parsed.error),
     );
   }

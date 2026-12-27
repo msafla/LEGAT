@@ -53,7 +53,7 @@ port.on('message', (message: Reply) => {
     deferred.resolve(handle);
     handle.dispose();
   } else {
-    const handle = vm.newError({ name: 'AstreeError', message: message.error });
+    const handle = vm.newError({ name: 'LegatError', message: message.error });
     deferred.reject(handle);
     handle.dispose();
   }
@@ -81,7 +81,7 @@ const prelude = `
   "use strict";
   (() => {
     // Capture the host bridges, then remove them from the global scope: the
-    // only way to reach the host is the frozen astree.* namespace below.
+    // only way to reach the host is the frozen legat.* namespace below.
     const __hostCall = globalThis.__call;
     const __hostLog = globalThis.__log;
     delete globalThis.__call;
@@ -118,7 +118,7 @@ const prelude = `
     for (const name of ${JSON.stringify(job.toolNames)}) {
       __api[name] = (input = {}) => __hostCall(name, JSON.stringify(input)).then((text) => JSON.parse(text));
     }
-    globalThis.astree = Object.freeze(__api);
+    globalThis.legat = Object.freeze(__api);
   })();
 `;
 

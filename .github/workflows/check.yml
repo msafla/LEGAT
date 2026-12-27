@@ -78,11 +78,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Build image
-        run: docker build -t astree:ci .
+        run: docker build -t legat:ci .
       - name: Trivy scan (blocking on fixable HIGH/CRITICAL)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image-ref: astree:ci
+          image-ref: legat:ci
           scanners: vuln,secret
           severity: HIGH,CRITICAL
           ignore-unfixed: true
@@ -90,7 +90,7 @@ jobs:
       - name: Refuses a public URL without authentication
         run: |
           set +e
-          timeout 30 docker run --rm -e ASTREE_PUBLIC_URL=https://astree.example.com astree:ci
+          timeout 30 docker run --rm -e LEGAT_PUBLIC_URL=https://legat.example.com legat:ci
           code=$?
           set -e
           # 0 = started and exited cleanly, 124 = still running when killed:
@@ -102,11 +102,11 @@ jobs:
           echo "refused as expected (exit $code)"
       - name: Run hardened container
         run: |
-          docker run -d --name astree \
+          docker run -d --name legat \
             --read-only --tmpfs /tmp:size=64m \
             --cap-drop ALL --security-opt no-new-privileges:true \
             --pids-limit 128 -p 127.0.0.1:4318:4318 \
-            -v astree-data:/data astree:ci
+            -v legat-data:/data legat:ci
       - name: Wait for /health (max 60s)
         run: |
           for _ in $(seq 1 60); do
@@ -115,7 +115,7 @@ jobs:
             fi
             sleep 1
           done
-          docker logs astree
+          docker logs legat
           exit 1
       - name: Foreign Host header is refused
         run: |
@@ -126,27 +126,27 @@ jobs:
           esac
       - name: Verify non-root user and hardening
         run: |
-          test "$(docker inspect -f '{{.Config.User}}' astree:ci)" = "65532:65532"
-          test "$(docker inspect -f '{{.HostConfig.ReadonlyRootfs}}' astree)" = "true"
-          test "$(docker inspect -f '{{.HostConfig.CapDrop}}' astree)" = "[ALL]"
+          test "$(docker inspect -f '{{.Config.User}}' legat:ci)" = "65532:65532"
+          test "$(docker inspect -f '{{.HostConfig.ReadonlyRootfs}}' legat)" = "true"
+          test "$(docker inspect -f '{{.HostConfig.CapDrop}}' legat)" = "[ALL]"
       - name: Application code is not writable by the app user
         run: |
-          ! docker exec astree /nodejs/bin/node -e "require('fs').appendFileSync('/app/package.json','x')"
+          ! docker exec legat /nodejs/bin/node -e "require('fs').appendFileSync('/app/package.json','x')"
       - name: Wait for healthcheck healthy (max 90s)
         run: |
           for _ in $(seq 1 90); do
-            status="$(docker inspect -f '{{.State.Health.Status}}' astree)"
+            status="$(docker inspect -f '{{.State.Health.Status}}' legat)"
             if [ "$status" = "healthy" ]; then
               exit 0
             fi
             sleep 1
           done
-          docker logs astree
+          docker logs legat
           exit 1
       - name: MCP stdio handshake
         run: |
           printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2026-07-28","capabilities":{},"clientInfo":{"name":"ci","version":"0.0.0"}}}' \
-            | timeout 20 docker exec -i astree /nodejs/bin/node dist/mcp/server.js \
+            | timeout 20 docker exec -i legat /nodejs/bin/node dist/mcp/server.js \
             | grep -q '"result"'
       - name: MCP tools/list over stdio
         run: |
@@ -155,10 +155,10 @@ jobs:
             printf '%s\n' '{"jsonrpc":"2.0","method":"notifications/initialized"}'
             printf '%s\n' '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
             sleep 5
-          } | timeout 30 docker exec -i astree /nodejs/bin/node dist/mcp/server.js \
+          } | timeout 30 docker exec -i legat /nodejs/bin/node dist/mcp/server.js \
             | grep -q '"tools"'
       - name: Logs and cleanup
         if: always()
         run: |
-          docker logs astree || true
-          docker rm -f astree || true
+          docker logs legat || true
+          docker rm -f legat || true

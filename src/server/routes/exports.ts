@@ -62,7 +62,7 @@ export function registerExportRoutes(app: FastifyInstance, runtime: Runtime): vo
     assertScope(request, 'exports:json', orgId);
     for (const scope of additionalScopes('organisations.export', {})) assertScope(request, scope, orgId);
     const value = await organisationExport(runtime, orgId, language ?? lang(request));
-    return reply.header('Content-Disposition', 'attachment; filename="astree-organisation.json"').send(value);
+    return reply.header('Content-Disposition', 'attachment; filename="legat-organisation.json"').send(value);
   });
 
   app.get('/api/orgs/:orgId/exports/:kind', async (request, reply) => {
