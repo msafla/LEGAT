@@ -63,13 +63,13 @@ jobs:
         with:
           fetch-depth: 0 # full history: a secret removed in HEAD is still a leak
           persist-credentials: false
-      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Workflow token is contents:read only; the scan result gates the job,
-          # PR comments would need pull-requests:write.
-          GITLEAKS_ENABLE_COMMENTS: 'false'
-          # Personal account (msafla): no GITLEAKS_LICENSE required.
+      # Run directly rather than through gitleaks-action: on a push the action
+      # scans only the pushed commits, and it fails when they include the root.
+      - name: Scan the full history
+        run: |
+          docker run --rm --network none -v "${GITHUB_WORKSPACE}:/repo:ro" \
+            ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            git --redact --no-banner --exit-code 2 /repo
 
   docker:
     runs-on: ubuntu-latest

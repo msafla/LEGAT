@@ -21,6 +21,8 @@ first public release will be `1.0.0`.
   An instance installed from an earlier source tree cannot be reused: reinstall it.
 - `deploy/compose.public.build.yaml` serves a team over HTTPS from a local build,
   while no image is published.
+- CI runs gitleaks on the full history at every push. The previous action scanned only
+  the pushed commits.
 - `deploy/legat.env`, which holds the real sign-in secrets, is now ignored by Git and
   Docker.
 
