@@ -1,4 +1,4 @@
-# LEGAT
+# <picture><source srcset="docs/brand/legat-logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="docs/brand/legat-logo.svg" alt="LEGAT" width="320"></picture>
 
 [![check](https://github.com/msafla/LEGAT/actions/workflows/check.yml/badge.svg)](https://github.com/msafla/LEGAT/actions/workflows/check.yml)
 
@@ -9,6 +9,8 @@ LEGAT keeps the GDPR records of one or several organisations and tells you which
 obligations apply, explaining every answer. It is **extremely didactic without ever
 hiding the technique**: the exact legal term and its article are always visible next
 to the plain-language explanation.
+
+![Dashboard, with fictitious data](docs/screenshots/dashboard-fr.png)
 
 - **Local-first.** Self-hosted (hardened Docker image), no telemetry, **no outbound
   network call at runtime** except the LDAP/OIDC providers you configure yourself.
